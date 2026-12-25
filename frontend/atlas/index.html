@@ -81,7 +81,19 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
 #readerBody{overflow-y:auto;padding:14px 22px 28px;font-size:15px;line-height:1.9;color:#ddd5bf;-webkit-overflow-scrolling:touch}
 #readerBody h2{font-size:17px;margin:20px 0 6px;color:#f0e7cf}#readerBody h3{font-size:15.5px;margin:16px 0 4px;color:#f0e7cf}
 #readerBody blockquote{margin:10px 0;padding:8px 14px;border-left:2px solid var(--gold);background:rgba(201,162,77,.08);color:#e8d9ab}
-#localLabel{position:fixed;z-index:4;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(8,13,23,.66);border:1px solid var(--line);color:#f0dfae;font-size:12px;letter-spacing:.14em;font-weight:600;padding:7px 15px;border-radius:999px;pointer-events:none;display:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#localLabel{position:fixed;z-index:4;left:50%;top:calc(108px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(8,13,23,.66);border:1px solid var(--line);color:#f0dfae;font-size:12px;letter-spacing:.14em;font-weight:600;padding:7px 15px;border-radius:999px;pointer-events:none;display:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#anno{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;display:none}
+.anno{position:absolute;transform:translate(-50%,-130%);white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.05em;color:#f4e7bd;background:rgba(8,13,23,.78);border:1px solid rgba(232,205,133,.65);padding:3px 8px;border-radius:999px;text-shadow:0 1px 6px #000}
+.anno::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:13px;background:linear-gradient(180deg,rgba(232,205,133,.9),transparent)}
+.anno small{display:block;font-size:9.5px;font-weight:500;color:rgba(236,227,203,.75);letter-spacing:.03em}
+.anno.start{border-color:rgba(127,220,165,.85);color:#c9f2d8}
+.anno.end{border-color:rgba(255,170,120,.9);color:#ffd9bd}
+.anno.peak{border-color:rgba(255,224,130,.95);color:#ffe9a8;font-size:11.5px;margin-top:-32px}
+.anno.nb{transform:translate(-50%,-50%);font-size:10px;font-weight:500;color:rgba(236,227,203,.82);background:rgba(8,13,23,.45);border-color:rgba(201,162,77,.28);padding:2px 7px}
+.anno.nb::after{display:none}
+#localLegend{position:fixed;z-index:4;left:14px;bottom:calc(118px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:3px;font-size:10.5px;color:rgba(240,223,174,.88);background:rgba(8,13,23,.62);border:1px solid rgba(201,162,77,.35);border-radius:12px;padding:8px 11px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;line-height:1.5}
+#localLegend b{color:#f4e7bd;letter-spacing:.1em}
+#northArrow{display:inline-block;color:#ffe9a8;font-weight:700;transition:transform .1s linear}
 @media(min-width:900px){
   header{top:26px;left:32px}h1{font-size:34px}
   .layers{right:22px}
@@ -110,6 +122,8 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
 </div>
 <div id="hint">拖动旋转地球 · 点山川湖泊飞入立体特写</div>
 <div id="localLabel"></div>
+<div id="anno"></div>
+<div id="localLegend"></div>
 <section id="panel">
   <div class="grab" id="grab"><div id="panelTitle">昆仑山脉</div><div id="panelMeta"></div></div>
   <div class="tabs" id="tabs">
@@ -327,6 +341,30 @@ const VOLUMES=[
 {n:'第十二卷',title:'未来之纪',sub:'数字文明 · 人工智能如何重新认识地球',desc:'全球数字地图、AI知识图谱、卫星遥感与地球数字孪生——本平台即其数字延续。',chapters:['全球数字地图与地理信息系统','AI地理知识图谱','卫星遥感与地球数字孪生','全球资源、气候与文明智能分析','白泽全球地理智慧系统：天地之纪的数字延续'],places:['kunlun','tibet','baikal']}
 ];
 const CHAP1_HTML = "<h2>第一章 · 天地初分：从混沌到阴阳</h2>\n<h3>THE FIRST CHAPTER · FROM CHAOS TO YIN AND YANG</h3>\n<blockquote>证据标注：古籍引文为B级，传统模型为C级，现代科学为A级，原创命题为D级。</blockquote>\n<h2>一、天地未分之前，人类如何认识世界？</h2>\n<p>古人仰观天象，俯察地理。抬头是日月星辰运行，低头是山川河流变化。春去秋来，寒暑交替，草木生长，万物凋零。人类最早的哲学问题之一：天地从何而来？万物为何变化？人与天地之间究竟存在怎样的关系？这是《地纪》必须回答的第一个问题。</p>\n<p>天，不仅指天空，也代表日月星辰、天时与运行秩序。地，不仅指土地，也代表山川、河流、草木、万物生存的空间。天有运行，地有承载，万物在二者之间生长变化。《地纪》所研究的地，包括自然环境、空间关系、人类活动及其历史变化。</p>\n<h2>二、古籍中的天地起源观</h2>\n<h3>1.《周易》：易有太极，是生两仪（B级原文 / C级模型）</h3>\n<p>《周易·系辞上传》：「易有太极，是生两仪，两仪生四象，四象生八卦。」太极为万物变化未展开时的整体性根源，两仪通常解释为阴阳，四象（少阳、太阳、少阴、太阴）、八卦（乾坤震巽坎离艮兑）构成描述变化的符号体系——由整体到差异、差异到关系、关系到复杂变化的认知模型。八卦可作传统空间观研究入口，不能直接等同现代地理坐标或地球物理规律。</p>\n<h3>2.《道德经》：有物混成，先天地生（B级原文）</h3>\n<p>《道德经》第二十五章：「有物混成，先天地生。」这是古代哲学对本源、整体与秩序的追问，非现代物理学实验描述。启示：观察局部前先理解整体。研究一座山要看山脉走向、地质、水系、气候与人类活动；研究一座城市要看平原、河流、交通、资源与区域经济。基本方法：<b>先观整体，再察局部；先明关系，再论变化。</b></p>\n<h3>3.《山海经》：以山川建立世界认知（B级文献，逐项分类）</h3>\n<p>《山经》将山峰、河流、矿物、植物联系在一起。现代研究须逐项分类：可与现实对应的地名 / 历史地理价值的山川记录 / 古代物产知识 / 神话祭祀文化象征 / 无法确认的描述。不因记载神山就认定神话为地理事实，也不因含神话否定其知识体系价值。本工程将建山名、地名、水系、物产与现代地图对应数据库。</p>\n<h2>三、现代科学如何认识天地？（A级）</h2>\n<p>地球是不断运动变化的行星：大气圈、水圈、岩石圈、生物圈、人类活动系统彼此影响。地形影响局部气候，气候影响植被农业，水资源影响聚落，人类活动改变土地利用——复杂的地球系统。</p>\n<p>传统思想 · 现代对应研究方向 · 注意</p>\n<p>天时 · 天文、气候、季节 · 概念不完全相同</p>\n<p>地势 · 地形、地质、海拔 · 可直接测量</p>\n<p>水脉 · 河网、流域、地下水 · 需具体定义</p>\n<p>地气 · 温度、湿度、气流、地表能量 · 不能简单画等号</p>\n<p>阴阳 · 对立互补变化的哲学模型 · 非物理能量分类</p>\n<p>五行 · 传统分类与关系模型 · 非五种化学元素</p>\n<p>传统术语可保留，现代科学概念必须有明确操作性定义。</p>\n<h2>四、从天地阴阳理解中国地理</h2>\n<p>山南水北常称阳，山北水南常称阴，与太阳照射及地形位置有关；具体环境还受纬度、坡度、海拔、季节、云量、遮挡影响。可把传统阴阳观转化为可研究变量：坡向、日照时数、地表温度、土壤湿度、植被覆盖、海拔、降水差异。这是建立可检验对应假设，不是证明阴阳是某种物理量。</p>\n<h2>五、原创研究命题一：天地整体关联原理（D级）</h2>\n<p>任何地理对象都不能脱离空间环境、自然条件、历史过程和人类活动孤立理解。一座山五层关系：山体本身（位置海拔坡度地质）/ 自然环境（气候水文生态植被）/ 人类活动（聚落农业交通资源）/ 历史文明（迁徙贸易信仰文化）/ 传统思想与现代解释（文献、易学、科学验证）。此模型为AI研究引擎基础：输入地名，展开整个地理关系网络。</p>\n<h2>六、结语：天地是一本没有写完的书</h2>\n<p>古人以眼观天地、以身感寒暑、以经验识山川；今人有卫星、全球地图、遥感、超算与人工智能。工具越先进，越应谦逊——看到的是不断增加的数据，不是穷尽的天地。</p>\n<p>《周易》：「仰以观于天文，俯以察于地理，是故知幽明之故。」仰观天文识时间天象，俯察地理识空间山川，中察人事理解人类如何在天地间生活。</p>\n<p>天地无言，山川有迹；古籍留其象，科学求其证，AI助人通其理。</p>\n<p>第一卷第一章，完。下一章：天地人三才——宇宙、地理与人的关系。</p>\n<h2>参考文献与数据来源</h2>\n<p>《周易·系辞上传》《道德经》第二十五章《山海经·山经》（B级）；地球系统科学通识（A级，正式版补具体出处与版本）。</p>";
+
+/* ===== 特写标注：起止点 / 主峰 / 周边参照 / 全程走向（坐标示意） ===== */
+const ANNO={
+kunlun:{path:[[74,38.6],[75.3,38.6],[77,37.6],[79.5,36.6],[82,36.2],[85,36.1],[88,36.3],[91,36.4],[94,36],[96.5,35.5],[98.5,35.2]],start:'西起 · 帕米尔高原',end:'东至 · 青海境内',peak:[75.31,38.59,'▲ 主峰 公格尔峰 7649米'],trend:'昆仑山脉全程走向 · 东西约2500公里',nb:[[84,40.8,'塔里木盆地'],[87,32.8,'青藏高原'],[79.9,37.15,'和田'],[94.9,36.4,'格尔木']]},
+himalaya:{path:[[73.5,34.3],[76,35.5],[78.5,32.5],[80.5,30.5],[83,28.3],[85.5,27.9],[88,27.9],[90.5,27.8],[93,28.2],[95.5,29.3],[97.2,28.5]],start:'西起 · 南迦帕尔巴特峰一带',end:'东至 · 南迦巴瓦峰一带',peak:[86.93,27.99,'▲ 主峰 珠穆朗玛峰 8848.86米'],trend:'喜马拉雅全程走向 · 东西约2400公里',nb:[[85,32.2,'青藏高原'],[85,25.3,'恒河平原'],[91.1,29.65,'拉萨']]},
+tibet:{path:[[78,33],[83,34],[88,33],[93,32],[97,31]],start:'西起 · 帕米尔高原',end:'东至 · 横断山脉',peak:[91,33.2,'▲ 唐古拉山 · 长江源头'],trend:'青藏高原主体 · 平均海拔4000米以上',nb:[[88,36.4,'昆仑山脉'],[85,28,'喜马拉雅山脉'],[91.1,29.65,'拉萨']]},
+yangtze:{path:[[91,33],[97,29.5],[102,29],[106,29.5],[108.5,30.5],[111,30.7],[114,30.6],[116,30],[118,31.5],[121.5,31.2]],start:'源头 · 唐古拉山',end:'入海口 · 上海崇明',peak:[110.9,30.8,'◆ 三峡'],trend:'长江全程 · 约6300公里',nb:[[106.5,29.6,'重庆'],[114.3,30.6,'武汉'],[118.8,32.1,'南京'],[93,32.2,'青藏高原']]},
+yellow:{path:[[96,35],[100,36],[103,36.5],[106,38],[108.5,40],[110.5,40.5],[111,37],[111,34.5],[113,34.8],[115,35.5],[117,37],[119,37.8]],start:'源头 · 巴颜喀拉山',end:'入海口 · 山东东营',peak:[108,40.8,'◆ 河套平原'],trend:'黄河全程 · 约5464公里',nb:[[103.8,36.1,'兰州'],[109,37,'黄土高原'],[113.7,34.8,'郑州']]},
+baikal:{path:[[103.5,52],[106,53],[108,53.6],[110,55],[109.5,56.5]],start:'南端 · 斯柳江卡',end:'北端 · 下安加尔斯克',peak:[108,53.6,'◆ 最大深度 1642米'],trend:'贝加尔湖全程 · 南北约636公里',nb:[[104.3,52.3,'伊尔库茨克'],[105,56.2,'西伯利亚']]},
+caspian:{path:[[50,37],[51,40],[52,43],[50,46.5]],start:'南端 · 伊朗沿岸',end:'北端 · 伏尔加河口',peak:[51,42,'◆ 湖面低于海平面约28米'],trend:'里海全程 · 南北约1200公里',nb:[[49.9,40.4,'巴库'],[48,46.3,'阿斯特拉罕'],[44,42.5,'高加索']]},
+sahara:{path:[[-16,21],[-5,23],[5,24],[15,23],[25,22],[33,21]],start:'西起 · 大西洋沿岸',end:'东至 · 红海沿岸',peak:[18,21,'▲ 提贝斯提山地'],trend:'撒哈拉全程 · 东西约4800公里',nb:[[31,26,'尼罗河'],[5,33,'阿特拉斯山'],[0,14,'尼日尔河']]},
+nile:{path:[[31,4],[32,10],[32.5,16],[31.5,22],[31,27],[30.5,30],[31.2,31.2]],start:'源头 · 东非高原',end:'入海口 · 地中海三角洲',peak:[32.5,15.6,'◆ 白、青尼罗河汇合 · 喀土穆'],trend:'尼罗河全程 · 约6650公里',nb:[[31.2,30,'开罗'],[25,24,'撒哈拉沙漠'],[36,24,'红海']]},
+amazon:{path:[[-75,-4],[-68,-4],[-60,-3],[-52,-1],[-50,0]],start:'源头 · 安第斯山',end:'入海口 · 大西洋',peak:[-60,-3.1,'◆ 马瑙斯'],trend:'亚马孙河全程 · 约6400公里',nb:[[-63,-6.5,'雨林腹地'],[-72,-8,'安第斯山脉']]},
+andes:{path:[[-72,10],[-74,5],[-76,0],[-75,-8],[-70,-18],[-70,-27],[-70,-36],[-72,-46],[-68,-54]],start:'北起 · 委内瑞拉',end:'南至 · 火地岛',peak:[-69.9,-32.65,'▲ 主峰 阿空加瓜山 6961米'],trend:'安第斯全程走向 · 南北约8900公里',nb:[[-78,-25,'太平洋'],[-65,-8,'亚马孙雨林'],[-70.7,-33.4,'圣地亚哥']]},
+rockies:{path:[[-130,62],[-124,55],[-118,50],[-113,45],[-109,40],[-106,35]],start:'北起 · 加拿大北部',end:'南至 · 美国新墨西哥州',peak:[-106.4,39.1,'▲ 主峰 埃尔伯特山 4399米'],trend:'落基山脉全程走向 · 约4800公里',nb:[[-102,42,'大平原'],[-124,45,'太平洋沿岸'],[-110.5,44.4,'黄石']]},
+alps:{path:[[5.5,44],[7,45.8],[9,46.5],[11,47],[13,47.2],[15.5,47.5]],start:'西起 · 法国滨海阿尔卑斯',end:'东至 · 奥地利维也纳盆地',peak:[6.86,45.83,'▲ 主峰 勃朗峰 4808米'],trend:'阿尔卑斯全程走向 · 约1200公里',nb:[[8,42.5,'地中海'],[9.2,45.5,'米兰'],[14,48.2,'多瑙河']]},
+greatlakes:{path:[[-92,47],[-88,46.8],[-84.5,46.5],[-82,43],[-79,43.5],[-76.5,43.6]],start:'西起 · 苏必利尔湖',end:'东至 · 安大略湖',peak:[-88,47,'◆ 苏必利尔湖 · 最大淡水湖'],trend:'五大湖全程 · 西东约1200公里',nb:[[-87.6,41.8,'芝加哥'],[-79.4,43.7,'多伦多']]},
+iceland:{path:[[-22,64],[-18,65],[-14,64.5]],start:'西端 · 西峡湾',end:'东端 · 东峡湾',peak:[-16.7,64,'▲ 华纳达尔斯火山 2110米'],trend:'冰岛全岛 · 东西约500公里',nb:[[-21.9,64.1,'雷克雅未克'],[-18,63,'大西洋中脊']]},
+kilimanjaro:{path:[[37,-3.3],[37.3,-3.1],[37.6,-2.9]],start:'山麓 · 西侧',end:'山麓 · 东侧',peak:[37.35,-3.07,'▲ 主峰 乌呼鲁峰 5895米'],trend:'乞力马扎罗山体全貌',nb:[[36.7,-3.4,'阿鲁沙'],[37.6,-2.6,'肯尼亚边境']]},
+ural:{path:[[58,51],[59,55],[60,60],[61,65],[66,68.5]],start:'南起 · 哈萨克草原',end:'北至 · 北冰洋沿岸',peak:[60.1,65,'▲ 主峰 人民山 1895米'],trend:'乌拉尔全程走向 · 南北约2500公里',nb:[[60.6,56.8,'叶卡捷琳堡'],[68,60,'西西伯利亚平原'],[52,58,'东欧平原']]},
+changbai:{path:[[126.5,41.8],[127.5,42],[128.1,42.05],[129,42.3]],start:'西起 · 长白山脉西段',end:'东至 · 图们江一带',peak:[128.05,42,'▲ 白头山 · 天池'],trend:'长白山脉走向',nb:[[126.8,43,'松花江'],[129.5,42.9,'延边']]},
+taihu:{path:[[119.8,31.5],[120.2,31.2],[120.6,31.1]],start:'西岸 · 宜兴',end:'东岸 · 苏州',peak:[120.2,31.2,'◆ 太湖 · 约2338平方公里'],trend:'太湖全貌',nb:[[120.6,31.3,'苏州'],[120.3,31.6,'无锡'],[121.5,31.2,'上海']]},
+australia:{path:[[122,-22],[128,-25],[133,-25],[138,-26],[144,-24]],start:'西起 · 西澳大利亚内陆',end:'东至 · 昆士兰内陆',peak:[131,-25.3,'▲ 乌鲁鲁巨石'],trend:'澳大利亚内陆全程',nb:[[133.9,-23.8,'艾丽斯斯普林斯'],[149,-28,'大分水岭']]}
+};
 const SPAN={kunlun:[26,13],himalaya:[24,11],tibet:[30,16],yangtze:[22,12],yellow:[20,14],baikal:[18,12],caspian:[16,16],sahara:[34,17],nile:[16,20],amazon:[30,17],andes:[16,24],rockies:[20,18],alps:[18,10],greatlakes:[20,12],iceland:[14,9],kilimanjaro:[13,10],ural:[16,18],changbai:[14,10],taihu:[11,8],australia:[24,16]};
 function volsOfPlace(id){const out=[];VOLUMES.forEach((v,i)=>{if(v.places.includes(id))out.push(i);});return out;}
 
@@ -362,7 +400,7 @@ void main(){vec4 p=uMVP*vec4(aPos,1.0);p.y+=uOffY*p.w;gl_Position=p;
 vCol=aCol;vNor=normalize(uNM*aNor);vPos=aPos;vWater=aWater;}`;
 const FS=`precision mediump float;
 varying vec3 vCol;varying vec3 vNor;varying vec3 vPos;varying float vWater;
-uniform mat3 uNM;
+uniform mat3 uNM;uniform vec2 uFadeR;
 void main(){
  vec3 N=normalize(vNor);
  vec3 L=normalize(vec3(-0.55,0.45,0.75));
@@ -377,7 +415,9 @@ void main(){
  // 边缘大气辉光
  float rim=pow(1.0-max(N.z,0.0),2.6);
  col+=vec3(0.25,0.5,0.85)*rim*0.55;
- gl_FragColor=vec4(col,1.0);
+ float alpha=1.0;
+ if(uFadeR.x>0.0){vec2 q=abs(vPos.xz)/uFadeR;float d=max(q.x,q.y);alpha=1.0-smoothstep(0.70,0.99,d);}
+ gl_FragColor=vec4(col,alpha);
 }`;
 const VS2=`attribute vec3 aPos;uniform mat4 uMVP;uniform float uOffY;uniform float uLift;
 void main(){vec3 p=aPos*(1.0+uLift);vec4 q=uMVP*vec4(p,1.0);q.y+=uOffY*q.w;gl_Position=q;}`;
@@ -584,6 +624,7 @@ function transZ(z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,z,1]);r
 let yaw=-88*Math.PI/180,pitch=30*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showRivers=true,showGrat=false;
 let flyAnim=null,velYaw=0,lastT=performance.now();
 let mode='earth',localPlace=null,localBuf=null,localCount=0,localTopY=0.4;
+let localCtx=null,trendBuf=null,trendCount=0,annoItems=[],localHalf=[1.8,0.9],localPathPts=[];
 let yawL=0.65,pitchL=0.88,distL=3.15,localAnim=null,volFilter=null,curTab='places';
 function fitDist(){
   const asp=innerWidth/innerHeight,fov=40*Math.PI/180;
@@ -711,6 +752,7 @@ function draw(){
   gl.uniformMatrix3fv(gl.getUniformLocation(prog,'uNM'),false,
     new Float32Array([m[0],m[1],m[2],m[4],m[5],m[6],m[8],m[9],m[10]]));
   gl.uniform1f(gl.getUniformLocation(prog,'uOffY'),offY);
+  gl.uniform2f(gl.getUniformLocation(prog,'uFadeR'),0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,earthBuf);
   const stride=40;
   const aPos=gl.getAttribLocation(prog,'aPos'),aNor=gl.getAttribLocation(prog,'aNor'),
@@ -787,53 +829,81 @@ function updatePins(mvp,offY){
   }
 }
 
-/* ===== 立体特写：具体山川湖泊模型 ===== */
+/* ===== 立体特写：山脉全程走向 + 起止/主峰/周边标注 + 边缘渐隐 ===== */
+function localXYZ(lon,lat,lift){
+  const c=localCtx;if(!c)return [0,0,0];
+  let e=elevAt(lon,lat);const lk=lakeAt(lon,lat);
+  if(lk!==null)e=Math.min(e,lk);
+  const y=(Math.max(e,c.wl)-c.base)*c.yScale-0.42+(lift||0);
+  return [(lon-c.cLon)*c.cosLat*c.k,y,-(lat-c.cLat)*c.k];
+}
 function buildLocal(pl){
-  const span=SPAN[pl.id]||[16,11],spanLon=span[0],spanLat=span[1];
-  const NX=150,NY=104,cosLat=Math.max(0.3,Math.cos(pl.lat*Math.PI/180));
-  const k=2.35/(spanLon*cosLat);
+  const A=ANNO[pl.id];
+  const path=A?A.path:[[pl.lon,pl.lat]];
+  // 全程范围：走向线 + 主峰，外扩周边参照，山脉完整入画不切断
+  let loMin=1e9,loMax=-1e9,laMin=1e9,laMax=-1e9;
+  const pts=path.concat(A&&A.peak?[[A.peak[0],A.peak[1]]]:[]);
+  for(const [lo,la] of pts){loMin=Math.min(loMin,lo);loMax=Math.max(loMax,lo);laMin=Math.min(laMin,la);laMax=Math.max(laMax,la);}
+  const span0=SPAN[pl.id]||[16,11];
+  let spanLon=Math.max((loMax-loMin)*1.30,Math.min(span0[0],Math.max((loMax-loMin)*2.4,3)));
+  let spanLat=Math.max((laMax-laMin)*1.60,Math.min(span0[1],Math.max((laMax-laMin)*2.6,2.2)));
+  const cLon=(loMin+loMax)/2,cLat=(laMin+laMax)/2;
+  const NX=170,NY=118,cosLat=Math.max(0.3,Math.cos(cLat*Math.PI/180));
+  // 模型最长边 3.6 单位，占满屏
+  const k=3.6/Math.max(spanLon*cosLat,spanLat);
   let wl=lakeAt(pl.lon,pl.lat); if(wl===null)wl=0;
-  const grid=[];
-  let mn=1e9,mx=-1e9;
+  const grid=[];let mn=1e9,mx=-1e9;
   for(let j=0;j<=NY;j++){
     grid.push([]);
-    const lat=pl.lat+spanLat/2-j/NY*spanLat;
+    const lat=cLat+spanLat/2-j/NY*spanLat;
     for(let i=0;i<=NX;i++){
-      const lon=pl.lon-spanLon/2+i/NX*spanLon;
+      const lon=cLon-spanLon/2+i/NX*spanLon;
       let e=elevAt(lon,lat);
       const lk=lakeAt(lon,lat);
       let water=0;
       if(lk!==null&&e>-50){e=Math.min(e,lk);water=1;}
-      if(e<=wl&&wl<=0){water=1;}
+      if(e<=wl&&wl<=0)water=1;
       if(lk!==null)water=1;
       let h=e;
       if(water)h=(lk!==null?lk:wl);
       else{
-        const amp=Math.min(300,Math.max(0,e)*0.055+36);
-        h=e+(fbm(lon*2.6+pl.lon,lat*2.6)-0.5)*2*amp;
+        const amp=Math.min(680,Math.max(0,e)*0.11+70);
+        h=e+(fbm(lon*4.6+pl.lon,lat*4.6)-0.5)*2*amp;
       }
       grid[j].push({lon,lat,e,h,water});
       if(h<mn)mn=h; if(h>mx)mx=h;
     }
   }
   const base=Math.min(mn,wl)-Math.max(120,(mx-mn)*0.06);
-  const yScale=0.66/Math.max(mx-base,420);
-  const yOf=h=>(h-base)*yScale-0.30;
+  const yScale=1.22/Math.max(mx-base,420);
+  const yOf=h=>(h-base)*yScale-0.42;
   localTopY=yOf(mx);
+  localCtx={cLon,cLat,cosLat,k,base,yScale,wl,spanLon,spanLat};
+  localHalf=[spanLon*cosLat*k/2,spanLat*k/2];
+  // 边缘地形压向低地渐隐，不再是切断的块
+  const low=base+(mx-base)*0.05;
   const pos=[];
   for(let j=0;j<=NY;j++){pos.push([]);
     for(let i=0;i<=NX;i++){
       const g=grid[j][i];
-      pos[j].push([(g.lon-pl.lon)*cosLat*k,yOf(g.h),-(g.lat-pl.lat)*k]);
+      const u=Math.abs(i/NX-0.5)*2,v=Math.abs(j/NY-0.5)*2,edge=Math.max(u,v);
+      const t=Math.min(1,Math.max(0,(edge-0.74)/0.26));
+      const taper=1-(t*t*(3-2*t))*0.88;
+      const h=low+(g.h-low)*taper;
+      pos[j].push([(g.lon-cLon)*cosLat*k,yOf(h),-(g.lat-cLat)*k]);
     }}
   const verts=[];
   function pushVert(j,i,nx,ny,nz){
-    const g=grid[j][i],p=pos[j][i];
+    const g=grid[j][i],pp=pos[j][i];
     const eE=grid[j][Math.min(NX,i+1)].e,eW=grid[j][Math.max(0,i-1)].e;
     const eN=grid[Math.max(0,j-1)][i].e,eS=grid[Math.min(NY,j+1)][i].e;
     const slope=Math.min(1,Math.max(Math.abs(eE-eW),Math.abs(eN-eS))/2600);
-    const c=colorOf(g.lon,g.lat,g.water?Math.min(g.e,g.h):g.e,slope);
-    verts.push(p[0],p[1],p[2],nx,ny,nz,c[0],c[1],c[2],g.water);
+    let c=colorOf(g.lon,g.lat,g.water?Math.min(g.e,g.h):g.e,slope);
+    if(!g.water&&g.e>3800&&g.e<5900&&c[0]>0.9){ // 高原雪面转岩色，山脊更立体
+      const t=Math.min(1,(5900-g.e)/2100)*0.75;
+      c=[c[0]*(1-t)+0.52*t,c[1]*(1-t)+0.46*t,c[2]*(1-t)+0.38*t];
+    }
+    verts.push(pp[0],pp[1],pp[2],nx,ny,nz,c[0],c[1],c[2],g.water);
   }
   const normals=[];
   for(let j=0;j<=NY;j++){normals.push([]);
@@ -850,20 +920,95 @@ function buildLocal(pl){
     const quad=[[j,i],[j+1,i],[j,i+1],[j,i+1],[j+1,i],[j+1,i+1]];
     for(const [jj,ii] of quad){const n=normals[jj][ii];pushVert(jj,ii,n[0],n[1],n[2]);}
   }
-  // 实体侧壁（模型基座）
-  const yBot=yOf(base)-0.14;
-  function wall(p1,p2){
-    const c=[0.36,0.29,0.21];
-    const vs=[[p1[0],p1[1],p1[2]],[p2[0],p2[1],p2[2]],[p1[0],yBot,p1[2]],
-              [p2[0],p2[1],p2[2]],[p2[0],yBot,p2[2]],[p1[0],yBot,p1[2]]];
-    for(const v of vs)verts.push(v[0],v[1],v[2],0,0,1,c[0],c[1],c[2],0);
-  }
-  for(let i=0;i<NX;i++){wall(pos[0][i],pos[0][i+1]);wall(pos[NY][i+1],pos[NY][i]);}
-  for(let j=0;j<NY;j++){wall(pos[j+1][0],pos[j][0]);wall(pos[j][NX],pos[j+1][NX]);}
   if(localBuf)gl.deleteBuffer(localBuf);
   localBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,localBuf);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
   localCount=verts.length/10;
+  // 走向线：金色光点沿全程 + 起止/主峰大标记
+  const tarr=[];
+  if(A){
+    const N=260;
+    for(let n=0;n<=N;n++){
+      const f=n/N*(path.length-1),i0=Math.min(path.length-2,Math.floor(f)),fr=f-i0;
+      const lon=path[i0][0]+(path[i0+1][0]-path[i0][0])*fr;
+      const lat=path[i0][1]+(path[i0+1][1]-path[i0][1])*fr;
+      const pp=localXYZ(lon,lat,0.055);
+      tarr.push(pp[0],pp[1],pp[2],1,0.84,0.42,5.2);
+    }
+    const marks=[[path[0],0.45,0.95,0.62,15],[path[path.length-1],1,0.62,0.38,15]];
+    if(A.peak)marks.push([[A.peak[0],A.peak[1]],1,0.9,0.45,17]);
+    for(const [ll,r,g,b,sz] of marks){
+      const pp=localXYZ(ll[0],ll[1],0.09);
+      tarr.push(pp[0],pp[1],pp[2],r,g,b,sz);
+    }
+  }
+  if(trendBuf)gl.deleteBuffer(trendBuf);
+  trendBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,trendBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(tarr),gl.STATIC_DRAW);
+  trendCount=tarr.length/7;
+  localPathPts=path.map(ll=>localXYZ(ll[0],ll[1],0.1));
+  if(A&&A.peak)localPathPts.push(localXYZ(A.peak[0],A.peak[1],0.16));
+  buildAnno(pl);
+}
+function buildAnno(pl){
+  const box=document.getElementById('anno');box.innerHTML='';annoItems=[];
+  const A=ANNO[pl.id];if(!A)return;
+  function add(lon,lat,cls,html,lift){
+    const el=document.createElement('div');el.className='anno '+cls;el.innerHTML=html;
+    box.appendChild(el);
+    annoItems.push({el,p:localXYZ(lon,lat,lift||0.10)});
+    return el;
+  }
+  const path=A.path;
+  const sEl=add(path[0][0],path[0][1],'start','● 起点<small>'+A.start+'</small>',0.12);
+  add(path[path.length-1][0],path[path.length-1][1],'end','● 终点<small>'+A.end+'</small>',0.12);
+  if(A.peak){
+    const pEl=add(A.peak[0],A.peak[1],'peak',A.peak[2],0.16);
+    if(Math.hypot(A.peak[0]-path[0][0],A.peak[1]-path[0][1])<2.5){
+      sEl.style.marginLeft='-62px';pEl.style.marginLeft='62px';
+    }
+  }
+  for(const nb of (A.nb||[]))add(nb[0],nb[1],'nb',nb[2],0.03);
+  const leg=document.getElementById('localLegend');
+  leg.innerHTML='<b>'+A.trend+'</b>'+
+    '<span><span style="color:#7fdca5">●</span> 起点 '+A.start+'</span>'+
+    '<span><span style="color:#ffaa78">●</span> 终点 '+A.end+'</span>'+
+    (A.peak?'<span><span style="color:#ffe082">▲</span> '+A.peak[2].replace('▲ ','').replace('◆ ','')+'</span>':'')+
+    '<span><span style="color:#ffd76b">━</span> 全程走向线（示意）　<span id="northArrow">↑</span> 北</span>';
+}
+function fitLocalDist(){
+  // 按走向线全程适配：起止点入画、地形边缘溢出渐隐占满屏，不按矩形块算距离
+  const asp=innerWidth/innerHeight,fov=40*Math.PI/180;
+  const m=mat4Mul(rotX(pitchL),rotY(yawL));
+  let hw=0.2,hh=0.2;
+  for(const p of localPathPts){
+    const vx=m[0]*p[0]+m[4]*p[1]+m[8]*p[2], vy=m[1]*p[0]+m[5]*p[1]+m[9]*p[2];
+    hw=Math.max(hw,Math.abs(vx));hh=Math.max(hh,Math.abs(vy));
+  }
+  const dH=hh*1.60/Math.tan(fov/2), dW=hw*1.68/(Math.tan(fov/2)*asp);
+  return Math.max(2.6,Math.max(dH,dW));
+}
+function aimLocalYaw(pl){
+  // 转角让全程走向在竖屏上呈对角线占满屏，保留大致地理方向
+  const A=ANNO[pl.id];if(!A||A.path.length<2)return 0.65;
+  const a=A.path[0],b=A.path[A.path.length-1];
+  const cosLat=Math.max(0.3,Math.cos(pl.lat*Math.PI/180));
+  const dx=(b[0]-a[0])*cosLat,dz=-(b[1]-a[1]);
+  const geo=Math.atan2(b[1]-a[1],dx)*180/Math.PI;
+  let target;
+  if(Math.abs(geo)<=80)target=(geo<0?-1:1)*66;
+  else target=(geo<0?-1:1)*82;
+  let best=0,bd=1e9;
+  for(let d=-180;d<180;d+=1){
+    const yaw=d*Math.PI/180,c=Math.cos(yaw),sn=Math.sin(yaw);
+    const x=c*dx+sn*dz, z=-sn*dx+c*dz;
+    const y=-Math.sin(pitchL)*z;
+    const ang=Math.atan2(y,x)*180/Math.PI;
+    let diff=Math.abs(ang-target);if(diff>180)diff=360-diff;
+    const score=diff+Math.abs(d)*0.01;
+    if(score<bd){bd=score;best=yaw;}
+  }
+  return best;
 }
 function drawLocal(now,offY){
   const asp=innerWidth/innerHeight;
@@ -875,6 +1020,7 @@ function drawLocal(now,offY){
   gl.uniformMatrix3fv(gl.getUniformLocation(prog,'uNM'),false,
     new Float32Array([m[0],m[1],m[2],m[4],m[5],m[6],m[8],m[9],m[10]]));
   gl.uniform1f(gl.getUniformLocation(prog,'uOffY'),offY);
+  gl.uniform2f(gl.getUniformLocation(prog,'uFadeR'),localHalf[0],localHalf[1]);
   gl.bindBuffer(gl.ARRAY_BUFFER,localBuf);
   const aPos=gl.getAttribLocation(prog,'aPos'),aNor=gl.getAttribLocation(prog,'aNor'),
         aCol=gl.getAttribLocation(prog,'aCol'),aWat=gl.getAttribLocation(prog,'aWater');
@@ -882,32 +1028,60 @@ function drawLocal(now,offY){
   gl.enableVertexAttribArray(aNor);gl.vertexAttribPointer(aNor,3,gl.FLOAT,false,40,12);
   gl.enableVertexAttribArray(aCol);gl.vertexAttribPointer(aCol,3,gl.FLOAT,false,40,24);
   gl.enableVertexAttribArray(aWat);gl.vertexAttribPointer(aWat,1,gl.FLOAT,false,40,36);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   gl.drawArrays(gl.TRIANGLES,0,localCount);
-  // 中心标记投影
-  const p=[0,localTopY+0.06,0];
-  const x=mvp[0]*p[0]+mvp[4]*p[1]+mvp[8]*p[2]+mvp[12];
-  const y=mvp[1]*p[0]+mvp[5]*p[1]+mvp[9]*p[2]+mvp[13];
-  const w=mvp[3]*p[0]+mvp[7]*p[1]+mvp[11]*p[2]+mvp[15];
+  gl.disable(gl.BLEND);
+  // 走向线光点
+  if(trendBuf&&trendCount){
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+    drawPoints(trendBuf,trendCount,mvp,offY,0.95,now);
+    gl.depthMask(true);gl.disable(gl.BLEND);
+  }
+  // 标注投影跟随模型
+  for(const it of annoItems){
+    const p=it.p;
+    const x=mvp[0]*p[0]+mvp[4]*p[1]+mvp[8]*p[2]+mvp[12];
+    const y=mvp[1]*p[0]+mvp[5]*p[1]+mvp[9]*p[2]+mvp[13];
+    const w=mvp[3]*p[0]+mvp[7]*p[1]+mvp[11]*p[2]+mvp[15];
+    if(w<=0){it.el.style.display='none';continue;}
+    it.el.style.display='';
+    let sx=(x/w*0.5+0.5)*innerWidth, sy=(0.5-(y/w+offY)*0.5)*innerHeight;
+    if(it.el.classList.contains('nb')){
+      sx=Math.max(44,Math.min(innerWidth-44,sx));
+      sy=Math.max(132,Math.min(innerHeight-150,sy));
+    }
+    it.el.style.left=sx+'px';it.el.style.top=sy+'px';
+  }
+  // 指北针：北向 (0,0,-1) 的屏幕方向
+  const na=document.getElementById('northArrow');
+  if(na){
+    const nx=m[8]*-1, ny=m[9]*-1;
+    na.style.transform='rotate('+(Math.atan2(nx,ny)*180/Math.PI)+'deg)';
+  }
   const lab=document.getElementById('localLabel');
-  lab.style.left=((x/w*0.5+0.5)*innerWidth)+'px';
-  lab.style.top=((0.5-(y/w+offY)*0.5)*innerHeight-46)+'px';
+  lab.style.left='50%';
 }
 function enterLocal(pl){
   if(!gl){selectPlace(pl,false);showTab('detail');return;}
   localPlace=pl;selected=pl;mode='local';
+  pitchL=0.80;
   buildLocal(pl);
-  yawL=0.65;pitchL=0.88;const dEnd=innerWidth<700?8.4:3.15;distL=dEnd+1.6;
-  localAnim={t0:performance.now(),dur:1200,d0:dEnd+1.6,d1:dEnd};
+  yawL=aimLocalYaw(pl);
+  const dEnd=fitLocalDist();distL=dEnd+1.1;
+  localAnim={t0:performance.now(),dur:1200,d0:dEnd+1.1,d1:dEnd};
   autoSpin=false;syncLayerBtns();
   document.getElementById('backBtn').style.display='';
+  const A=ANNO[pl.id];
   const lab=document.getElementById('localLabel');
-  lab.textContent=pl.name+' · 立体特写';
+  lab.textContent=A?A.trend:(pl.name+' · 立体特写');
   lab.style.display='block';lab.style.transform='translateX(-50%)';
-  document.getElementById('hint').textContent='拖动旋转山川 · 双指缩放 · 点模型看详情介绍';
+  document.getElementById('anno').style.display='block';
+  document.getElementById('localLegend').style.display='flex';
+  document.getElementById('hint').textContent='拖动旋转 · 双指缩放 · 点模型看详情介绍';
   document.querySelectorAll('.pin').forEach(e=>e.style.display='none');
   renderPlaceHead(pl);
   document.getElementById('detail').innerHTML=
-    '<p id="pickInfo">'+pl.meta+'。这是'+pl.name+'的立体地形模型，拖动可从四面看山势水势。</p>'+
+    '<p id="pickInfo">'+pl.meta+'。金色走向线为'+pl.name+'全程（示意），绿点起点、橙点终点'+(A&&A.peak?'，'+A.peak[2]+'':'')+'，周边地名作参照。拖动可从四面看山势水势。</p>'+
     '<button class="bigbtn" id="detailBtn">查看详情介绍（四层证据）</button>'+
     '<button class="ghostbtn" id="backBtn2">🌍 返回立体地球</button>';
   document.getElementById('detailBtn').addEventListener('click',showDetail);
@@ -919,6 +1093,8 @@ function exitLocal(){
   mode='earth';localPlace=null;
   document.getElementById('backBtn').style.display='none';
   document.getElementById('localLabel').style.display='none';
+  document.getElementById('anno').style.display='none';
+  document.getElementById('localLegend').style.display='none';
   document.getElementById('hint').textContent='拖动旋转地球 · 点山川湖泊飞入立体特写';
   if(selected)flyTo(selected.lon,selected.lat);
 }
@@ -1115,7 +1291,7 @@ canvas.addEventListener('pointermove',e=>{
     const pts=[...pointers.values()];
     const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
     if(lastPinch>0){
-      if(mode==='local')distL=Math.max(1.85,Math.min(8.5,distL*lastPinch/d));
+      if(mode==='local')distL=Math.max(1.6,Math.min(9.5,distL*lastPinch/d));
       else dist=Math.max(1.65,Math.min(fitDist()*1.15,dist*lastPinch/d));
     }
     lastPinch=d;moved+=10;
@@ -1130,7 +1306,7 @@ function endPointer(e){
 canvas.addEventListener('pointerup',endPointer);
 canvas.addEventListener('pointercancel',endPointer);
 canvas.addEventListener('wheel',e=>{e.preventDefault();
-  if(mode==='local')distL=Math.max(1.85,Math.min(8.5,distL*(e.deltaY>0?1.09:0.92)));
+  if(mode==='local')distL=Math.max(1.6,Math.min(9.5,distL*(e.deltaY>0?1.09:0.92)));
   else dist=Math.max(1.65,Math.min(fitDist()*1.15,dist*(e.deltaY>0?1.09:0.92)));},{passive:false});
 document.getElementById('grab').addEventListener('click',()=>{
   document.getElementById('panel').classList.toggle('min');});
@@ -1211,6 +1387,8 @@ if(gl){
 resize();dist=fitDist();
 addEventListener('resize',resize);
 selected=PLACES[0];renderPlaceHead(PLACES[0]);showTab('places');
+try{const q=new URLSearchParams(location.search).get('place');
+  const qp=q&&PLACES.find(x=>x.id===q);if(qp&&gl)setTimeout(()=>enterLocal(qp),60);}catch(e){}
 document.getElementById('panel').classList.add('min');
 syncLayerBtns();
 requestAnimationFrame(loop);
