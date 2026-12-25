@@ -12,6 +12,8 @@ for c in ch:
 ids = {e['entity_id'] for e in ent}
 if len(ids) != len(ent): errs.append('实体编号重复')
 for e in ent:
+    for k in ['continent','ocean','countries']:
+        if not e.get(k): errs.append(f"{e['name']} 缺{k}")
     for lv in 'ABCD':
         if not e['evidence'].get(lv): errs.append(f"{e['name']} 缺{lv}层证据")
 for r in rel:
@@ -19,7 +21,7 @@ for r in rel:
 for c in clm:
     if c['evidence_level'] not in 'ABCD': errs.append('论断证据等级非法')
 atlas = (ROOT/'frontend/atlas/index.html').read_text()
-for k in ['VOLUMES','enterLocal','drawCosmos','buildLocal','openChapter']:
+for k in ['VOLUMES','enterLocal','drawCosmos','buildLocal','openChapter','WORLD_LABELS','geoHTML']:
     if k not in atlas: errs.append('入口缺 '+k)
 for bad in ['http://','https://cdn','unpkg','maplibre']:
     if bad in atlas.lower(): errs.append('入口不应有外部依赖：'+bad)
