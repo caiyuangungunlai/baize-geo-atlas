@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>地纪 BAIZE GEO ATLAS · 立体地球</title>
-<meta name="description" content="《地纪》BAIZE GEO ATLAS 立体地球：真实高程地形浮雕，山脉湖泊立体，点开山川看四层证据。">
+<title>地纪 BAIZE GEO ATLAS · 宇宙立体地球 · 十二卷</title>
+<meta name="description" content="《地纪：天地山川与全球文明》BAIZE GEO ATLAS：立体地球悬浮于宇宙星体中，点开山川湖泊看立体特写与四层证据，十二卷六十章整体接入。">
 <style>
 :root{--ink:#2b2620;--muted:#7a6f5f;--gold:#b8913f;--gold2:#d9b96a;--card:rgba(255,253,248,.94);--line:#e7ddc9;--a:#1e7a4c;--b:#2456a6;--c:#8a5a1e;--d:#7a3b6e}
 *{box-sizing:border-box}html,body{margin:0;padding:0;height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#16324f 0%,#0b1c30 45%,#050d18 100%);-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);overflow:hidden;background:radial-gradient(55% 42% at 18% 22%,rgba(88,60,160,.42),transparent 70%),radial-gradient(50% 40% at 84% 78%,rgba(14,110,120,.34),transparent 70%),radial-gradient(38% 30% at 72% 14%,rgba(180,90,60,.20),transparent 70%),radial-gradient(120% 90% at 50% 38%,#12283f 0%,#081426 48%,#02050d 100%);-webkit-text-size-adjust:100%}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #pins{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .pin{position:absolute;width:26px;height:26px;margin:-26px 0 0 -13px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);cursor:pointer;pointer-events:auto;background:linear-gradient(135deg,#e8cd85,#b8913f);border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
@@ -40,7 +40,37 @@ h1{margin:2px 0;font-size:20px;line-height:1.25}h1 small{font-size:11.5px;color:
 .place h3{margin:0;font-size:13.5px;white-space:nowrap}.place .meta{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap}
 .note{font-size:11.5px;color:var(--muted);line-height:1.7}
 #pickInfo{font-size:13.5px;line-height:1.7;color:#443c31}
-@media(min-width:900px){#panel{left:auto;width:460px;max-height:64vh}}
+@media(min-width:900px){#panel{left:auto;width:480px;max-height:72vh}}
+.tabs{display:flex;gap:6px;padding:2px 14px 8px;flex:none}
+.tabs button{flex:1;appearance:none;border:1px solid var(--line);background:#fffdf8;color:var(--ink);padding:8px 4px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;min-height:38px}
+.tabs button.on{background:var(--ink);color:#fff}
+#search{width:calc(100% - 28px);margin:0 14px 8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fffdf8;color:var(--ink)}
+.volgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:10px}
+.vol{border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:9px 11px;cursor:pointer}
+.vol.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold2) inset}
+.vol h3{margin:0;font-size:14px}.vol .meta{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
+.chap{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);background:#fffdf8;border-radius:10px;padding:8px 11px;margin:6px 0;cursor:pointer;font-size:13.5px}
+.badge{flex:none;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:#e9e2cf;color:#6b5d3f}
+.badge.done{background:var(--a);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--gold);color:#7a5c17;background:#fdf6e0;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+.bigbtn{display:block;width:100%;appearance:none;border:0;background:linear-gradient(135deg,#c9a24d,#a37c28);color:#fff;font-size:15px;font-weight:800;border-radius:12px;padding:13px;margin:10px 0;cursor:pointer;box-shadow:0 6px 18px rgba(120,90,20,.35)}
+.ghostbtn{display:block;width:100%;appearance:none;border:1px solid var(--line);background:#fffdf8;color:var(--ink);font-size:14px;font-weight:700;border-radius:12px;padding:11px;margin:8px 0;cursor:pointer}
+#reader{position:fixed;inset:0;z-index:20;background:rgba(4,8,16,.72);display:none}
+#reader.open{display:block}
+#readerCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:88vh;background:#fffdf6;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden}
+#readerHead{padding:16px 20px 8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#readerTitle{font-size:19px;font-weight:800;line-height:1.35}
+#readerMeta{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.6}
+#readerClose{flex:none;appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;width:38px;height:38px;font-size:17px;cursor:pointer}
+#readerBody{overflow-y:auto;padding:14px 20px 26px;font-size:15px;line-height:1.9;color:#3d362b;-webkit-overflow-scrolling:touch}
+#readerBody h2{font-size:17px;margin:20px 0 6px}#readerBody h3{font-size:15.5px;margin:16px 0 4px}
+#readerBody blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--gold);background:#fdf6e0;color:#5d4c22}
+#localLabel{position:fixed;z-index:4;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(10,18,28,.78);color:#ffe9b0;font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px;pointer-events:none;display:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.pin.dim{filter:grayscale(.7);opacity:.25!important}
+.pin.dim label{display:none}
+.stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.stats span{font-size:11px;font-weight:800;background:rgba(184,145,63,.14);color:#7a5c17;border-radius:999px;padding:3px 9px}
 </style>
 </head>
 <body>
@@ -48,24 +78,40 @@ h1{margin:2px 0;font-size:20px;line-height:1.25}h1 small{font-size:11.5px;color:
 <div id="pins"></div>
 <header id="hdr">
   <div class="kicker">BAIZE GEO ATLAS · 《地纪》</div>
-  <h1>立体地球 <small>天地山川与全球文明</small></h1>
-  <div class="sub">真实高程地形浮雕：山脉隆起、湖海凹陷。拖动旋转地球，点金色标记或任意地点看介绍。</div>
+  <h1>地纪 · 立体地球 <small>天地山川与全球文明</small></h1>
+  <div class="sub">地球悬浮于宇宙星体之间。点山川湖泊飞入立体特写，再点开详情；十二卷六十章与地点档案整体接入。</div>
+  <div class="stats"><span>十二卷 · 六十章</span><span>20 处地点档案</span><span>四层证据 A–D</span><span>已成文 1 章</span></div>
 </header>
 <div class="layers" id="layers">
+  <button id="volBtn">📚 地纪十二卷</button>
+  <button id="backBtn" style="display:none">🌍 返回地球</button>
   <button data-layer="pins" class="on">山川标记</button>
   <button data-layer="rivers" class="on">江河</button>
   <button data-layer="grat">经纬网</button>
   <button data-layer="spin" class="on">自动旋转</button>
 </div>
-<div id="hint">单指拖动旋转 · 双指缩放 · 点山川看详情</div>
+<div id="hint">拖动旋转地球 · 点山川湖泊飞入立体特写</div>
+<div id="localLabel"></div>
 <section id="panel">
   <div class="grab" id="grab"><div id="panelTitle">昆仑山脉</div><div id="panelMeta"></div></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="vols">十二卷</button>
+    <button data-tab="places" class="on">地点档案</button>
+    <button data-tab="detail">详情介绍</button>
+  </div>
+  <input id="search" type="search" placeholder="搜索山川、湖泊、卷名…">
   <div id="panelBody">
+    <div id="volView" style="display:none"></div>
     <div class="places" id="places"></div>
     <div id="detail"></div>
-    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。免费开放，可随意打赏。</p>
+    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。特写地形由同一高程数据放大并加程序细节增强，为示意模型。倪海厦先生《地纪》构想为考证对象，无可靠出处不归于倪师名下，不假造遗稿。免费开放，可随意打赏。</p>
   </div>
 </section>
+<section id="reader"><div id="readerCard">
+  <div id="readerHead"><div><div id="readerTitle"></div><div id="readerMeta"></div></div>
+  <button id="readerClose" aria-label="关闭">✕</button></div>
+  <div id="readerBody"></div>
+</div></section>
 <script>
 'use strict';
 /* ===== 内嵌真实高程：720x361，0.5°，Int16 米，lon -180.. , lat 90..-90 ===== */
@@ -246,6 +292,26 @@ const PLACES=[
  C:'原住民圣地，2019年起禁止攀登乌鲁鲁以示尊重。',
  D:'原住民“梦创时代”传说属信仰记录。'}
 ];
+
+/* ===== 《地纪》十二卷六十章（与 book/ 章程同步） ===== */
+const VOLUMES=[
+{n:'第一卷',title:'天地之纪',sub:'理论根基 · 天地如何形成，人如何认识天地',desc:'从混沌阴阳到河图洛书、八卦九宫，建立全书的宇宙观与空间观地基。',chapters:['天地初分：从混沌到阴阳','天地人三才：宇宙、地理与人的关系','河图洛书：数字、方位与古代宇宙模型','阴阳五行：自然分类与变化规律','八卦九宫：方位、时序与空间表达'],places:['kunlun','tibet','iceland']},
+{n:'第二卷',title:'山川之纪',sub:'地形如何形成，山脉如何塑造大地',desc:'板块、山系、龙脉考与昆仑之源：传统山脉理论与现代地貌学对照。',chapters:['地球之体：地壳、板块与地质运动','山脉之势：中国与世界主要山系','龙脉考：传统山脉理论的历史与地理解释','昆仑之源：神话地理与真实地貌','盆地、平原与高原：地势决定的环境差异'],places:['kunlun','himalaya','andes','rockies','alps','ural','changbai','kilimanjaro']},
+{n:'第三卷',title:'江河之纪',sub:'水从何来，又如何塑造文明',desc:'降水、冰川、流域与海洋：黄河长江的水文基础，水与城的文明关系。',chapters:['水之本源：降水、冰川与地下水','江河大势：全球主要河流与流域','黄河与长江：中国文明的水文基础','海洋之势：洋流、海岸与海陆关系','水与城：城市、农业及水资源文明'],places:['yangtze','yellow','nile','amazon','baikal','caspian','greatlakes','taihu']},
+{n:'第四卷',title:'风雨之纪',sub:'天地之气如何表现为气候和环境',desc:'大气环流、季风、五运六气的历史与现代检验，气候的长期演变。',chapters:['大气之形：全球大气环流','风之运行：季风、信风与地形风','雨雪寒暑：降水与温度分布','五运六气：传统理论的历史及现代检验','气候变化：地球环境的长期演变'],places:['sahara','iceland','kilimanjaro','amazon']},
+{n:'第五卷',title:'城邑之纪',sub:'人类为何在某些地方建立城市',desc:'城市起源、古都格局、营城思想与全球城市的兴衰迁移。',chapters:['城市起源与地理选址','古都格局与传统营城思想','城市水系、道路与空间结构','山城、港城、平原城市的差异','全球城市的兴衰与迁移'],places:['taihu','yellow','nile','greatlakes']},
+{n:'第六卷',title:'人文之纪',sub:'地理环境与人类文明',desc:'人类迁徙、山川阻隔与民族文化，语言饮食与文明传播。',chapters:['人类起源与全球迁徙','山川阻隔与民族文化','语言、饮食与地域生活','地理环境与社会结构','文明传播与全球交流'],places:['andes','australia','ural','alps','amazon']},
+{n:'第七卷',title:'物产之纪',sub:'土地如何孕育资源与财富',desc:'土壤、农业、中药材与全球药用植物地理，矿产能源与生物多样性。',chapters:['土壤与地力','全球农业与作物分布','中药材与全球药用植物地理','矿产、能源与地质资源','生物多样性与生态资源'],places:['changbai','taihu','amazon','ural','caspian']},
+{n:'第八卷',title:'商贸之纪',sub:'地理如何影响经济与财富流动',desc:'丝绸之路、海上贸易、交通网络与全球财富地理。',chapters:['古代丝绸之路与地理贸易','海上贸易与全球港口','交通网络与产业布局','资源、供应链与全球市场','全球财富地理与区域发展'],places:['caspian','kunlun','greatlakes','yangtze']},
+{n:'第九卷',title:'人体之纪',sub:'人体与天地环境之间的联系',desc:'天地人身、经络、四时地域节律：传统养生思想与现代医学证据严格区分。',chapters:['天地人身：传统医学的整体观','经络与十二经脉理论','四时、地域与人体节律','水土、饮食与健康环境','传统养生理论与现代医学证据'],places:['kunlun','changbai','taihu']},
+{n:'第十卷',title:'山川灵秀之纪',sub:'名山、圣地与人类精神地理',desc:'五岳名山、文明圣地、神话地理：人类为何赋予某些地方神圣意义。',chapters:['中国五岳与传统名山','佛教、道教及其他文明圣地','名山大川与神话地理','历史遗址与文化景观','人类为何赋予某些地方神圣意义'],places:['kunlun','himalaya','changbai','kilimanjaro','australia']},
+{n:'第十一卷',title:'天下之纪',sub:'从中国地理走向全球地理',desc:'亚洲、欧洲、非洲、美洲、大洋洲与极地：全球地理格局总览。',chapters:['亚洲地理与文明','欧洲地理与文明','非洲地理与文明','美洲地理与文明','大洋洲、极地与全球地理格局'],places:['sahara','andes','rockies','alps','australia','iceland']},
+{n:'第十二卷',title:'未来之纪',sub:'数字文明 · 人工智能如何重新认识地球',desc:'全球数字地图、AI知识图谱、卫星遥感与地球数字孪生——本平台即其数字延续。',chapters:['全球数字地图与地理信息系统','AI地理知识图谱','卫星遥感与地球数字孪生','全球资源、气候与文明智能分析','白泽全球地理智慧系统：天地之纪的数字延续'],places:['kunlun','tibet','baikal']}
+];
+const CHAP1_HTML = "<h2>第一章 · 天地初分：从混沌到阴阳</h2>\n<h3>THE FIRST CHAPTER · FROM CHAOS TO YIN AND YANG</h3>\n<blockquote>证据标注：古籍引文为B级，传统模型为C级，现代科学为A级，原创命题为D级。</blockquote>\n<h2>一、天地未分之前，人类如何认识世界？</h2>\n<p>古人仰观天象，俯察地理。抬头是日月星辰运行，低头是山川河流变化。春去秋来，寒暑交替，草木生长，万物凋零。人类最早的哲学问题之一：天地从何而来？万物为何变化？人与天地之间究竟存在怎样的关系？这是《地纪》必须回答的第一个问题。</p>\n<p>天，不仅指天空，也代表日月星辰、天时与运行秩序。地，不仅指土地，也代表山川、河流、草木、万物生存的空间。天有运行，地有承载，万物在二者之间生长变化。《地纪》所研究的地，包括自然环境、空间关系、人类活动及其历史变化。</p>\n<h2>二、古籍中的天地起源观</h2>\n<h3>1.《周易》：易有太极，是生两仪（B级原文 / C级模型）</h3>\n<p>《周易·系辞上传》：「易有太极，是生两仪，两仪生四象，四象生八卦。」太极为万物变化未展开时的整体性根源，两仪通常解释为阴阳，四象（少阳、太阳、少阴、太阴）、八卦（乾坤震巽坎离艮兑）构成描述变化的符号体系——由整体到差异、差异到关系、关系到复杂变化的认知模型。八卦可作传统空间观研究入口，不能直接等同现代地理坐标或地球物理规律。</p>\n<h3>2.《道德经》：有物混成，先天地生（B级原文）</h3>\n<p>《道德经》第二十五章：「有物混成，先天地生。」这是古代哲学对本源、整体与秩序的追问，非现代物理学实验描述。启示：观察局部前先理解整体。研究一座山要看山脉走向、地质、水系、气候与人类活动；研究一座城市要看平原、河流、交通、资源与区域经济。基本方法：<b>先观整体，再察局部；先明关系，再论变化。</b></p>\n<h3>3.《山海经》：以山川建立世界认知（B级文献，逐项分类）</h3>\n<p>《山经》将山峰、河流、矿物、植物联系在一起。现代研究须逐项分类：可与现实对应的地名 / 历史地理价值的山川记录 / 古代物产知识 / 神话祭祀文化象征 / 无法确认的描述。不因记载神山就认定神话为地理事实，也不因含神话否定其知识体系价值。本工程将建山名、地名、水系、物产与现代地图对应数据库。</p>\n<h2>三、现代科学如何认识天地？（A级）</h2>\n<p>地球是不断运动变化的行星：大气圈、水圈、岩石圈、生物圈、人类活动系统彼此影响。地形影响局部气候，气候影响植被农业，水资源影响聚落，人类活动改变土地利用——复杂的地球系统。</p>\n<p>传统思想 · 现代对应研究方向 · 注意</p>\n<p>天时 · 天文、气候、季节 · 概念不完全相同</p>\n<p>地势 · 地形、地质、海拔 · 可直接测量</p>\n<p>水脉 · 河网、流域、地下水 · 需具体定义</p>\n<p>地气 · 温度、湿度、气流、地表能量 · 不能简单画等号</p>\n<p>阴阳 · 对立互补变化的哲学模型 · 非物理能量分类</p>\n<p>五行 · 传统分类与关系模型 · 非五种化学元素</p>\n<p>传统术语可保留，现代科学概念必须有明确操作性定义。</p>\n<h2>四、从天地阴阳理解中国地理</h2>\n<p>山南水北常称阳，山北水南常称阴，与太阳照射及地形位置有关；具体环境还受纬度、坡度、海拔、季节、云量、遮挡影响。可把传统阴阳观转化为可研究变量：坡向、日照时数、地表温度、土壤湿度、植被覆盖、海拔、降水差异。这是建立可检验对应假设，不是证明阴阳是某种物理量。</p>\n<h2>五、原创研究命题一：天地整体关联原理（D级）</h2>\n<p>任何地理对象都不能脱离空间环境、自然条件、历史过程和人类活动孤立理解。一座山五层关系：山体本身（位置海拔坡度地质）/ 自然环境（气候水文生态植被）/ 人类活动（聚落农业交通资源）/ 历史文明（迁徙贸易信仰文化）/ 传统思想与现代解释（文献、易学、科学验证）。此模型为AI研究引擎基础：输入地名，展开整个地理关系网络。</p>\n<h2>六、结语：天地是一本没有写完的书</h2>\n<p>古人以眼观天地、以身感寒暑、以经验识山川；今人有卫星、全球地图、遥感、超算与人工智能。工具越先进，越应谦逊——看到的是不断增加的数据，不是穷尽的天地。</p>\n<p>《周易》：「仰以观于天文，俯以察于地理，是故知幽明之故。」仰观天文识时间天象，俯察地理识空间山川，中察人事理解人类如何在天地间生活。</p>\n<p>天地无言，山川有迹；古籍留其象，科学求其证，AI助人通其理。</p>\n<p>第一卷第一章，完。下一章：天地人三才——宇宙、地理与人的关系。</p>\n<h2>参考文献与数据来源</h2>\n<p>《周易·系辞上传》《道德经》第二十五章《山海经·山经》（B级）；地球系统科学通识（A级，正式版补具体出处与版本）。</p>";
+const SPAN={kunlun:[26,13],himalaya:[24,11],tibet:[30,16],yangtze:[22,12],yellow:[20,14],baikal:[18,12],caspian:[16,16],sahara:[34,17],nile:[16,20],amazon:[30,17],andes:[16,24],rockies:[20,18],alps:[18,10],greatlakes:[20,12],iceland:[14,9],kilimanjaro:[13,10],ural:[16,18],changbai:[14,10],taihu:[11,8],australia:[24,16]};
+function volsOfPlace(id){const out=[];VOLUMES.forEach((v,i)=>{if(v.places.includes(id))out.push(i);});return out;}
+
 /* 主要江河（示意折线 lon,lat） */
 const RIVERS=[
 [[91,33],[97,29],[102,29],[108,30],[112,30.6],[116,30],[119,32],[121.5,31.2]],
@@ -269,7 +335,7 @@ const RIVERS=[
 ];
 /* ===== WebGL 立体地球 ===== */
 const canvas=document.getElementById('gl');
-const gl=canvas.getContext('webgl',{antialias:true,alpha:false})||canvas.getContext('experimental-webgl');
+const gl=canvas.getContext('webgl',{antialias:true,alpha:true})||canvas.getContext('experimental-webgl');
 if(!gl){document.getElementById('detail').innerHTML='<p>此设备不支持 WebGL，立体地球无法渲染；下方地点档案仍可阅读。</p>';}
 const VS=`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute float aWater;
 uniform mat4 uMVP;uniform mat3 uNM;uniform float uOffY;
@@ -367,6 +433,127 @@ function buildLines(){
   for(let lat=-60;lat<=60;lat+=20){const pts=[];for(let lon=-180;lon<=180;lon+=3)pts.push([lon,lat]);grat.push(lineBuffer(pts));}
   lineBufs.grat=grat;
 }
+
+const VSF=`attribute vec3 aPos;attribute vec3 aCol;uniform mat4 uMVP;uniform float uOffY;varying vec3 vCol;
+void main(){vec4 p=uMVP*vec4(aPos,1.0);p.y+=uOffY*p.w;gl_Position=p;vCol=aCol;}`;
+const FSF=`precision mediump float;varying vec3 vCol;void main(){gl_FragColor=vec4(vCol,1.0);}`;
+const VSP=`attribute vec3 aPos;attribute vec3 aCol;attribute float aSize;
+uniform mat4 uMVP;uniform float uOffY;uniform float uTime;uniform float uPx;varying vec3 vCol;varying float vTw;
+void main(){vec4 p=uMVP*vec4(aPos,1.0);p.y+=uOffY*p.w;gl_Position=p;vCol=aCol;
+vTw=0.75+0.25*sin(uTime*0.0016+aPos.x*7.0+aPos.y*13.0);
+gl_PointSize=aSize*uPx*(0.85+0.3*vTw);}`;
+const FSP=`precision mediump float;varying vec3 vCol;varying float vTw;uniform float uAlpha;
+void main(){vec2 d=gl_PointCoord-0.5;float a=smoothstep(0.5,0.05,length(d))*uAlpha*vTw;
+gl_FragColor=vec4(vCol,a);}`;
+const VSH=`attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uMVP;uniform mat3 uNM;uniform float uOffY;
+varying vec3 vNor;void main(){vec4 p=uMVP*vec4(aPos,1.0);p.y+=uOffY*p.w;gl_Position=p;vNor=normalize(uNM*aNor);}`;
+const FSH=`precision mediump float;varying vec3 vNor;uniform vec3 uColor;uniform float uPow;uniform float uAlpha;uniform float uInvert;
+void main(){float d=max(normalize(vNor).z,0.0);float f=mix(pow(1.0-d,uPow),pow(d,uPow),uInvert);
+gl_FragColor=vec4(uColor,f*uAlpha);}`;
+let progF,progP,progH,celest={},starBuf,starCount,mwBuf,mwCount,cloudBuf,cloudCount,orbitBufs=[],meteorBuf;
+function hash2(x,y){const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v);}
+function noise2(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+ const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+ return hash2(xi,yi)*(1-u)*(1-v)+hash2(xi+1,yi)*u*(1-v)+hash2(xi,yi+1)*(1-u)*v+hash2(xi+1,yi+1)*u*v;}
+function fbm(x,y){return noise2(x,y)*0.55+noise2(x*2.1,y*2.1)*0.3+noise2(x*4.3,y*4.3)*0.15;}
+function sphereMesh(r,colorFn,seg){
+  seg=seg||44;const verts=[];
+  function pt(lon,lat){const p=llToXYZ(lon,lat,r),c=colorFn(lon,lat);return [p[0],p[1],p[2],c[0],c[1],c[2]];}
+  for(let j=0;j<seg/2;j++){const lat1=90-j/(seg/2)*180,lat2=90-(j+1)/(seg/2)*180;
+    for(let i=0;i<seg;i++){const lon1=-180+i/seg*360,lon2=-180+(i+1)/seg*360;
+      const a=pt(lon1,lat1),b=pt(lon2,lat1),c=pt(lon1,lat2),d=pt(lon2,lat2);
+      verts.push(...a,...c,...b,...b,...c,...d);}}
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+  return {buf,count:verts.length/6};
+}
+function haloMesh(r){
+  const seg=40,verts=[];
+  function pt(lon,lat){const p=llToXYZ(lon,lat,r),n=llToXYZ(lon,lat,1);return [p[0],p[1],p[2],n[0],n[1],n[2]];}
+  for(let j=0;j<seg/2;j++){const lat1=90-j/(seg/2)*180,lat2=90-(j+1)/(seg/2)*180;
+    for(let i=0;i<seg;i++){const lon1=-180+i/seg*360,lon2=-180+(i+1)/seg*360;
+      const a=pt(lon1,lat1),b=pt(lon2,lat1),c=pt(lon1,lat2),d=pt(lon2,lat2);
+      verts.push(...a,...c,...b,...b,...c,...d);}}
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+  return {buf,count:verts.length/6};
+}
+function buildCosmos(){
+  // 星空 + 银河带
+  function starPoints(n,band){
+    const arr=[];
+    for(let i=0;i<n;i++){
+      let x,y,z;
+      if(band){const a=Math.random()*Math.PI*2,g=(Math.random()+Math.random()+Math.random()-1.5)*0.16;
+        x=Math.cos(a);z=Math.sin(a);y=g;
+        const tilt=0.62,cy=y*Math.cos(tilt)-z*Math.sin(tilt),cz=y*Math.sin(tilt)+z*Math.cos(tilt);y=cy;z=cz;
+      }else{const u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);
+        x=r*Math.cos(th);y=u;z=r*Math.sin(th);}
+      const R=44,L=Math.hypot(x,y,z);x=x/L*R;y=y/L*R;z=z/L*R;
+      const t=Math.random(),c=t<0.62?[1,1,1]:t<0.82?[0.75,0.85,1]:[1,0.88,0.66];
+      const bright=band?0.35+Math.random()*0.4:0.55+Math.random()*0.45;
+      arr.push(x,y,z,c[0]*bright,c[1]*bright,c[2]*bright,band?1+Math.random()*1.6:1.1+Math.pow(Math.random(),2.4)*3.2);
+    }
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
+    return {buf,count:n};
+  }
+  const st=starPoints(2600,false);starBuf=st.buf;starCount=st.count;
+  const mw=starPoints(1900,true);mwBuf=mw.buf;mwCount=mw.count;
+  // 云层点簇
+  const carr=[];
+  for(let i=0;i<9000;i++){
+    const lon=Math.random()*360-180,lat=Math.asin(Math.random()*2-1)*180/Math.PI;
+    if(fbm(lon*0.055+9,lat*0.09+3)<0.56)continue;
+    const p=llToXYZ(lon,lat,1.088);
+    carr.push(p[0],p[1],p[2],1,1,1,7+Math.random()*15);
+  }
+  cloudBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cloudBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(carr),gl.STATIC_DRAW);
+  cloudCount=carr.length/7;
+  // 天体
+  celest.sun=sphereMesh(2.5,(lon,lat)=>{const n=fbm(lon*0.08,lat*0.08);
+    return [1,0.72+0.24*n,0.34+0.34*n];});
+  celest.sunHalo=haloMesh(5.2);
+  celest.atmo=haloMesh(1.17);
+  celest.moon=sphereMesh(0.26,(lon,lat)=>{const n=fbm(lon*0.14+40,lat*0.14);
+    const g=0.52+0.34*n;return [g,g,g*1.02];});
+  celest.mars=sphereMesh(0.52,(lon,lat)=>{const n=fbm(lon*0.07+80,lat*0.07);
+    if(Math.abs(lat)>72)return [0.95,0.93,0.9];
+    return [0.62+0.3*n,0.30+0.16*n,0.16+0.08*n];});
+  celest.jupiter=sphereMesh(1.15,(lon,lat)=>{const b=0.5+0.5*Math.sin(lat*0.55+fbm(lon*0.05,lat*0.2)*2.4);
+    const spot=(Math.abs(lon-40)<26&&Math.abs(lat+20)<11)?1:0;
+    if(spot)return [0.78,0.36,0.24];
+    return [0.72+0.2*b,0.58+0.18*b,0.42+0.16*b];});
+  celest.saturn=sphereMesh(0.85,(lon,lat)=>{const b=0.5+0.5*Math.sin(lat*0.4);
+    return [0.80+0.12*b,0.70+0.12*b,0.52+0.12*b];});
+  celest.venus=sphereMesh(0.4,(lon,lat)=>{const n=fbm(lon*0.06+7,lat*0.3);
+    return [0.92,0.80+0.1*n,0.58+0.14*n];});
+  // 土星环
+  const rarr=[];
+  for(let i=0;i<72;i++){const a1=i/72*Math.PI*2,a2=(i+1)/72*Math.PI*2;
+    for(const [r1,r2,sh] of [[1.15,1.55,0.75],[1.6,2.05,0.55]]){
+      const q=[[r1,a1],[r2,a1],[r1,a2],[r2,a2]];
+      const vs=q.map(([r,a])=>[Math.cos(a)*r,0,Math.sin(a)*r,0.85*sh,0.76*sh,0.58*sh]);
+      rarr.push(...vs[0],...vs[1],...vs[2],...vs[1],...vs[3],...vs[2]);}}
+  const rbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,rbuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(rarr),gl.STATIC_DRAW);
+  celest.ring={buf:rbuf,count:rarr.length/6};
+  // 轨道圈
+  for(const [R,tilt] of [[2.35,0.24],[3.3,-0.14]]){
+    const pts=[];
+    for(let i=0;i<=90;i++){const a=i/90*Math.PI*2;
+      pts.push([Math.cos(a)*R,Math.sin(a)*R*Math.sin(tilt),Math.sin(a)*R*Math.cos(tilt)]);}
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts.flat()),gl.STATIC_DRAW);
+    orbitBufs.push({buf,count:pts.length});
+  }
+  meteorBuf=gl.createBuffer();
+}
+function translateM(x,y,z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);return o;}
+function rotZ(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]);}
+let cloudDrift=0,meteor=null,nextMeteor=performance.now()+3500;
+
 /* 矩阵 */
 function mat4Mul(a,b){const o=new Float32Array(16);
  for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
@@ -378,6 +565,8 @@ function transZ(z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,z,1]);r
 /* 状态 */
 let yaw=-88*Math.PI/180,pitch=30*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showRivers=true,showGrat=false;
 let flyAnim=null,velYaw=0,lastT=performance.now();
+let mode='earth',localPlace=null,localBuf=null,localCount=0,localTopY=0.4;
+let yawL=0.65,pitchL=0.88,distL=3.15,localAnim=null,volFilter=null,curTab='places';
 function fitDist(){
   const asp=innerWidth/innerHeight,fov=40*Math.PI/180;
   const hfov=2*Math.atan(Math.tan(fov/2)*asp);
@@ -396,10 +585,110 @@ function layoutUI(){
   hint.style.display=innerWidth<560?'none':'block';
 }
 function modelMat(){return mat4Mul(rotX(pitch),rotY(yaw));}
+function drawFlat(mesh,mvp,offY){
+  gl.useProgram(progF);
+  gl.uniformMatrix4fv(gl.getUniformLocation(progF,'uMVP'),false,mvp);
+  gl.uniform1f(gl.getUniformLocation(progF,'uOffY'),offY);
+  gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);
+  const aP=gl.getAttribLocation(progF,'aPos'),aC=gl.getAttribLocation(progF,'aCol');
+  gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);
+  gl.enableVertexAttribArray(aC);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12);
+  gl.drawArrays(gl.TRIANGLES,0,mesh.count);
+}
+function drawPoints(buf,count,mvp,offY,alpha,now){
+  gl.useProgram(progP);
+  gl.uniformMatrix4fv(gl.getUniformLocation(progP,'uMVP'),false,mvp);
+  gl.uniform1f(gl.getUniformLocation(progP,'uOffY'),offY);
+  gl.uniform1f(gl.getUniformLocation(progP,'uTime'),now);
+  gl.uniform1f(gl.getUniformLocation(progP,'uPx'),Math.min(devicePixelRatio||1,2));
+  gl.uniform1f(gl.getUniformLocation(progP,'uAlpha'),alpha);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  const aP=gl.getAttribLocation(progP,'aPos'),aC=gl.getAttribLocation(progP,'aCol'),aS=gl.getAttribLocation(progP,'aSize');
+  gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,28,0);
+  gl.enableVertexAttribArray(aC);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,28,12);
+  gl.enableVertexAttribArray(aS);gl.vertexAttribPointer(aS,1,gl.FLOAT,false,28,24);
+  gl.drawArrays(gl.POINTS,0,count);
+}
+function drawHalo(mesh,mvp,model,color,pow,alpha,invert,offY){
+  gl.useProgram(progH);
+  gl.uniformMatrix4fv(gl.getUniformLocation(progH,'uMVP'),false,mvp);
+  gl.uniformMatrix3fv(gl.getUniformLocation(progH,'uNM'),false,
+    new Float32Array([model[0],model[1],model[2],model[4],model[5],model[6],model[8],model[9],model[10]]));
+  gl.uniform1f(gl.getUniformLocation(progH,'uOffY'),offY);
+  gl.uniform3fv(gl.getUniformLocation(progH,'uColor'),color);
+  gl.uniform1f(gl.getUniformLocation(progH,'uPow'),pow);
+  gl.uniform1f(gl.getUniformLocation(progH,'uAlpha'),alpha);
+  gl.uniform1f(gl.getUniformLocation(progH,'uInvert'),invert);
+  gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);
+  const aP=gl.getAttribLocation(progH,'aPos'),aN=gl.getAttribLocation(progH,'aNor');
+  gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);
+  gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,24,12);
+  gl.drawArrays(gl.TRIANGLES,0,mesh.count);
+}
+function drawCosmos(now,offY){
+  const asp=innerWidth/innerHeight;
+  const base=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),transZ(-dist));
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.depthMask(false);
+  drawPoints(mwBuf,mwCount,base,offY,0.5,now);
+  drawPoints(starBuf,starCount,base,offY,0.95,now);
+  gl.depthMask(true);gl.disable(gl.BLEND);
+  // 太阳 + 光晕（左上）
+  const sunM=mat4Mul(base,translateM(-17,10.5,-36));
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);
+  drawHalo(celest.sunHalo,sunM,translateM(0,0,0),[1,0.72,0.34],2.2,0.5,1,offY);
+  gl.depthMask(true);gl.disable(gl.BLEND);
+  drawFlat(celest.sun,sunM,offY);
+  // 行星环绕
+  const spin=now*0.00002;
+  drawFlat(celest.jupiter,mat4Mul(base,mat4Mul(translateM(11.5,6.2,-30),rotY(spin*3))),offY);
+  drawFlat(celest.mars,mat4Mul(base,mat4Mul(translateM(-10.5,-5.6,-26),rotY(spin*5))),offY);
+  drawFlat(celest.venus,mat4Mul(base,mat4Mul(translateM(13.5,-3.4,-24),rotY(spin*2))),offY);
+  const satM=mat4Mul(base,mat4Mul(translateM(10.8,-7.6,-32),mat4Mul(rotX(0.42),rotZ(-0.18))));
+  drawFlat(celest.saturn,satM,offY);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  drawFlat(celest.ring,satM,offY);
+  gl.disable(gl.BLEND);
+  // 轨道圈
+  gl.useProgram(prog2);
+  gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,base);
+  gl.uniform1f(gl.getUniformLocation(prog2,'uOffY'),offY);
+  gl.uniform1f(gl.getUniformLocation(prog2,'uLift'),0);
+  gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),[0.85,0.75,0.5,0.28]);
+  const aP2=gl.getAttribLocation(prog2,'aPos');gl.enableVertexAttribArray(aP2);
+  gl.enable(gl.BLEND);
+  for(const o of orbitBufs){gl.bindBuffer(gl.ARRAY_BUFFER,o.buf);
+    gl.vertexAttribPointer(aP2,3,gl.FLOAT,false,0,0);
+    gl.drawArrays(gl.LINE_STRIP,0,o.count);}
+  gl.disable(gl.BLEND);
+  // 流星
+  if(!meteor&&now>nextMeteor){
+    meteor={t0:now,x:-14+Math.random()*20,y:6+Math.random()*7,vx:9+Math.random()*6,vy:-4-Math.random()*3};
+  }
+  if(meteor){
+    const t=(now-meteor.t0)/1000;
+    if(t>1.1){meteor=null;nextMeteor=now+4000+Math.random()*6000;}
+    else{
+      const hx=meteor.x+meteor.vx*t,hy=meteor.y+meteor.vy*t;
+      const pts=new Float32Array([hx,hy,-34,hx-meteor.vx*0.16,hy-meteor.vy*0.16,-34]);
+      gl.bindBuffer(gl.ARRAY_BUFFER,meteorBuf);
+      gl.bufferData(gl.ARRAY_BUFFER,pts,gl.DYNAMIC_DRAW);
+      gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),[1,0.95,0.8,Math.sin(Math.PI*Math.min(1,t))*0.9]);
+      gl.enable(gl.BLEND);
+      gl.vertexAttribPointer(aP2,3,gl.FLOAT,false,0,0);
+      gl.drawArrays(gl.LINE_STRIP,0,2);
+      gl.disable(gl.BLEND);
+    }
+  }
+}
 function draw(){
   if(!gl)return;
-  gl.clearColor(0.02,0.05,0.10,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const now=performance.now();
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
+  const offY0=innerWidth<900?0.10:0.02;
+  drawCosmos(now,offY0);
+  if(mode==='local'){drawLocal(now,offY0);return;}
   const asp=innerWidth/innerHeight;
   const mvp=mat4Mul(perspective(40*Math.PI/180,asp,0.1,20),mat4Mul(transZ(-dist),modelMat()));
   const offY=innerWidth<900?0.10:0.02;
@@ -434,6 +723,20 @@ function draw(){
   }
   if(showGrat)drawLines(lineBufs.grat,[1,1,1,0.35],0.006);
   if(showRivers)drawLines(lineBufs.rivers,[0.35,0.75,1.0,0.95],0.008);
+  // 云层（随地球转动并缓慢漂移）
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  const cloudMvp=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),
+    mat4Mul(transZ(-dist),mat4Mul(rotX(pitch),rotY(yaw+cloudDrift))));
+  drawPoints(cloudBuf,cloudCount,cloudMvp,offY,0.34,now);
+  // 大气辉光
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  drawHalo(celest.atmo,mvp,modelMat(),[0.3,0.55,0.95],3.0,0.85,0,offY);
+  gl.depthMask(true);gl.disable(gl.BLEND);
+  // 月亮绕地运行
+  const ma=now*0.000045;
+  const moonPos=[Math.cos(ma)*2.35,Math.sin(ma)*2.35*Math.sin(0.24),Math.sin(ma)*2.35*Math.cos(0.24)];
+  const base2=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),transZ(-dist));
+  drawFlat(celest.moon,mat4Mul(base2,mat4Mul(translateM(moonPos[0],moonPos[1],moonPos[2]),rotY(ma))),offY);
   updatePins(mvp,offY);
 }
 function project(lon,lat,mvp,offY){
@@ -454,7 +757,7 @@ function buildPins(){
   PLACES.forEach((pl,i)=>{
     const d=document.createElement('div');d.className='pin';d.dataset.id=pl.id;
     d.innerHTML='<span>'+(i+1)+'</span><label>'+pl.name+'</label>';
-    d.addEventListener('click',ev=>{ev.stopPropagation();selectPlace(pl,true);});
+    d.addEventListener('click',ev=>{ev.stopPropagation();enterLocal(pl);});
     pinsEl.appendChild(d);pinEls[pl.id]=d;
   });
 }
@@ -467,24 +770,242 @@ function updatePins(mvp,offY){
     el.style.display='flex';
     el.style.left=pr.sx+'px';el.style.top=pr.sy+'px';
     el.style.opacity=Math.min(1,(pr.facing-0.16)*3);
+    el.classList.toggle('dim',!!volFilter&&!volFilter.includes(pl.id));
   }
 }
-/* 详情面板 */
-let selected=null;
-function selectPlace(pl,fly){
-  selected=pl;
+
+/* ===== 立体特写：具体山川湖泊模型 ===== */
+function buildLocal(pl){
+  const span=SPAN[pl.id]||[16,11],spanLon=span[0],spanLat=span[1];
+  const NX=150,NY=104,cosLat=Math.max(0.3,Math.cos(pl.lat*Math.PI/180));
+  const k=2.35/(spanLon*cosLat);
+  let wl=lakeAt(pl.lon,pl.lat); if(wl===null)wl=0;
+  const grid=[];
+  let mn=1e9,mx=-1e9;
+  for(let j=0;j<=NY;j++){
+    grid.push([]);
+    const lat=pl.lat+spanLat/2-j/NY*spanLat;
+    for(let i=0;i<=NX;i++){
+      const lon=pl.lon-spanLon/2+i/NX*spanLon;
+      let e=elevAt(lon,lat);
+      const lk=lakeAt(lon,lat);
+      let water=0;
+      if(lk!==null&&e>-50){e=Math.min(e,lk);water=1;}
+      if(e<=wl&&wl<=0){water=1;}
+      if(lk!==null)water=1;
+      let h=e;
+      if(water)h=(lk!==null?lk:wl);
+      else{
+        const amp=Math.min(300,Math.max(0,e)*0.055+36);
+        h=e+(fbm(lon*2.6+pl.lon,lat*2.6)-0.5)*2*amp;
+      }
+      grid[j].push({lon,lat,e,h,water});
+      if(h<mn)mn=h; if(h>mx)mx=h;
+    }
+  }
+  const base=Math.min(mn,wl)-Math.max(120,(mx-mn)*0.06);
+  const yScale=0.66/Math.max(mx-base,420);
+  const yOf=h=>(h-base)*yScale-0.30;
+  localTopY=yOf(mx);
+  const pos=[];
+  for(let j=0;j<=NY;j++){pos.push([]);
+    for(let i=0;i<=NX;i++){
+      const g=grid[j][i];
+      pos[j].push([(g.lon-pl.lon)*cosLat*k,yOf(g.h),-(g.lat-pl.lat)*k]);
+    }}
+  const verts=[];
+  function pushVert(j,i,nx,ny,nz){
+    const g=grid[j][i],p=pos[j][i];
+    const eE=grid[j][Math.min(NX,i+1)].e,eW=grid[j][Math.max(0,i-1)].e;
+    const eN=grid[Math.max(0,j-1)][i].e,eS=grid[Math.min(NY,j+1)][i].e;
+    const slope=Math.min(1,Math.max(Math.abs(eE-eW),Math.abs(eN-eS))/2600);
+    const c=colorOf(g.lon,g.lat,g.water?Math.min(g.e,g.h):g.e,slope);
+    verts.push(p[0],p[1],p[2],nx,ny,nz,c[0],c[1],c[2],g.water);
+  }
+  const normals=[];
+  for(let j=0;j<=NY;j++){normals.push([]);
+    for(let i=0;i<=NX;i++){
+      const a=pos[j][Math.min(NX,i+1)],b=pos[j][Math.max(0,i-1)];
+      const c=pos[Math.min(NY,j+1)][i],d=pos[Math.max(0,j-1)][i];
+      const ux=a[0]-b[0],uy=a[1]-b[1],uz=a[2]-b[2],vx=c[0]-d[0],vy=c[1]-d[1],vz=c[2]-d[2];
+      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+      if(ny<0){nx=-nx;ny=-ny;nz=-nz;}
+      const L=Math.hypot(nx,ny,nz)||1;
+      normals[j].push([nx/L,ny/L,nz/L]);
+    }}
+  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){
+    const quad=[[j,i],[j+1,i],[j,i+1],[j,i+1],[j+1,i],[j+1,i+1]];
+    for(const [jj,ii] of quad){const n=normals[jj][ii];pushVert(jj,ii,n[0],n[1],n[2]);}
+  }
+  // 实体侧壁（模型基座）
+  const yBot=yOf(base)-0.14;
+  function wall(p1,p2){
+    const c=[0.36,0.29,0.21];
+    const vs=[[p1[0],p1[1],p1[2]],[p2[0],p2[1],p2[2]],[p1[0],yBot,p1[2]],
+              [p2[0],p2[1],p2[2]],[p2[0],yBot,p2[2]],[p1[0],yBot,p1[2]]];
+    for(const v of vs)verts.push(v[0],v[1],v[2],0,0,1,c[0],c[1],c[2],0);
+  }
+  for(let i=0;i<NX;i++){wall(pos[0][i],pos[0][i+1]);wall(pos[NY][i+1],pos[NY][i]);}
+  for(let j=0;j<NY;j++){wall(pos[j+1][0],pos[j][0]);wall(pos[j][NX],pos[j+1][NX]);}
+  if(localBuf)gl.deleteBuffer(localBuf);
+  localBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,localBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+  localCount=verts.length/10;
+}
+function drawLocal(now,offY){
+  const asp=innerWidth/innerHeight;
+  const mvp=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),
+    mat4Mul(transZ(-distL),mat4Mul(rotX(pitchL),rotY(yawL))));
+  gl.useProgram(prog);
+  gl.uniformMatrix4fv(gl.getUniformLocation(prog,'uMVP'),false,mvp);
+  const m=mat4Mul(rotX(pitchL),rotY(yawL));
+  gl.uniformMatrix3fv(gl.getUniformLocation(prog,'uNM'),false,
+    new Float32Array([m[0],m[1],m[2],m[4],m[5],m[6],m[8],m[9],m[10]]));
+  gl.uniform1f(gl.getUniformLocation(prog,'uOffY'),offY);
+  gl.bindBuffer(gl.ARRAY_BUFFER,localBuf);
+  const aPos=gl.getAttribLocation(prog,'aPos'),aNor=gl.getAttribLocation(prog,'aNor'),
+        aCol=gl.getAttribLocation(prog,'aCol'),aWat=gl.getAttribLocation(prog,'aWater');
+  gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,40,0);
+  gl.enableVertexAttribArray(aNor);gl.vertexAttribPointer(aNor,3,gl.FLOAT,false,40,12);
+  gl.enableVertexAttribArray(aCol);gl.vertexAttribPointer(aCol,3,gl.FLOAT,false,40,24);
+  gl.enableVertexAttribArray(aWat);gl.vertexAttribPointer(aWat,1,gl.FLOAT,false,40,36);
+  gl.drawArrays(gl.TRIANGLES,0,localCount);
+  // 中心标记投影
+  const p=[0,localTopY+0.06,0];
+  const x=mvp[0]*p[0]+mvp[4]*p[1]+mvp[8]*p[2]+mvp[12];
+  const y=mvp[1]*p[0]+mvp[5]*p[1]+mvp[9]*p[2]+mvp[13];
+  const w=mvp[3]*p[0]+mvp[7]*p[1]+mvp[11]*p[2]+mvp[15];
+  const lab=document.getElementById('localLabel');
+  lab.style.left=((x/w*0.5+0.5)*innerWidth)+'px';
+  lab.style.top=((0.5-(y/w+offY)*0.5)*innerHeight-46)+'px';
+}
+function enterLocal(pl){
+  if(!gl){selectPlace(pl,false);showTab('detail');return;}
+  localPlace=pl;selected=pl;mode='local';
+  buildLocal(pl);
+  yawL=0.65;pitchL=0.88;distL=4.7;
+  localAnim={t0:performance.now(),dur:1200,d0:4.7,d1:3.15};
+  autoSpin=false;syncLayerBtns();
+  document.getElementById('backBtn').style.display='';
+  const lab=document.getElementById('localLabel');
+  lab.textContent='📍 '+pl.name+' · 立体特写';
+  lab.style.display='block';lab.style.transform='translateX(-50%)';
+  document.getElementById('hint').textContent='拖动旋转山川 · 双指缩放 · 点模型看详情介绍';
+  document.querySelectorAll('.pin').forEach(e=>e.style.display='none');
+  renderPlaceHead(pl);
+  document.getElementById('detail').innerHTML=
+    '<p id="pickInfo">'+pl.meta+'。这是'+pl.name+'的立体地形模型，拖动可从四面看山势水势。</p>'+
+    '<button class="bigbtn" id="detailBtn">查看详情介绍（四层证据）</button>'+
+    '<button class="ghostbtn" id="backBtn2">🌍 返回立体地球</button>';
+  document.getElementById('detailBtn').addEventListener('click',showDetail);
+  document.getElementById('backBtn2').addEventListener('click',exitLocal);
+  showTab('detail');
+  document.getElementById('panel').classList.remove('min');
+}
+function exitLocal(){
+  mode='earth';localPlace=null;
+  document.getElementById('backBtn').style.display='none';
+  document.getElementById('localLabel').style.display='none';
+  document.getElementById('hint').textContent='拖动旋转地球 · 点山川湖泊飞入立体特写';
+  if(selected)flyTo(selected.lon,selected.lat);
+}
+function renderPlaceHead(pl){
   document.querySelectorAll('.pin').forEach(e=>e.classList.toggle('sel',e.dataset.id===pl.id));
   document.querySelectorAll('.place').forEach(e=>e.classList.toggle('sel',e.dataset.id===pl.id));
   document.getElementById('panelTitle').textContent=pl.name;
   document.getElementById('panelMeta').textContent=pl.meta+' · '+Math.abs(pl.lon)+'°'+(pl.lon>=0?'E':'W')+' '+Math.abs(pl.lat)+'°'+(pl.lat>=0?'N':'S');
+}
+function showDetail(){
+  const pl=selected;if(!pl)return;
+  renderPlaceHead(pl);
+  const chips=volsOfPlace(pl.id).map(i=>'<button class="chip" data-vol="'+i+'">📚 '+VOLUMES[i].n+'《'+VOLUMES[i].title+'》</button>').join('');
   document.getElementById('detail').innerHTML=
     '<div class="layer lA"><span class="tag tA">A 实测</span>'+pl.A+'</div>'+
     '<div class="layer lB"><span class="tag tB">B 文献</span>'+pl.B+'</div>'+
     '<div class="layer lC"><span class="tag tC">C 文化</span>'+pl.C+'</div>'+
-    '<div class="layer lD"><span class="tag tD">D 传统</span>'+pl.D+'</div>';
+    '<div class="layer lD"><span class="tag tD">D 传统</span>'+pl.D+'</div>'+
+    '<p class="note" style="margin-top:10px">所属卷章（点开进入书章）：</p><div class="chips">'+chips+'</div>'+
+    (mode==='earth'?'<button class="bigbtn" id="enterBtn">⛰ 进入立体特写模型</button>'
+                    :'<button class="ghostbtn" id="backBtn2">🌍 返回立体地球</button>');
+  document.querySelectorAll('#detail .chip').forEach(c=>
+    c.addEventListener('click',()=>selectVolume(+c.dataset.vol,false)));
+  const eb=document.getElementById('enterBtn');
+  if(eb)eb.addEventListener('click',()=>enterLocal(pl));
+  const bb=document.getElementById('backBtn2');
+  if(bb)bb.addEventListener('click',exitLocal);
+  showTab('detail');
   document.getElementById('panel').classList.remove('min');
-  if(fly)flyTo(pl.lon,pl.lat);
 }
+/* ===== 十二卷 / 书章 ===== */
+function showTab(name){
+  curTab=name;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  document.getElementById('volView').style.display=name==='vols'?'block':'none';
+  document.getElementById('places').style.display=name==='places'?'flex':'none';
+  document.getElementById('detail').style.display=name==='detail'?'block':'none';
+}
+function renderVolumes(){
+  const box=document.getElementById('volView');
+  box.innerHTML='<p class="note">《地纪》十二卷六十章：考证线 + 原创线并行。点卷看五章与关联山川，地球同步高亮；已成文的章可直接阅读。</p>'+
+    '<div class="volgrid">'+VOLUMES.map((v,i)=>
+    '<div class="vol" data-vol="'+i+'"><h3>'+v.n+' · '+v.title+'</h3><div class="meta">'+v.sub+'</div></div>').join('')+'</div>'+
+    '<div id="volDetail"></div>';
+  box.querySelectorAll('.vol').forEach(el=>
+    el.addEventListener('click',()=>selectVolume(+el.dataset.vol,true)));
+}
+function selectVolume(i,fly){
+  const v=VOLUMES[i];volFilter=v.places;
+  document.querySelectorAll('.vol').forEach((el,j)=>el.classList.toggle('sel',j===i));
+  document.getElementById('panelTitle').textContent=v.n+' · '+v.title;
+  document.getElementById('panelMeta').textContent=v.sub;
+  const rel=v.places.map(id=>PLACES.find(p=>p.id===id)).filter(Boolean);
+  document.getElementById('volDetail').innerHTML=
+    '<p id="pickInfo">'+v.desc+'</p>'+
+    v.chapters.map((c,ci)=>{
+      const done=(i===0&&ci===0);
+      return '<div class="chap" data-chap="'+ci+'"><span>'+(ci+1)+'. '+c+'</span>'+
+        '<span class="badge'+(done?' done':'')+'">'+(done?'已成文 · 阅读':'待撰写 · 提纲')+'</span></div>';
+    }).join('')+
+    '<p class="note" style="margin-top:10px">本卷关联山川（点开立体特写）：</p><div class="chips">'+
+    rel.map(p=>'<button class="chip" data-place="'+p.id+'">📍 '+p.name+'</button>').join('')+'</div>'+
+    '<button class="ghostbtn" id="clearVol">清除地球高亮筛选</button>';
+  document.querySelectorAll('#volDetail .chap').forEach(el=>
+    el.addEventListener('click',()=>openChapter(i,+el.dataset.chap)));
+  document.querySelectorAll('#volDetail .chip').forEach(el=>
+    el.addEventListener('click',()=>enterLocal(PLACES.find(p=>p.id===el.dataset.place))));
+  document.getElementById('clearVol').addEventListener('click',()=>{
+    volFilter=null;document.querySelectorAll('.vol').forEach(el=>el.classList.remove('sel'));});
+  showTab('vols');
+  document.getElementById('panel').classList.remove('min');
+  if(fly&&mode==='earth'&&rel.length)flyTo(rel[0].lon,rel[0].lat);
+}
+function openChapter(vi,ci){
+  const v=VOLUMES[vi];
+  document.getElementById('readerTitle').textContent=v.n+'《'+v.title+'》第'+(ci+1)+'章 · '+v.chapters[ci];
+  const rel=v.places.map(id=>PLACES.find(p=>p.id===id)).filter(Boolean);
+  if(vi===0&&ci===0){
+    document.getElementById('readerMeta').textContent='已成文 · 证据标注：古籍引文B级 / 传统模型C级 / 现代科学A级 / 原创命题D级';
+    document.getElementById('readerBody').innerHTML=CHAP1_HTML;
+  }else{
+    document.getElementById('readerMeta').textContent='待撰写 · 本页为研究提纲，不冒充成文；无可靠出处不归于倪师名下';
+    document.getElementById('readerBody').innerHTML=
+      '<h2>本章核心问题</h2><p>围绕「'+v.chapters[ci]+'」，本章要回答：它在'+v.title+'中解决什么问题，古代经典如何记载，现代地理科学如何测量，传统理论如何解释，原创研究能提出什么可检验的假设。</p>'+
+      '<h2>统一写作模板（十二步）</h2><p>本章核心问题 → 古代经典原文 → 出处与历史背景 → 历代学者解释 → 倪师公开观点考证（如有）→ 现代科学知识 → 地图与空间数据 → 东方哲学与易学解读 → 原创研究与假设 → 现实应用 → 本章结论 → 参考文献与数据来源。</p>'+
+      '<h2>四层证据纪律</h2><p>A 现代科学与直接观测 / B 古籍与历史文献 / C 传统理论与思想模型 / D 原创假设与AI推演。禁止将D级推演直接升级为A级事实；不伪造古籍原文与人物言论；不以相关性宣称因果。</p>'+
+      '<h2>关联山川档案</h2><div class="chips">'+
+      rel.map(p=>'<button class="chip" data-place="'+p.id+'">📍 '+p.name+'立体特写</button>').join('')+'</div>';
+    document.querySelectorAll('#readerBody .chip').forEach(el=>
+      el.addEventListener('click',()=>{closeReader();
+        enterLocal(PLACES.find(p=>p.id===el.dataset.place));}));
+  }
+  document.getElementById('reader').classList.add('open');
+  document.getElementById('readerBody').scrollTop=0;
+}
+function closeReader(){document.getElementById('reader').classList.remove('open');}
+
+/* 详情面板 */
+let selected=null;
+function selectPlace(pl,fly){selected=pl;showDetail();if(fly&&mode==='earth')flyTo(pl.lon,pl.lat);}
 function flyTo(lon,lat){
   let ty=-lon*Math.PI/180,tp=Math.max(-1.2,Math.min(1.2,lat*Math.PI/180));
   while(ty-yaw>Math.PI)ty-=2*Math.PI;while(ty-yaw<-Math.PI)ty+=2*Math.PI;
@@ -496,7 +1017,7 @@ function buildPlaces(){
   PLACES.forEach(pl=>{
     const d=document.createElement('div');d.className='place';d.dataset.id=pl.id;
     d.innerHTML='<h3>'+pl.name+'</h3><div class="meta">'+pl.meta.split('·')[0]+'</div>';
-    d.addEventListener('click',()=>selectPlace(pl,true));
+    d.addEventListener('click',()=>enterLocal(pl));
     box.appendChild(d);
   });
 }
@@ -539,9 +1060,20 @@ function pickAt(cx,cy){
   document.getElementById('panelMeta').textContent=
     Math.abs(lon).toFixed(1)+'°'+(lon>=0?'E':'W')+' '+Math.abs(lat).toFixed(1)+'°'+(lat>=0?'N':'S')+
     (e>=0?' · 海拔约'+e+'米':' · 水深约'+(-e)+'米')+'（0.5°网格）';
+  const tempPlace={id:'pick',name:'此处 · '+kind,lon,lat,meta:kind,
+    A:'经纬度与海拔/水深由内嵌0.5°高程网格实测数据读出。',
+    B:'此处暂无专题文献档案，待考证线补充。',
+    C:'此处暂无专题文化档案，待补充。',
+    D:'无传统解释记录，不作推演冒充结论。'};
   document.getElementById('detail').innerHTML='<div id="pickInfo">'+
-    (bd<14?'附近地纪地点：<b>'+best.name+'</b>（约'+bd.toFixed(0)+'°外），点下方卡片或金色标记看详情。'
-          :'此处暂无地纪专题档案。点下方任意山川卡片，地球会转过去。')+'</div>';
+    (bd<14?'附近地纪地点：<b>'+best.name+'</b>（约'+bd.toFixed(0)+'°外）。'
+          :'此处暂无地纪专题档案。')+'</div>'+
+    '<button class="bigbtn" id="pickEnter">⛰ 进入此处立体特写</button>'+
+    (bd<14?'<button class="ghostbtn" id="pickBest">📍 进入'+best.name+'立体特写</button>':'');
+  document.getElementById('pickEnter').addEventListener('click',()=>enterLocal(tempPlace));
+  const pb=document.getElementById('pickBest');
+  if(pb)pb.addEventListener('click',()=>enterLocal(best));
+  showTab('detail');
   document.getElementById('panel').classList.remove('min');
 }
 /* 交互 */
@@ -558,13 +1090,21 @@ canvas.addEventListener('pointermove',e=>{
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pointers.size===1){
     moved+=Math.abs(dx)+Math.abs(dy);
-    yaw+=dx*0.0052;pitch=Math.max(-1.35,Math.min(1.35,pitch+dy*0.0052));
-    velYaw=dx*0.0052;
-    if(moved>6&&autoSpin){autoSpin=false;syncLayerBtns();}
+    if(mode==='local'){
+      yawL+=dx*0.006;pitchL=Math.max(0.22,Math.min(1.3,pitchL+dy*0.005));
+      localAnim=null;
+    }else{
+      yaw+=dx*0.0052;pitch=Math.max(-1.35,Math.min(1.35,pitch+dy*0.0052));
+      velYaw=dx*0.0052;
+      if(moved>6&&autoSpin){autoSpin=false;syncLayerBtns();}
+    }
   }else if(pointers.size===2){
     const pts=[...pointers.values()];
     const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-    if(lastPinch>0){dist=Math.max(1.65,Math.min(fitDist()*1.15,dist*lastPinch/d));}
+    if(lastPinch>0){
+      if(mode==='local')distL=Math.max(1.85,Math.min(5.2,distL*lastPinch/d));
+      else dist=Math.max(1.65,Math.min(fitDist()*1.15,dist*lastPinch/d));
+    }
     lastPinch=d;moved+=10;
   }
 });
@@ -572,12 +1112,13 @@ function endPointer(e){
   const wasTap=pointers.size===1&&moved<7&&performance.now()-downAt<400;
   pointers.delete(e.pointerId);
   if(pointers.size<2)lastPinch=0;
-  if(wasTap&&downXY)pickAt(downXY[0],downXY[1]);
+  if(wasTap&&downXY){if(mode==='local')showDetail();else pickAt(downXY[0],downXY[1]);}
 }
 canvas.addEventListener('pointerup',endPointer);
 canvas.addEventListener('pointercancel',endPointer);
 canvas.addEventListener('wheel',e=>{e.preventDefault();
-  dist=Math.max(1.65,Math.min(fitDist()*1.15,dist*(e.deltaY>0?1.09:0.92)));},{passive:false});
+  if(mode==='local')distL=Math.max(1.85,Math.min(5.2,distL*(e.deltaY>0?1.09:0.92)));
+  else dist=Math.max(1.65,Math.min(fitDist()*1.15,dist*(e.deltaY>0?1.09:0.92)));},{passive:false});
 document.getElementById('grab').addEventListener('click',()=>{
   document.getElementById('panel').classList.toggle('min');});
 function syncLayerBtns(){
@@ -604,8 +1145,19 @@ function loop(now){
     yaw=flyAnim.y0+(flyAnim.y1-flyAnim.y0)*e;
     pitch=flyAnim.p0+(flyAnim.p1-flyAnim.p0)*e;
     if(t>=1)flyAnim=null;
-  }else if(autoSpin&&pointers.size===0){
+  }else if(autoSpin&&pointers.size===0&&mode==='earth'){
     yaw+=dt*0.000045;
+  }
+  cloudDrift+=dt*0.000006;
+  if(mode==='local'){
+    if(localAnim){
+      const t=Math.min(1,(now-localAnim.t0)/localAnim.dur);
+      const e=1-Math.pow(1-t,3);
+      distL=localAnim.d0+(localAnim.d1-localAnim.d0)*e;
+      if(t>=1)localAnim=null;
+    }else if(pointers.size===0){
+      yawL+=dt*0.00006;
+    }
   }else if(pointers.size===0&&Math.abs(velYaw)>0.0002){
     yaw+=velYaw;velYaw*=0.94;
   }
@@ -613,15 +1165,39 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 /* 启动 */
-buildPlaces();buildPins();
+buildPlaces();buildPins();renderVolumes();
+document.querySelectorAll('#tabs button').forEach(b=>
+  b.addEventListener('click',()=>{showTab(b.dataset.tab);
+    document.getElementById('panel').classList.remove('min');}));
+document.getElementById('volBtn').addEventListener('click',()=>{
+  if(mode==='local')exitLocal();
+  showTab('vols');document.getElementById('panel').classList.remove('min');});
+document.getElementById('backBtn').addEventListener('click',exitLocal);
+document.getElementById('readerClose').addEventListener('click',closeReader);
+document.getElementById('reader').addEventListener('click',e=>{
+  if(e.target.id==='reader')closeReader();});
+document.getElementById('search').addEventListener('input',e=>{
+  const q=e.target.value.trim();
+  if(!q)return;
+  const pl=PLACES.find(p=>p.name.includes(q)||p.meta.includes(q));
+  if(pl){showTab('places');
+    document.querySelectorAll('.place').forEach(el=>
+      el.style.display=el.dataset.id===pl.id?'':'none');return;}
+  const vi=VOLUMES.findIndex(v=>v.title.includes(q)||v.n.includes(q)||v.chapters.some(c=>c.includes(q)));
+  if(vi>=0)selectVolume(vi,false);
+});
+document.getElementById('search').addEventListener('change',e=>{
+  if(!e.target.value.trim())
+    document.querySelectorAll('.place').forEach(el=>el.style.display='');});
 if(gl){
   gl.getExtension('OES_element_index_uint');
   prog=program(VS,FS);prog2=program(VS2,FS2);
-  buildEarth();buildLines();
+  progF=program(VSF,FSF);progP=program(VSP,FSP);progH=program(VSH,FSH);
+  buildEarth();buildLines();buildCosmos();
 }
 resize();dist=Math.min(fitDist(),3.4);
 addEventListener('resize',resize);
-selectPlace(PLACES[0],false);
+selected=PLACES[0];renderPlaceHead(PLACES[0]);showTab('places');
 document.getElementById('panel').classList.add('min');
 syncLayerBtns();
 requestAnimationFrame(loop);
