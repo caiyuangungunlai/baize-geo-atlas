@@ -1,0 +1,82 @@
+[
+ {
+  "source_id": "SRC-OSM",
+  "name": "OpenStreetMap",
+  "url": "https://www.openstreetmap.org",
+  "license": "ODbL",
+  "use": "地名、道路、河流",
+  "note": "须署名，衍生数据库同许可"
+ },
+ {
+  "source_id": "SRC-SRTM",
+  "name": "USGS SRTM / Terrarium 地形瓦片",
+  "url": "https://www.usgs.gov",
+  "license": "公共领域倾向（逐项核）",
+  "use": "高程、山脉",
+  "note": "记录水平/垂直基准，不混不同高程；本平台内嵌0.5°网格源于此"
+ },
+ {
+  "source_id": "SRC-COPERNICUS",
+  "name": "Copernicus",
+  "url": "https://www.copernicus.eu",
+  "license": "免费开放，须署名",
+  "use": "卫星影像",
+  "note": "核具体数据集条款"
+ },
+ {
+  "source_id": "SRC-EE",
+  "name": "Google Earth Engine",
+  "url": "https://earthengine.google.com",
+  "license": "平台条款",
+  "use": "地球环境遥感分析",
+  "note": "商用需核条款"
+ },
+ {
+  "source_id": "SRC-WORLDCLIM",
+  "name": "WorldClim",
+  "url": "https://www.worldclim.org",
+  "license": "CC BY",
+  "use": "温度、降水气候",
+  "note": "署名"
+ },
+ {
+  "source_id": "SRC-WORLDPOP",
+  "name": "WorldPop",
+  "url": "https://www.worldpop.org",
+  "license": "CC BY",
+  "use": "人口空间分布",
+  "note": "署名"
+ },
+ {
+  "source_id": "SRC-FAOSTAT",
+  "name": "FAOSTAT",
+  "url": "https://www.fao.org/faostat",
+  "license": "署名，核条款",
+  "use": "农业与物产",
+  "note": "核具体数据条款"
+ },
+ {
+  "source_id": "SRC-WORLDBANK",
+  "name": "World Bank Data",
+  "url": "https://data.worldbank.org",
+  "license": "CC BY 4.0",
+  "use": "国家经济指标",
+  "note": "署名"
+ },
+ {
+  "source_id": "SRC-NATURAL-EARTH",
+  "name": "Natural Earth",
+  "url": "https://www.naturalearthdata.com",
+  "license": "公共领域",
+  "use": "国家与区域边界",
+  "note": "—"
+ },
+ {
+  "source_id": "SRC-USGS",
+  "name": "USGS",
+  "url": "https://www.usgs.gov",
+  "license": "公共领域倾向",
+  "use": "地质与自然资源",
+  "note": "逐项核"
+ }
+]

@@ -1,0 +1,596 @@
+[
+ {
+  "source": "GEO-MTN-000001",
+  "source_name": "昆仑山脉",
+  "relation": "收录于",
+  "target": "DIJI-V01",
+  "target_name": "天地之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000001",
+  "source_name": "昆仑山脉",
+  "relation": "收录于",
+  "target": "DIJI-V02",
+  "target_name": "山川之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000001",
+  "source_name": "昆仑山脉",
+  "relation": "收录于",
+  "target": "DIJI-V08",
+  "target_name": "商贸之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000001",
+  "source_name": "昆仑山脉",
+  "relation": "收录于",
+  "target": "DIJI-V09",
+  "target_name": "人体之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000001",
+  "source_name": "昆仑山脉",
+  "relation": "收录于",
+  "target": "DIJI-V10",
+  "target_name": "山川灵秀之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000001",
+  "source_name": "昆仑山脉",
+  "relation": "收录于",
+  "target": "DIJI-V12",
+  "target_name": "未来之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000002",
+  "source_name": "喜马拉雅山脉",
+  "relation": "收录于",
+  "target": "DIJI-V02",
+  "target_name": "山川之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000002",
+  "source_name": "喜马拉雅山脉",
+  "relation": "收录于",
+  "target": "DIJI-V10",
+  "target_name": "山川灵秀之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000001",
+  "source_name": "青藏高原",
+  "relation": "收录于",
+  "target": "DIJI-V01",
+  "target_name": "天地之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000001",
+  "source_name": "青藏高原",
+  "relation": "收录于",
+  "target": "DIJI-V12",
+  "target_name": "未来之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-RIV-000001",
+  "source_name": "长江",
+  "relation": "收录于",
+  "target": "DIJI-V03",
+  "target_name": "江河之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-RIV-000001",
+  "source_name": "长江",
+  "relation": "收录于",
+  "target": "DIJI-V08",
+  "target_name": "商贸之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-RIV-000002",
+  "source_name": "黄河",
+  "relation": "收录于",
+  "target": "DIJI-V03",
+  "target_name": "江河之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-RIV-000002",
+  "source_name": "黄河",
+  "relation": "收录于",
+  "target": "DIJI-V05",
+  "target_name": "城邑之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000001",
+  "source_name": "贝加尔湖",
+  "relation": "收录于",
+  "target": "DIJI-V03",
+  "target_name": "江河之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000001",
+  "source_name": "贝加尔湖",
+  "relation": "收录于",
+  "target": "DIJI-V12",
+  "target_name": "未来之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000002",
+  "source_name": "里海",
+  "relation": "收录于",
+  "target": "DIJI-V03",
+  "target_name": "江河之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000002",
+  "source_name": "里海",
+  "relation": "收录于",
+  "target": "DIJI-V07",
+  "target_name": "物产之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000002",
+  "source_name": "里海",
+  "relation": "收录于",
+  "target": "DIJI-V08",
+  "target_name": "商贸之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000002",
+  "source_name": "撒哈拉沙漠",
+  "relation": "收录于",
+  "target": "DIJI-V04",
+  "target_name": "风雨之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000002",
+  "source_name": "撒哈拉沙漠",
+  "relation": "收录于",
+  "target": "DIJI-V11",
+  "target_name": "天下之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-RIV-000003",
+  "source_name": "尼罗河",
+  "relation": "收录于",
+  "target": "DIJI-V03",
+  "target_name": "江河之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-RIV-000003",
+  "source_name": "尼罗河",
+  "relation": "收录于",
+  "target": "DIJI-V05",
+  "target_name": "城邑之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000003",
+  "source_name": "亚马孙雨林",
+  "relation": "收录于",
+  "target": "DIJI-V03",
+  "target_name": "江河之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000003",
+  "source_name": "亚马孙雨林",
+  "relation": "收录于",
+  "target": "DIJI-V04",
+  "target_name": "风雨之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000003",
+  "source_name": "亚马孙雨林",
+  "relation": "收录于",
+  "target": "DIJI-V06",
+  "target_name": "人文之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000003",
+  "source_name": "亚马孙雨林",
+  "relation": "收录于",
+  "target": "DIJI-V07",
+  "target_name": "物产之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000003",
+  "source_name": "安第斯山脉",
+  "relation": "收录于",
+  "target": "DIJI-V02",
+  "target_name": "山川之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000003",
+  "source_name": "安第斯山脉",
+  "relation": "收录于",
+  "target": "DIJI-V06",
+  "target_name": "人文之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000003",
+  "source_name": "安第斯山脉",
+  "relation": "收录于",
+  "target": "DIJI-V11",
+  "target_name": "天下之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000004",
+  "source_name": "落基山脉",
+  "relation": "收录于",
+  "target": "DIJI-V02",
+  "target_name": "山川之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000004",
+  "source_name": "落基山脉",
+  "relation": "收录于",
+  "target": "DIJI-V11",
+  "target_name": "天下之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000005",
+  "source_name": "阿尔卑斯山脉",
+  "relation": "收录于",
+  "target": "DIJI-V02",
+  "target_name": "山川之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000005",
+  "source_name": "阿尔卑斯山脉",
+  "relation": "收录于",
+  "target": "DIJI-V06",
+  "target_name": "人文之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000005",
+  "source_name": "阿尔卑斯山脉",
+  "relation": "收录于",
+  "target": "DIJI-V11",
+  "target_name": "天下之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000003",
+  "source_name": "北美五大湖",
+  "relation": "收录于",
+  "target": "DIJI-V03",
+  "target_name": "江河之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000003",
+  "source_name": "北美五大湖",
+  "relation": "收录于",
+  "target": "DIJI-V05",
+  "target_name": "城邑之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000003",
+  "source_name": "北美五大湖",
+  "relation": "收录于",
+  "target": "DIJI-V08",
+  "target_name": "商贸之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000004",
+  "source_name": "冰岛",
+  "relation": "收录于",
+  "target": "DIJI-V01",
+  "target_name": "天地之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000004",
+  "source_name": "冰岛",
+  "relation": "收录于",
+  "target": "DIJI-V04",
+  "target_name": "风雨之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000004",
+  "source_name": "冰岛",
+  "relation": "收录于",
+  "target": "DIJI-V11",
+  "target_name": "天下之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000006",
+  "source_name": "乞力马扎罗山",
+  "relation": "收录于",
+  "target": "DIJI-V02",
+  "target_name": "山川之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000006",
+  "source_name": "乞力马扎罗山",
+  "relation": "收录于",
+  "target": "DIJI-V04",
+  "target_name": "风雨之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000006",
+  "source_name": "乞力马扎罗山",
+  "relation": "收录于",
+  "target": "DIJI-V10",
+  "target_name": "山川灵秀之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000007",
+  "source_name": "乌拉尔山脉",
+  "relation": "收录于",
+  "target": "DIJI-V02",
+  "target_name": "山川之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000007",
+  "source_name": "乌拉尔山脉",
+  "relation": "收录于",
+  "target": "DIJI-V06",
+  "target_name": "人文之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000007",
+  "source_name": "乌拉尔山脉",
+  "relation": "收录于",
+  "target": "DIJI-V07",
+  "target_name": "物产之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000008",
+  "source_name": "长白山",
+  "relation": "收录于",
+  "target": "DIJI-V02",
+  "target_name": "山川之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000008",
+  "source_name": "长白山",
+  "relation": "收录于",
+  "target": "DIJI-V07",
+  "target_name": "物产之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000008",
+  "source_name": "长白山",
+  "relation": "收录于",
+  "target": "DIJI-V09",
+  "target_name": "人体之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-MTN-000008",
+  "source_name": "长白山",
+  "relation": "收录于",
+  "target": "DIJI-V10",
+  "target_name": "山川灵秀之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000004",
+  "source_name": "江南水乡 · 太湖",
+  "relation": "收录于",
+  "target": "DIJI-V03",
+  "target_name": "江河之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000004",
+  "source_name": "江南水乡 · 太湖",
+  "relation": "收录于",
+  "target": "DIJI-V05",
+  "target_name": "城邑之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000004",
+  "source_name": "江南水乡 · 太湖",
+  "relation": "收录于",
+  "target": "DIJI-V07",
+  "target_name": "物产之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-LAK-000004",
+  "source_name": "江南水乡 · 太湖",
+  "relation": "收录于",
+  "target": "DIJI-V09",
+  "target_name": "人体之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000005",
+  "source_name": "澳大利亚内陆",
+  "relation": "收录于",
+  "target": "DIJI-V06",
+  "target_name": "人文之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000005",
+  "source_name": "澳大利亚内陆",
+  "relation": "收录于",
+  "target": "DIJI-V10",
+  "target_name": "山川灵秀之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000005",
+  "source_name": "澳大利亚内陆",
+  "relation": "收录于",
+  "target": "DIJI-V11",
+  "target_name": "天下之纪",
+  "evidence_level": "B",
+  "note": "本书编目关系，非自然科学结论"
+ },
+ {
+  "source": "GEO-REG-000001",
+  "source_name": "青藏高原",
+  "relation": "江河源头区域",
+  "target": "GEO-RIV-000001",
+  "target_name": "长江",
+  "evidence_level": "A",
+  "note": "空间/水文关系，可由地图与数据复核"
+ },
+ {
+  "source": "GEO-REG-000001",
+  "source_name": "青藏高原",
+  "relation": "江河源头区域",
+  "target": "GEO-RIV-000002",
+  "target_name": "黄河",
+  "evidence_level": "A",
+  "note": "空间/水文关系，可由地图与数据复核"
+ },
+ {
+  "source": "GEO-MTN-000001",
+  "source_name": "昆仑山脉",
+  "relation": "地理相邻/分界",
+  "target": "GEO-REG-000001",
+  "target_name": "青藏高原",
+  "evidence_level": "A",
+  "note": "空间/水文关系，可由地图与数据复核"
+ },
+ {
+  "source": "GEO-MTN-000002",
+  "source_name": "喜马拉雅山脉",
+  "relation": "地理相邻/分界",
+  "target": "GEO-REG-000001",
+  "target_name": "青藏高原",
+  "evidence_level": "A",
+  "note": "空间/水文关系，可由地图与数据复核"
+ },
+ {
+  "source": "GEO-MTN-000008",
+  "source_name": "长白山",
+  "relation": "同属中国东部季风区",
+  "target": "GEO-LAK-000004",
+  "target_name": "江南水乡 · 太湖",
+  "evidence_level": "A",
+  "note": "空间/水文关系，可由地图与数据复核"
+ },
+ {
+  "source": "GEO-LAK-000001",
+  "source_name": "贝加尔湖",
+  "relation": "同为内陆大湖",
+  "target": "GEO-LAK-000002",
+  "target_name": "里海",
+  "evidence_level": "A",
+  "note": "空间/水文关系，可由地图与数据复核"
+ },
+ {
+  "source": "GEO-REG-000002",
+  "source_name": "撒哈拉沙漠",
+  "relation": "大河穿越荒漠",
+  "target": "GEO-RIV-000003",
+  "target_name": "尼罗河",
+  "evidence_level": "A",
+  "note": "空间/水文关系，可由地图与数据复核"
+ },
+ {
+  "source": "GEO-MTN-000003",
+  "source_name": "安第斯山脉",
+  "relation": "山地-雨林水文关联",
+  "target": "GEO-REG-000003",
+  "target_name": "亚马孙雨林",
+  "evidence_level": "A",
+  "note": "空间/水文关系，可由地图与数据复核"
+ }
+]

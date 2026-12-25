@@ -1,0 +1,952 @@
+[
+ {
+  "id": "DIJI-V01-C01",
+  "volume": 1,
+  "volume_title": "天地之纪",
+  "chapter": 1,
+  "title": "天地初分：从混沌到阴阳",
+  "status": "written",
+  "path": "book/volume-01/chapter-01.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V01-C02",
+  "volume": 1,
+  "volume_title": "天地之纪",
+  "chapter": 2,
+  "title": "天地人三才：宇宙、地理与人的关系",
+  "status": "outline",
+  "path": "book/volume-01/chapter-02.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V01-C03",
+  "volume": 1,
+  "volume_title": "天地之纪",
+  "chapter": 3,
+  "title": "河图洛书：数字、方位与古代宇宙模型",
+  "status": "outline",
+  "path": "book/volume-01/chapter-03.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V01-C04",
+  "volume": 1,
+  "volume_title": "天地之纪",
+  "chapter": 4,
+  "title": "阴阳五行：自然分类与变化规律",
+  "status": "outline",
+  "path": "book/volume-01/chapter-04.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V01-C05",
+  "volume": 1,
+  "volume_title": "天地之纪",
+  "chapter": 5,
+  "title": "八卦九宫：方位、时序与空间表达",
+  "status": "outline",
+  "path": "book/volume-01/chapter-05.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V02-C01",
+  "volume": 2,
+  "volume_title": "山川之纪",
+  "chapter": 1,
+  "title": "地球之体：地壳、板块与地质运动",
+  "status": "outline",
+  "path": "book/volume-02/chapter-01.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "andes",
+   "rockies",
+   "alps",
+   "ural",
+   "changbai",
+   "kilimanjaro"
+  ]
+ },
+ {
+  "id": "DIJI-V02-C02",
+  "volume": 2,
+  "volume_title": "山川之纪",
+  "chapter": 2,
+  "title": "山脉之势：中国与世界主要山系",
+  "status": "outline",
+  "path": "book/volume-02/chapter-02.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "andes",
+   "rockies",
+   "alps",
+   "ural",
+   "changbai",
+   "kilimanjaro"
+  ]
+ },
+ {
+  "id": "DIJI-V02-C03",
+  "volume": 2,
+  "volume_title": "山川之纪",
+  "chapter": 3,
+  "title": "龙脉考：传统山脉理论的历史与地理解释",
+  "status": "outline",
+  "path": "book/volume-02/chapter-03.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "andes",
+   "rockies",
+   "alps",
+   "ural",
+   "changbai",
+   "kilimanjaro"
+  ]
+ },
+ {
+  "id": "DIJI-V02-C04",
+  "volume": 2,
+  "volume_title": "山川之纪",
+  "chapter": 4,
+  "title": "昆仑之源：神话地理与真实地貌",
+  "status": "outline",
+  "path": "book/volume-02/chapter-04.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "andes",
+   "rockies",
+   "alps",
+   "ural",
+   "changbai",
+   "kilimanjaro"
+  ]
+ },
+ {
+  "id": "DIJI-V02-C05",
+  "volume": 2,
+  "volume_title": "山川之纪",
+  "chapter": 5,
+  "title": "盆地、平原与高原：地势决定的环境差异",
+  "status": "outline",
+  "path": "book/volume-02/chapter-05.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "andes",
+   "rockies",
+   "alps",
+   "ural",
+   "changbai",
+   "kilimanjaro"
+  ]
+ },
+ {
+  "id": "DIJI-V03-C01",
+  "volume": 3,
+  "volume_title": "江河之纪",
+  "chapter": 1,
+  "title": "水之本源：降水、冰川与地下水",
+  "status": "outline",
+  "path": "book/volume-03/chapter-01.md",
+  "related_places": [
+   "yangtze",
+   "yellow",
+   "nile",
+   "amazon",
+   "baikal",
+   "caspian",
+   "greatlakes",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V03-C02",
+  "volume": 3,
+  "volume_title": "江河之纪",
+  "chapter": 2,
+  "title": "江河大势：全球主要河流与流域",
+  "status": "outline",
+  "path": "book/volume-03/chapter-02.md",
+  "related_places": [
+   "yangtze",
+   "yellow",
+   "nile",
+   "amazon",
+   "baikal",
+   "caspian",
+   "greatlakes",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V03-C03",
+  "volume": 3,
+  "volume_title": "江河之纪",
+  "chapter": 3,
+  "title": "黄河与长江：中国文明的水文基础",
+  "status": "outline",
+  "path": "book/volume-03/chapter-03.md",
+  "related_places": [
+   "yangtze",
+   "yellow",
+   "nile",
+   "amazon",
+   "baikal",
+   "caspian",
+   "greatlakes",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V03-C04",
+  "volume": 3,
+  "volume_title": "江河之纪",
+  "chapter": 4,
+  "title": "海洋之势：洋流、海岸与海陆关系",
+  "status": "outline",
+  "path": "book/volume-03/chapter-04.md",
+  "related_places": [
+   "yangtze",
+   "yellow",
+   "nile",
+   "amazon",
+   "baikal",
+   "caspian",
+   "greatlakes",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V03-C05",
+  "volume": 3,
+  "volume_title": "江河之纪",
+  "chapter": 5,
+  "title": "水与城：城市、农业及水资源文明",
+  "status": "outline",
+  "path": "book/volume-03/chapter-05.md",
+  "related_places": [
+   "yangtze",
+   "yellow",
+   "nile",
+   "amazon",
+   "baikal",
+   "caspian",
+   "greatlakes",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V04-C01",
+  "volume": 4,
+  "volume_title": "风雨之纪",
+  "chapter": 1,
+  "title": "大气之形：全球大气环流",
+  "status": "outline",
+  "path": "book/volume-04/chapter-01.md",
+  "related_places": [
+   "sahara",
+   "iceland",
+   "kilimanjaro",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V04-C02",
+  "volume": 4,
+  "volume_title": "风雨之纪",
+  "chapter": 2,
+  "title": "风之运行：季风、信风与地形风",
+  "status": "outline",
+  "path": "book/volume-04/chapter-02.md",
+  "related_places": [
+   "sahara",
+   "iceland",
+   "kilimanjaro",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V04-C03",
+  "volume": 4,
+  "volume_title": "风雨之纪",
+  "chapter": 3,
+  "title": "雨雪寒暑：降水与温度分布",
+  "status": "outline",
+  "path": "book/volume-04/chapter-03.md",
+  "related_places": [
+   "sahara",
+   "iceland",
+   "kilimanjaro",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V04-C04",
+  "volume": 4,
+  "volume_title": "风雨之纪",
+  "chapter": 4,
+  "title": "五运六气：传统理论的历史及现代检验",
+  "status": "outline",
+  "path": "book/volume-04/chapter-04.md",
+  "related_places": [
+   "sahara",
+   "iceland",
+   "kilimanjaro",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V04-C05",
+  "volume": 4,
+  "volume_title": "风雨之纪",
+  "chapter": 5,
+  "title": "气候变化：地球环境的长期演变",
+  "status": "outline",
+  "path": "book/volume-04/chapter-05.md",
+  "related_places": [
+   "sahara",
+   "iceland",
+   "kilimanjaro",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V05-C01",
+  "volume": 5,
+  "volume_title": "城邑之纪",
+  "chapter": 1,
+  "title": "城市起源与地理选址",
+  "status": "outline",
+  "path": "book/volume-05/chapter-01.md",
+  "related_places": [
+   "taihu",
+   "yellow",
+   "nile",
+   "greatlakes"
+  ]
+ },
+ {
+  "id": "DIJI-V05-C02",
+  "volume": 5,
+  "volume_title": "城邑之纪",
+  "chapter": 2,
+  "title": "古都格局与传统营城思想",
+  "status": "outline",
+  "path": "book/volume-05/chapter-02.md",
+  "related_places": [
+   "taihu",
+   "yellow",
+   "nile",
+   "greatlakes"
+  ]
+ },
+ {
+  "id": "DIJI-V05-C03",
+  "volume": 5,
+  "volume_title": "城邑之纪",
+  "chapter": 3,
+  "title": "城市水系、道路与空间结构",
+  "status": "outline",
+  "path": "book/volume-05/chapter-03.md",
+  "related_places": [
+   "taihu",
+   "yellow",
+   "nile",
+   "greatlakes"
+  ]
+ },
+ {
+  "id": "DIJI-V05-C04",
+  "volume": 5,
+  "volume_title": "城邑之纪",
+  "chapter": 4,
+  "title": "山城、港城、平原城市的差异",
+  "status": "outline",
+  "path": "book/volume-05/chapter-04.md",
+  "related_places": [
+   "taihu",
+   "yellow",
+   "nile",
+   "greatlakes"
+  ]
+ },
+ {
+  "id": "DIJI-V05-C05",
+  "volume": 5,
+  "volume_title": "城邑之纪",
+  "chapter": 5,
+  "title": "全球城市的兴衰与迁移",
+  "status": "outline",
+  "path": "book/volume-05/chapter-05.md",
+  "related_places": [
+   "taihu",
+   "yellow",
+   "nile",
+   "greatlakes"
+  ]
+ },
+ {
+  "id": "DIJI-V06-C01",
+  "volume": 6,
+  "volume_title": "人文之纪",
+  "chapter": 1,
+  "title": "人类起源与全球迁徙",
+  "status": "outline",
+  "path": "book/volume-06/chapter-01.md",
+  "related_places": [
+   "andes",
+   "australia",
+   "ural",
+   "alps",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V06-C02",
+  "volume": 6,
+  "volume_title": "人文之纪",
+  "chapter": 2,
+  "title": "山川阻隔与民族文化",
+  "status": "outline",
+  "path": "book/volume-06/chapter-02.md",
+  "related_places": [
+   "andes",
+   "australia",
+   "ural",
+   "alps",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V06-C03",
+  "volume": 6,
+  "volume_title": "人文之纪",
+  "chapter": 3,
+  "title": "语言、饮食与地域生活",
+  "status": "outline",
+  "path": "book/volume-06/chapter-03.md",
+  "related_places": [
+   "andes",
+   "australia",
+   "ural",
+   "alps",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V06-C04",
+  "volume": 6,
+  "volume_title": "人文之纪",
+  "chapter": 4,
+  "title": "地理环境与社会结构",
+  "status": "outline",
+  "path": "book/volume-06/chapter-04.md",
+  "related_places": [
+   "andes",
+   "australia",
+   "ural",
+   "alps",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V06-C05",
+  "volume": 6,
+  "volume_title": "人文之纪",
+  "chapter": 5,
+  "title": "文明传播与全球交流",
+  "status": "outline",
+  "path": "book/volume-06/chapter-05.md",
+  "related_places": [
+   "andes",
+   "australia",
+   "ural",
+   "alps",
+   "amazon"
+  ]
+ },
+ {
+  "id": "DIJI-V07-C01",
+  "volume": 7,
+  "volume_title": "物产之纪",
+  "chapter": 1,
+  "title": "土壤与地力",
+  "status": "outline",
+  "path": "book/volume-07/chapter-01.md",
+  "related_places": [
+   "changbai",
+   "taihu",
+   "amazon",
+   "ural",
+   "caspian"
+  ]
+ },
+ {
+  "id": "DIJI-V07-C02",
+  "volume": 7,
+  "volume_title": "物产之纪",
+  "chapter": 2,
+  "title": "全球农业与作物分布",
+  "status": "outline",
+  "path": "book/volume-07/chapter-02.md",
+  "related_places": [
+   "changbai",
+   "taihu",
+   "amazon",
+   "ural",
+   "caspian"
+  ]
+ },
+ {
+  "id": "DIJI-V07-C03",
+  "volume": 7,
+  "volume_title": "物产之纪",
+  "chapter": 3,
+  "title": "中药材与全球药用植物地理",
+  "status": "outline",
+  "path": "book/volume-07/chapter-03.md",
+  "related_places": [
+   "changbai",
+   "taihu",
+   "amazon",
+   "ural",
+   "caspian"
+  ]
+ },
+ {
+  "id": "DIJI-V07-C04",
+  "volume": 7,
+  "volume_title": "物产之纪",
+  "chapter": 4,
+  "title": "矿产、能源与地质资源",
+  "status": "outline",
+  "path": "book/volume-07/chapter-04.md",
+  "related_places": [
+   "changbai",
+   "taihu",
+   "amazon",
+   "ural",
+   "caspian"
+  ]
+ },
+ {
+  "id": "DIJI-V07-C05",
+  "volume": 7,
+  "volume_title": "物产之纪",
+  "chapter": 5,
+  "title": "生物多样性与生态资源",
+  "status": "outline",
+  "path": "book/volume-07/chapter-05.md",
+  "related_places": [
+   "changbai",
+   "taihu",
+   "amazon",
+   "ural",
+   "caspian"
+  ]
+ },
+ {
+  "id": "DIJI-V08-C01",
+  "volume": 8,
+  "volume_title": "商贸之纪",
+  "chapter": 1,
+  "title": "古代丝绸之路与地理贸易",
+  "status": "outline",
+  "path": "book/volume-08/chapter-01.md",
+  "related_places": [
+   "caspian",
+   "kunlun",
+   "greatlakes",
+   "yangtze"
+  ]
+ },
+ {
+  "id": "DIJI-V08-C02",
+  "volume": 8,
+  "volume_title": "商贸之纪",
+  "chapter": 2,
+  "title": "海上贸易与全球港口",
+  "status": "outline",
+  "path": "book/volume-08/chapter-02.md",
+  "related_places": [
+   "caspian",
+   "kunlun",
+   "greatlakes",
+   "yangtze"
+  ]
+ },
+ {
+  "id": "DIJI-V08-C03",
+  "volume": 8,
+  "volume_title": "商贸之纪",
+  "chapter": 3,
+  "title": "交通网络与产业布局",
+  "status": "outline",
+  "path": "book/volume-08/chapter-03.md",
+  "related_places": [
+   "caspian",
+   "kunlun",
+   "greatlakes",
+   "yangtze"
+  ]
+ },
+ {
+  "id": "DIJI-V08-C04",
+  "volume": 8,
+  "volume_title": "商贸之纪",
+  "chapter": 4,
+  "title": "资源、供应链与全球市场",
+  "status": "outline",
+  "path": "book/volume-08/chapter-04.md",
+  "related_places": [
+   "caspian",
+   "kunlun",
+   "greatlakes",
+   "yangtze"
+  ]
+ },
+ {
+  "id": "DIJI-V08-C05",
+  "volume": 8,
+  "volume_title": "商贸之纪",
+  "chapter": 5,
+  "title": "全球财富地理与区域发展",
+  "status": "outline",
+  "path": "book/volume-08/chapter-05.md",
+  "related_places": [
+   "caspian",
+   "kunlun",
+   "greatlakes",
+   "yangtze"
+  ]
+ },
+ {
+  "id": "DIJI-V09-C01",
+  "volume": 9,
+  "volume_title": "人体之纪",
+  "chapter": 1,
+  "title": "天地人身：传统医学的整体观",
+  "status": "outline",
+  "path": "book/volume-09/chapter-01.md",
+  "related_places": [
+   "kunlun",
+   "changbai",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V09-C02",
+  "volume": 9,
+  "volume_title": "人体之纪",
+  "chapter": 2,
+  "title": "经络与十二经脉理论",
+  "status": "outline",
+  "path": "book/volume-09/chapter-02.md",
+  "related_places": [
+   "kunlun",
+   "changbai",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V09-C03",
+  "volume": 9,
+  "volume_title": "人体之纪",
+  "chapter": 3,
+  "title": "四时、地域与人体节律",
+  "status": "outline",
+  "path": "book/volume-09/chapter-03.md",
+  "related_places": [
+   "kunlun",
+   "changbai",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V09-C04",
+  "volume": 9,
+  "volume_title": "人体之纪",
+  "chapter": 4,
+  "title": "水土、饮食与健康环境",
+  "status": "outline",
+  "path": "book/volume-09/chapter-04.md",
+  "related_places": [
+   "kunlun",
+   "changbai",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V09-C05",
+  "volume": 9,
+  "volume_title": "人体之纪",
+  "chapter": 5,
+  "title": "传统养生理论与现代医学证据",
+  "status": "outline",
+  "path": "book/volume-09/chapter-05.md",
+  "related_places": [
+   "kunlun",
+   "changbai",
+   "taihu"
+  ]
+ },
+ {
+  "id": "DIJI-V10-C01",
+  "volume": 10,
+  "volume_title": "山川灵秀之纪",
+  "chapter": 1,
+  "title": "中国五岳与传统名山",
+  "status": "outline",
+  "path": "book/volume-10/chapter-01.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "changbai",
+   "kilimanjaro",
+   "australia"
+  ]
+ },
+ {
+  "id": "DIJI-V10-C02",
+  "volume": 10,
+  "volume_title": "山川灵秀之纪",
+  "chapter": 2,
+  "title": "佛教、道教及其他文明圣地",
+  "status": "outline",
+  "path": "book/volume-10/chapter-02.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "changbai",
+   "kilimanjaro",
+   "australia"
+  ]
+ },
+ {
+  "id": "DIJI-V10-C03",
+  "volume": 10,
+  "volume_title": "山川灵秀之纪",
+  "chapter": 3,
+  "title": "名山大川与神话地理",
+  "status": "outline",
+  "path": "book/volume-10/chapter-03.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "changbai",
+   "kilimanjaro",
+   "australia"
+  ]
+ },
+ {
+  "id": "DIJI-V10-C04",
+  "volume": 10,
+  "volume_title": "山川灵秀之纪",
+  "chapter": 4,
+  "title": "历史遗址与文化景观",
+  "status": "outline",
+  "path": "book/volume-10/chapter-04.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "changbai",
+   "kilimanjaro",
+   "australia"
+  ]
+ },
+ {
+  "id": "DIJI-V10-C05",
+  "volume": 10,
+  "volume_title": "山川灵秀之纪",
+  "chapter": 5,
+  "title": "人类为何赋予某些地方神圣意义",
+  "status": "outline",
+  "path": "book/volume-10/chapter-05.md",
+  "related_places": [
+   "kunlun",
+   "himalaya",
+   "changbai",
+   "kilimanjaro",
+   "australia"
+  ]
+ },
+ {
+  "id": "DIJI-V11-C01",
+  "volume": 11,
+  "volume_title": "天下之纪",
+  "chapter": 1,
+  "title": "亚洲地理与文明",
+  "status": "outline",
+  "path": "book/volume-11/chapter-01.md",
+  "related_places": [
+   "sahara",
+   "andes",
+   "rockies",
+   "alps",
+   "australia",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V11-C02",
+  "volume": 11,
+  "volume_title": "天下之纪",
+  "chapter": 2,
+  "title": "欧洲地理与文明",
+  "status": "outline",
+  "path": "book/volume-11/chapter-02.md",
+  "related_places": [
+   "sahara",
+   "andes",
+   "rockies",
+   "alps",
+   "australia",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V11-C03",
+  "volume": 11,
+  "volume_title": "天下之纪",
+  "chapter": 3,
+  "title": "非洲地理与文明",
+  "status": "outline",
+  "path": "book/volume-11/chapter-03.md",
+  "related_places": [
+   "sahara",
+   "andes",
+   "rockies",
+   "alps",
+   "australia",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V11-C04",
+  "volume": 11,
+  "volume_title": "天下之纪",
+  "chapter": 4,
+  "title": "美洲地理与文明",
+  "status": "outline",
+  "path": "book/volume-11/chapter-04.md",
+  "related_places": [
+   "sahara",
+   "andes",
+   "rockies",
+   "alps",
+   "australia",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V11-C05",
+  "volume": 11,
+  "volume_title": "天下之纪",
+  "chapter": 5,
+  "title": "大洋洲、极地与全球地理格局",
+  "status": "outline",
+  "path": "book/volume-11/chapter-05.md",
+  "related_places": [
+   "sahara",
+   "andes",
+   "rockies",
+   "alps",
+   "australia",
+   "iceland"
+  ]
+ },
+ {
+  "id": "DIJI-V12-C01",
+  "volume": 12,
+  "volume_title": "未来之纪",
+  "chapter": 1,
+  "title": "全球数字地图与地理信息系统",
+  "status": "outline",
+  "path": "book/volume-12/chapter-01.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "baikal"
+  ]
+ },
+ {
+  "id": "DIJI-V12-C02",
+  "volume": 12,
+  "volume_title": "未来之纪",
+  "chapter": 2,
+  "title": "AI地理知识图谱",
+  "status": "outline",
+  "path": "book/volume-12/chapter-02.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "baikal"
+  ]
+ },
+ {
+  "id": "DIJI-V12-C03",
+  "volume": 12,
+  "volume_title": "未来之纪",
+  "chapter": 3,
+  "title": "卫星遥感与地球数字孪生",
+  "status": "outline",
+  "path": "book/volume-12/chapter-03.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "baikal"
+  ]
+ },
+ {
+  "id": "DIJI-V12-C04",
+  "volume": 12,
+  "volume_title": "未来之纪",
+  "chapter": 4,
+  "title": "全球资源、气候与文明智能分析",
+  "status": "outline",
+  "path": "book/volume-12/chapter-04.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "baikal"
+  ]
+ },
+ {
+  "id": "DIJI-V12-C05",
+  "volume": 12,
+  "volume_title": "未来之纪",
+  "chapter": 5,
+  "title": "白泽全球地理智慧系统：天地之纪的数字延续",
+  "status": "outline",
+  "path": "book/volume-12/chapter-05.md",
+  "related_places": [
+   "kunlun",
+   "tibet",
+   "baikal"
+  ]
+ }
+]

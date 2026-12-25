@@ -1,0 +1,642 @@
+[
+ {
+  "id": "CLM-GEO-MTN-000001-A",
+  "entity_id": "GEO-MTN-000001",
+  "entity_name": "昆仑山脉",
+  "claim": "横贯新疆、西藏北部边缘，平均海拔5500米以上，是塔里木盆地与青藏高原的分界，玉龙喀什河、车尔臣河等内陆河的源头。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-MTN-000001-B",
+  "entity_id": "GEO-MTN-000001",
+  "entity_name": "昆仑山脉",
+  "claim": "《山海经》《穆天子传》多有昆仑记载，古人视其为黄河之源、帝之下都。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000001-C",
+  "entity_id": "GEO-MTN-000001",
+  "entity_name": "昆仑山脉",
+  "claim": "西王母神话、玉出昆仑的和田玉文化，昆仑是中华文明的精神原乡之一。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000001-D",
+  "entity_id": "GEO-MTN-000001",
+  "entity_name": "昆仑山脉",
+  "claim": "传统堪舆称昆仑为“万山之祖”、龙脉发源——属传统解释，非科学结论。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-MTN-000002-A",
+  "entity_id": "GEO-MTN-000002",
+  "entity_name": "喜马拉雅山脉",
+  "claim": "印度板块与欧亚板块碰撞隆起，至今仍在上升；阻挡印度洋水汽，塑造南亚季风与青藏高原干寒气候。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-MTN-000002-B",
+  "entity_id": "GEO-MTN-000002",
+  "entity_name": "喜马拉雅山脉",
+  "claim": "梵语意为“雪的居所”，玄奘《大唐西域记》记雪山诸国。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000002-C",
+  "entity_id": "GEO-MTN-000002",
+  "entity_name": "喜马拉雅山脉",
+  "claim": "佛教、印度教圣山林立，冈仁波齐被多宗教共同尊崇。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000002-D",
+  "entity_id": "GEO-MTN-000002",
+  "entity_name": "喜马拉雅山脉",
+  "claim": "传统地理视其为天下之脊、阴阳分界，属象征解读。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-REG-000001-A",
+  "entity_id": "GEO-REG-000001",
+  "entity_name": "青藏高原",
+  "claim": "亚洲大江大河源头：长江、黄河、澜沧江、雅鲁藏布江、印度河、恒河皆发源或流经于此，被称“亚洲水塔”。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-REG-000001-B",
+  "entity_id": "GEO-REG-000001",
+  "entity_name": "青藏高原",
+  "claim": "《禹贡》“导河积石”以来，中国人对河源的追寻指向这片高原。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000001-C",
+  "entity_id": "GEO-REG-000001",
+  "entity_name": "青藏高原",
+  "claim": "藏传佛教文明与高原牧业文明在此生长，茶马古道连通西南。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000001-D",
+  "entity_id": "GEO-REG-000001",
+  "entity_name": "青藏高原",
+  "claim": "传统思想以高原为天地之枢纽，属文化象征。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-RIV-000001-A",
+  "entity_id": "GEO-RIV-000001",
+  "entity_name": "长江",
+  "claim": "发源唐古拉山，流经11省区入东海，流域面积约180万平方公里，养育约4亿人口。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-RIV-000001-B",
+  "entity_id": "GEO-RIV-000001",
+  "entity_name": "长江",
+  "claim": "《尚书·禹贡》“岷山导江”，古人以岷江为江源。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-RIV-000001-C",
+  "entity_id": "GEO-RIV-000001",
+  "entity_name": "长江",
+  "claim": "稻作文明、三峡、江南水乡，长江与黄河并称中华文明母亲河。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-RIV-000001-D",
+  "entity_id": "GEO-RIV-000001",
+  "entity_name": "长江",
+  "claim": "传统堪舆讲水主财、江河为龙之血脉，属象征说法。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-RIV-000002-A",
+  "entity_id": "GEO-RIV-000002",
+  "entity_name": "黄河",
+  "claim": "发源巴颜喀拉山，流经黄土高原携带巨量泥沙，下游成地上悬河，冲积出华北平原。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-RIV-000002-B",
+  "entity_id": "GEO-RIV-000002",
+  "entity_name": "黄河",
+  "claim": "《山海经》《水经注》系统记载河道；“河出昆仑”是古代地理观念。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-RIV-000002-C",
+  "entity_id": "GEO-RIV-000002",
+  "entity_name": "黄河",
+  "claim": "仰韶、龙山文化沿河分布，河洛地区为早期文明中心。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-RIV-000002-D",
+  "entity_id": "GEO-RIV-000002",
+  "entity_name": "黄河",
+  "claim": "黄河“几”字弯被传统地理赋予太极意象，属文化解读。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-LAK-000001-A",
+  "entity_id": "GEO-LAK-000001",
+  "entity_name": "贝加尔湖",
+  "claim": "裂谷湖，蓄水量约占全球地表淡水五分之一，冬季冰封数月。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-LAK-000001-B",
+  "entity_id": "GEO-LAK-000001",
+  "entity_name": "贝加尔湖",
+  "claim": "《汉书·苏武传》“北海”多指此湖，苏武牧羊于此。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-LAK-000001-C",
+  "entity_id": "GEO-LAK-000001",
+  "entity_name": "贝加尔湖",
+  "claim": "布里亚特人视其为圣湖，环湖萨满文化悠久。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-LAK-000001-D",
+  "entity_id": "GEO-LAK-000001",
+  "entity_name": "贝加尔湖",
+  "claim": "传统地理以北海为北方水德之象，属象征。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-LAK-000002-A",
+  "entity_id": "GEO-LAK-000002",
+  "entity_name": "里海",
+  "claim": "内陆咸水湖，伏尔加河注入，油气资源丰富，沿岸五国环绕。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-LAK-000002-B",
+  "entity_id": "GEO-LAK-000002",
+  "entity_name": "里海",
+  "claim": "《史记》称“西海”，张骞通西域后见于中国记载。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-LAK-000002-C",
+  "entity_id": "GEO-LAK-000002",
+  "entity_name": "里海",
+  "claim": "丝绸之路北道节点，鱼子酱与石油共同塑造沿岸文明。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-LAK-000002-D",
+  "entity_id": "GEO-LAK-000002",
+  "entity_name": "里海",
+  "claim": "传统以西海对应五行西方金德，属思想模型。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-REG-000002-A",
+  "entity_id": "GEO-REG-000002",
+  "entity_name": "撒哈拉沙漠",
+  "claim": "副热带高压控制下极端干旱，但史前曾是草原湖泊，岩画记录了湿润期。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-REG-000002-B",
+  "entity_id": "GEO-REG-000002",
+  "entity_name": "撒哈拉沙漠",
+  "claim": "古埃及、迦太基文献均记大漠商队；玄奘、伊本·白图泰留下穿越记录。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000002-C",
+  "entity_id": "GEO-REG-000002",
+  "entity_name": "撒哈拉沙漠",
+  "claim": "图阿雷格驼队与盐金贸易，沙漠是文明之间的走廊而非空白。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000002-D",
+  "entity_id": "GEO-REG-000002",
+  "entity_name": "撒哈拉沙漠",
+  "claim": "传统地理以大漠为阳极之地，属象征解读。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-RIV-000003-A",
+  "entity_id": "GEO-RIV-000003",
+  "entity_name": "尼罗河",
+  "claim": "白尼罗河与青尼罗河汇合北流入地中海，定期泛滥淤泥造就埃及农业。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-RIV-000003-B",
+  "entity_id": "GEO-RIV-000003",
+  "entity_name": "尼罗河",
+  "claim": "希罗多德言“埃及是尼罗河的赠礼”。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-RIV-000003-C",
+  "entity_id": "GEO-RIV-000003",
+  "entity_name": "尼罗河",
+  "claim": "金字塔、神庙沿河而建，古埃及文明以河为轴。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-RIV-000003-D",
+  "entity_id": "GEO-RIV-000003",
+  "entity_name": "尼罗河",
+  "claim": "传统以大河为文明血脉，属文化象征。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-REG-000003-A",
+  "entity_id": "GEO-REG-000003",
+  "entity_name": "亚马孙雨林",
+  "claim": "全球最大热带雨林，物种占全球约十分之一，蒸腾作用影响南美降水循环。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-REG-000003-B",
+  "entity_id": "GEO-REG-000003",
+  "entity_name": "亚马孙雨林",
+  "claim": "16世纪欧洲探险家记录大河；原住民文明遗迹近年不断被遥感发现。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000003-C",
+  "entity_id": "GEO-REG-000003",
+  "entity_name": "亚马孙雨林",
+  "claim": "数百个原住民部落的家园，药用植物知识宝库。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000003-D",
+  "entity_id": "GEO-REG-000003",
+  "entity_name": "亚马孙雨林",
+  "claim": "传统思想视雨林为生气之源，属象征。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-MTN-000003-A",
+  "entity_id": "GEO-MTN-000003",
+  "entity_name": "安第斯山脉",
+  "claim": "纳斯卡板块俯冲隆起，最高峰阿空加瓜6961米，秘鲁寒流使西岸干旱。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-MTN-000003-B",
+  "entity_id": "GEO-MTN-000003",
+  "entity_name": "安第斯山脉",
+  "claim": "印加帝国以山地梯田与道路网统治高原。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000003-C",
+  "entity_id": "GEO-MTN-000003",
+  "entity_name": "安第斯山脉",
+  "claim": "马铃薯、藜麦起源地，马丘比丘为山地文明象征。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000003-D",
+  "entity_id": "GEO-MTN-000003",
+  "entity_name": "安第斯山脉",
+  "claim": "安第斯原住民以山为神灵（Apu），属信仰记录。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-MTN-000004-A",
+  "entity_id": "GEO-MTN-000004",
+  "entity_name": "落基山脉",
+  "claim": "北美大陆分水岭，密西西比河、科罗拉多河等发源于此，矿产丰富。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-MTN-000004-B",
+  "entity_id": "GEO-MTN-000004",
+  "entity_name": "落基山脉",
+  "claim": "19世纪探险与淘金潮推动美国西进。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000004-C",
+  "entity_id": "GEO-MTN-000004",
+  "entity_name": "落基山脉",
+  "claim": "黄石等国家公园群，现代自然保护思想发源地之一。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000004-D",
+  "entity_id": "GEO-MTN-000004",
+  "entity_name": "落基山脉",
+  "claim": "传统以山脉为大陆之骨，属象征。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-MTN-000005-A",
+  "entity_id": "GEO-MTN-000005",
+  "entity_name": "阿尔卑斯山脉",
+  "claim": "非洲与欧亚板块碰撞形成，莱茵河、多瑙河、波河发源于此。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-MTN-000005-B",
+  "entity_id": "GEO-MTN-000005",
+  "entity_name": "阿尔卑斯山脉",
+  "claim": "汉尼拔翻越阿尔卑斯攻罗马，见于古罗马史家记载。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000005-C",
+  "entity_id": "GEO-MTN-000005",
+  "entity_name": "阿尔卑斯山脉",
+  "claim": "山地畜牧、滑雪旅游与中立国瑞士的地理屏障。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000005-D",
+  "entity_id": "GEO-MTN-000005",
+  "entity_name": "阿尔卑斯山脉",
+  "claim": "欧洲传统以阿尔卑斯为崇高美学象征。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-LAK-000003-A",
+  "entity_id": "GEO-LAK-000003",
+  "entity_name": "北美五大湖",
+  "claim": "冰川刨蚀形成，蓄水量占全球地表淡水约五分之一，圣劳伦斯河通大西洋。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-LAK-000003-B",
+  "entity_id": "GEO-LAK-000003",
+  "entity_name": "北美五大湖",
+  "claim": "原住民与法国探险家的皮毛贸易水道。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-LAK-000003-C",
+  "entity_id": "GEO-LAK-000003",
+  "entity_name": "北美五大湖",
+  "claim": "湖区工业带（芝加哥、底特律、多伦多）依水而兴。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-LAK-000003-D",
+  "entity_id": "GEO-LAK-000003",
+  "entity_name": "北美五大湖",
+  "claim": "传统以湖群为内陆之海，属比喻。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-REG-000004-A",
+  "entity_id": "GEO-REG-000004",
+  "entity_name": "冰岛",
+  "claim": "位于欧亚与北美板块分离带，地热、火山、冰川并存，地热供暖普及。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-REG-000004-B",
+  "entity_id": "GEO-REG-000004",
+  "entity_name": "冰岛",
+  "claim": "维京人9世纪定居，萨迦文学记录其历史。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000004-C",
+  "entity_id": "GEO-REG-000004",
+  "entity_name": "冰岛",
+  "claim": "世界最早议会之一的诞生地，地热温室农业。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000004-D",
+  "entity_id": "GEO-REG-000004",
+  "entity_name": "冰岛",
+  "claim": "北欧神话以冰火交界为世界起源意象。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-MTN-000006-A",
+  "entity_id": "GEO-MTN-000006",
+  "entity_name": "乞力马扎罗山",
+  "claim": "休眠火山，山脚热带、山顶冰川，冰川正快速退缩。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-MTN-000006-B",
+  "entity_id": "GEO-MTN-000006",
+  "entity_name": "乞力马扎罗山",
+  "claim": "19世纪欧洲探险家报告赤道雪山曾被质疑。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000006-C",
+  "entity_id": "GEO-MTN-000006",
+  "entity_name": "乞力马扎罗山",
+  "claim": "查加人农耕于山麓，山被视为生命之源。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000006-D",
+  "entity_id": "GEO-MTN-000006",
+  "entity_name": "乞力马扎罗山",
+  "claim": "海明威《乞力马扎罗的雪》赋予其文学象征。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-MTN-000007-A",
+  "entity_id": "GEO-MTN-000007",
+  "entity_name": "乌拉尔山脉",
+  "claim": "古老褶皱山脉，平均海拔不高，铁、铜、宝石矿藏丰富。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-MTN-000007-B",
+  "entity_id": "GEO-MTN-000007",
+  "entity_name": "乌拉尔山脉",
+  "claim": "18世纪地理学家以此为欧亚大陆分界。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000007-C",
+  "entity_id": "GEO-MTN-000007",
+  "entity_name": "乌拉尔山脉",
+  "claim": "俄罗斯工业重镇叶卡捷琳堡依山而建。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000007-D",
+  "entity_id": "GEO-MTN-000007",
+  "entity_name": "乌拉尔山脉",
+  "claim": "传统以乌拉尔为东西文明分界，属地理观念。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-MTN-000008-A",
+  "entity_id": "GEO-MTN-000008",
+  "entity_name": "长白山",
+  "claim": "休眠火山，白头山天池海拔约2189米，松花江、鸭绿江、图们江发源于此。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-MTN-000008-B",
+  "entity_id": "GEO-MTN-000008",
+  "entity_name": "长白山",
+  "claim": "《山海经》“不咸山”多指长白山一带。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000008-C",
+  "entity_id": "GEO-MTN-000008",
+  "entity_name": "长白山",
+  "claim": "满族发祥地传说与人参、林海文化。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-MTN-000008-D",
+  "entity_id": "GEO-MTN-000008",
+  "entity_name": "长白山",
+  "claim": "传统堪舆视长白山为东北龙脉之源，属传统解释。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-LAK-000004-A",
+  "entity_id": "GEO-LAK-000004",
+  "entity_name": "江南水乡 · 太湖",
+  "claim": "太湖面积约2338平方公里，河网密布的冲积平原，稻作与蚕桑并盛。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-LAK-000004-B",
+  "entity_id": "GEO-LAK-000004",
+  "entity_name": "江南水乡 · 太湖",
+  "claim": "《禹贡》“震泽底定”即太湖治理的早期记载。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-LAK-000004-C",
+  "entity_id": "GEO-LAK-000004",
+  "entity_name": "江南水乡 · 太湖",
+  "claim": "苏州园林、水乡古镇，江南文化核心区。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-LAK-000004-D",
+  "entity_id": "GEO-LAK-000004",
+  "entity_name": "江南水乡 · 太湖",
+  "claim": "传统以水乡为阴柔润泽之象，属文化解读。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ },
+ {
+  "id": "CLM-GEO-REG-000005-A",
+  "entity_id": "GEO-REG-000005",
+  "entity_name": "澳大利亚内陆",
+  "claim": "古老稳定大陆，内陆干旱，乌鲁鲁为砂岩残丘，高约348米。",
+  "evidence_level": "A",
+  "status": "observed-summary"
+ },
+ {
+  "id": "CLM-GEO-REG-000005-B",
+  "entity_id": "GEO-REG-000005",
+  "entity_name": "澳大利亚内陆",
+  "claim": "原住民口传历史可追溯数万年。",
+  "evidence_level": "B",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000005-C",
+  "entity_id": "GEO-REG-000005",
+  "entity_name": "澳大利亚内陆",
+  "claim": "原住民圣地，2019年起禁止攀登乌鲁鲁以示尊重。",
+  "evidence_level": "C",
+  "status": "recorded"
+ },
+ {
+  "id": "CLM-GEO-REG-000005-D",
+  "entity_id": "GEO-REG-000005",
+  "entity_name": "澳大利亚内陆",
+  "claim": "原住民“梦创时代”传说属信仰记录。",
+  "evidence_level": "D",
+  "status": "traditional-interpretation"
+ }
+]
