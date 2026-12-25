@@ -21,7 +21,7 @@ for r in rel:
 for c in clm:
     if c['evidence_level'] not in 'ABCD': errs.append('论断证据等级非法')
 atlas = (ROOT/'frontend/atlas/index.html').read_text()
-for k in ['VOLUMES','enterLocal','drawCosmos','buildLocal','openChapter','WORLD_LABELS','geoHTML']:
+for k in ['VOLUMES','enterLocal','drawCosmos','buildLocal','openChapter','WORLD_LABELS','geoHTML','galaxyBuf','solarOrbits','drawSolarSystem']:
     if k not in atlas: errs.append('入口缺 '+k)
 for bad in ['http://','https://cdn','unpkg','maplibre']:
     if bad in atlas.lower(): errs.append('入口不应有外部依赖：'+bad)
