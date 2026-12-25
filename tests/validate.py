@@ -21,11 +21,18 @@ for r in rel:
 for c in clm:
     if c['evidence_level'] not in 'ABCD': errs.append('论断证据等级非法')
 atlas = (ROOT/'frontend/atlas/index.html').read_text()
-for k in ['VOLUMES','enterLocal','drawCosmos','buildLocal','openChapter','WORLD_LABELS','geoHTML','galaxyBuf','solarOrbits','drawSolarSystem']:
+shj=load('shanhaijing.json')
+if len(shj)!=33: errs.append(f'山海经应为33处，实为{len(shj)}')
+for part in ['五藏山经','海外经','海内经','大荒经']:
+    if not any(x['part'].startswith(part) for x in shj): errs.append('山海经缺'+part)
+for x in shj:
+    for k in ['quote_B','myth_C','modern_A_or_unresolved','certainty']:
+        if not x.get(k): errs.append(x['name']+' 缺'+k)
+for k in ['SHJ_SITES','showShj','openShjChapter','renderShj','VOLUMES','enterLocal','drawCosmos','buildLocal','openChapter','WORLD_LABELS','geoHTML','galaxyBuf','solarOrbits','drawSolarSystem']:
     if k not in atlas: errs.append('入口缺 '+k)
 for bad in ['http://','https://cdn','unpkg','maplibre']:
     if bad in atlas.lower(): errs.append('入口不应有外部依赖：'+bad)
-print(f"实体{len(ent)} 章{len(ch)} 论断{len(clm)} 关系{len(rel)} 数据源{len(src)}")
+print(f"山海经{len(shj)} 实体{len(ent)} 章{len(ch)} 论断{len(clm)} 关系{len(rel)} 数据源{len(src)}")
 if errs:
     print('自检失败：'); [print(' -',e) for e in errs]; sys.exit(1)
 print('自检通过：十二卷六十章、地点档案、四层证据、知识图谱、零外部依赖入口完整。')
