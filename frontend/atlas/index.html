@@ -20,6 +20,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .pin.dim label{display:none}
 .pin label small{display:block;margin-top:1px;font-size:9px;color:rgba(236,227,203,.72);letter-spacing:.02em}
 #geoLabels{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#cosmosLabels{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.cosmos-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:10.5px;font-weight:600;letter-spacing:.22em;color:rgba(232,205,133,.82);text-shadow:0 2px 12px #000}
+.cosmos-label small{display:block;text-align:center;margin-top:2px;font-size:8.5px;letter-spacing:.16em;color:rgba(190,214,255,.72)}
 .geo-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 .geo-label.continent{font-family:"Songti SC","STSong","SimSun",serif;font-size:15px;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:rgba(244,231,189,.88)}
 .geo-label.ocean{font-size:11px;font-weight:600;letter-spacing:.34em;text-indent:.34em;color:rgba(151,205,255,.82)}
@@ -119,10 +122,11 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
 <canvas id="gl"></canvas>
 <div id="pins"></div>
 <div id="geoLabels"></div>
+<div id="cosmosLabels"><div class="cosmos-label" id="galaxyLabel">银河系<small>旋臂 · 星系盘 · 猎户臂</small></div><div class="cosmos-label" id="solarLabel">太阳系轨道<small>八大行星轨道环绕</small></div></div>
 <header id="hdr">
   <div class="kicker">BAIZE GEO ATLAS · 《地纪》</div>
   <h1>地纪<small>天地山川与全球文明</small></h1>
-  <div class="sub">地球悬浮于宇宙星体之间。点山川湖泊飞入立体特写，再点开详情；十二卷六十章与地点档案整体接入。</div>
+  <div class="sub">地球悬浮于银河星系与太阳系轨道之间。点山川湖泊飞入立体特写，再点开详情；十二卷六十章与地点档案整体接入。</div>
   <div class="stats"><span>十二卷 · 六十章</span><span>20 处地点档案</span><span>四层证据 A–D</span><span>已成文 1 章</span></div>
 </header>
 <div class="layers" id="layers">
@@ -130,6 +134,7 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
   <button id="backBtn" style="display:none">返回地球</button>
   <button data-layer="pins" class="on">标记</button>
   <button data-layer="geo" class="on">洲洋</button>
+  <button data-layer="galaxy" class="on">星系</button>
   <button data-layer="rivers" class="on">江河</button>
   <button data-layer="grat">经纬</button>
   <button data-layer="spin" class="on">旋转</button>
@@ -150,7 +155,7 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
     <div id="volView" style="display:none"></div>
     <div class="places" id="places"></div>
     <div id="detail"></div>
-    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。特写地形由同一高程数据放大并加程序细节增强，为示意模型。洲洋标签为阅读锚点、非边界；国家按地点主体所在、流经或沿岸范围列示。倪海厦先生《地纪》构想为考证对象，无可靠出处不归于倪师名下，不假造遗稿。免费开放，可随意打赏。</p>
+    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。特写地形由同一高程数据放大并加程序细节增强，为示意模型。银河旋臂、星系盘与太阳系轨道为尺度示意，不按真实距离比例；洲洋标签为阅读锚点、非边界；国家按地点主体所在、流经或沿岸范围列示。倪海厦先生《地纪》构想为考证对象，无可靠出处不归于倪师名下，不假造遗稿。免费开放，可随意打赏。</p>
   </div>
 </section>
 <section id="reader"><div id="readerCard">
@@ -570,7 +575,7 @@ varying vec3 vNor;void main(){vec4 p=uMVP*vec4(aPos,1.0);p.y+=uOffY*p.w;gl_Posit
 const FSH=`precision mediump float;varying vec3 vNor;uniform vec3 uColor;uniform float uPow;uniform float uAlpha;uniform float uInvert;
 void main(){float d=max(normalize(vNor).z,0.0);float f=mix(pow(1.0-d,uPow),pow(d,uPow),uInvert);
 gl_FragColor=vec4(uColor,f*uAlpha);}`;
-let progF,progP,progH,celest={},starBuf,starCount,mwBuf,mwCount,cloudBuf,cloudCount,orbitBufs=[],meteorBuf;
+let progF,progP,progH,celest={},starBuf,starCount,mwBuf,mwCount,galaxyBuf,galaxyCount,nebulaBuf,nebulaCount,galaxyArmBufs=[],cloudBuf,cloudCount,orbitBufs=[],solarOrbits=[],meteorBuf;
 function hash2(x,y){const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v);}
 function noise2(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
@@ -620,6 +625,55 @@ function buildCosmos(){
   }
   const st=starPoints(2600,false);starBuf=st.buf;starCount=st.count;
   const mw=starPoints(1900,true);mwBuf=mw.buf;mwCount=mw.count;
+  // 银河系：棒旋星系盘 + 四条旋臂 + 中央核球 + 星云（立体点云，非平面贴图）
+  function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5;}
+  const garr=[],narr=[];
+  for(let i=0;i<12500;i++){
+    const kind=Math.random();let r,th,y,c,size;
+    if(kind<0.17){ // 中央核球与棒
+      const bar=Math.random()<0.42;
+      if(bar){const bx=gauss()*5.4;r=Math.abs(bx);th=(bx<0?Math.PI:0)+gauss()*0.16;}
+      else{r=Math.pow(Math.random(),1.8)*4.8;th=Math.random()*Math.PI*2;}
+      y=gauss()*(0.85-r*0.09);c=[1,0.78,0.46];size=1.2+Math.random()*2.2;
+    }else if(kind<0.90){ // 旋臂：对数螺旋，两条主臂更亮
+      const arm=Math.floor(Math.random()*4),major=arm%2===0;
+      const t=Math.pow(Math.random(),0.72);
+      r=2.0+21.5*t;
+      th=arm*Math.PI/2+2.72*Math.log(r/2.0)+gauss()*(major?0.105:0.16);
+      r*=1+gauss()*0.045;
+      y=gauss()*(0.34+0.55*Math.exp(-r/8));
+      const hot=Math.random();
+      c=hot<0.48?[0.72,0.84,1]:hot<0.78?[1,0.94,0.80]:[1,0.68,0.78];
+      const bright=(major?0.72:0.48)+Math.random()*0.5;
+      c=c.map(v=>v*bright);size=0.9+Math.pow(Math.random(),2)*2.7;
+      if(Math.random()<0.075){ // 旋臂星云
+        narr.push(Math.cos(th)*r,y*1.4,Math.sin(th)*r,
+          c[0]*0.55,c[1]*0.42,c[2]*0.72,18+Math.random()*34);
+      }
+    }else{ // 星系盘场星
+      r=2+22*Math.pow(Math.random(),0.62);th=Math.random()*Math.PI*2;
+      y=gauss()*(0.42+0.8*Math.exp(-r/7));
+      c=[0.82,0.86,1].map(v=>v*(0.28+Math.random()*0.42));size=0.8+Math.random()*1.5;
+    }
+    garr.push(Math.cos(th)*r,y,Math.sin(th)*r,c[0],c[1],c[2],size);
+  }
+  galaxyBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,galaxyBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(garr),gl.STATIC_DRAW);
+  galaxyCount=garr.length/7;
+  nebulaBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nebulaBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(narr),gl.STATIC_DRAW);
+  nebulaCount=narr.length/7;
+  // 旋臂走向线，强化星系盘结构
+  for(let arm=0;arm<4;arm++){
+    const pts=[];
+    for(let i=0;i<=130;i++){
+      const r=2.0+21.5*(i/130),th=arm*Math.PI/2+2.72*Math.log(r/2.0);
+      pts.push(Math.cos(th)*r,0,Math.sin(th)*r);
+    }
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);
+    galaxyArmBufs.push({buf,count:pts.length/3,major:arm%2===0});
+  }
   // 云层点簇
   const carr=[];
   for(let i=0;i<9000;i++){
@@ -647,6 +701,13 @@ function buildCosmos(){
     return [0.72+0.2*b,0.58+0.18*b,0.42+0.16*b];});
   celest.saturn=sphereMesh(0.85,(lon,lat)=>{const b=0.5+0.5*Math.sin(lat*0.4);
     return [0.80+0.12*b,0.70+0.12*b,0.52+0.12*b];});
+  celest.mercury=sphereMesh(0.34,(lon,lat)=>{const n=fbm(lon*0.16+21,lat*0.16);
+    const g=0.42+0.34*n;return [g,g*0.94,g*0.86];});
+  celest.uranus=sphereMesh(0.62,(lon,lat)=>{const n=fbm(lon*0.05+55,lat*0.2);
+    return [0.48+0.16*n,0.78+0.12*n,0.82+0.1*n];});
+  celest.neptune=sphereMesh(0.60,(lon,lat)=>{const n=fbm(lon*0.06+71,lat*0.18);
+    return [0.18+0.18*n,0.34+0.22*n,0.82+0.14*n];});
+  celest.galaxyCore=haloMesh(4.7);
   celest.venus=sphereMesh(0.4,(lon,lat)=>{const n=fbm(lon*0.06+7,lat*0.3);
     return [0.92,0.80+0.1*n,0.58+0.14*n];});
   // 土星环
@@ -659,18 +720,34 @@ function buildCosmos(){
   const rbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,rbuf);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(rarr),gl.STATIC_DRAW);
   celest.ring={buf:rbuf,count:rarr.length/6};
-  // 轨道圈
-  for(const [R,tilt] of [[2.35,0.24],[3.3,-0.14]]){
+  // 太阳系轨道：八条椭圆轨道立体环绕地球（尺度为观看示意）
+  solarOrbits=[
+    {name:'水星',mesh:'mercury',r:1.62,e:0.86,speed:0.000105,phase:0.4,scale:0.34,color:[0.82,0.76,0.68,0.34]},
+    {name:'金星',mesh:'venus',r:1.88,e:0.90,speed:0.000078,phase:2.4,scale:0.30,color:[0.95,0.82,0.55,0.36]},
+    {name:'地球轨道',mesh:null,r:2.16,e:0.92,speed:0.000064,phase:0,scale:0,color:[0.45,0.78,1,0.52]},
+    {name:'火星',mesh:'mars',r:2.46,e:0.90,speed:0.000052,phase:4.5,scale:0.27,color:[1,0.55,0.38,0.36]},
+    {name:'木星',mesh:'jupiter',r:2.86,e:0.93,speed:0.000034,phase:1.25,scale:0.30,color:[0.92,0.76,0.54,0.34]},
+    {name:'土星',mesh:'saturn',r:3.28,e:0.94,speed:0.000026,phase:5.55,scale:0.30,color:[0.90,0.80,0.58,0.34]},
+    {name:'天王星',mesh:'uranus',r:3.68,e:0.95,speed:0.000020,phase:3.35,scale:0.34,color:[0.55,0.88,0.90,0.32]},
+    {name:'海王星',mesh:'neptune',r:4.06,e:0.96,speed:0.000016,phase:0.95,scale:0.34,color:[0.42,0.62,1,0.32]}
+  ];
+  for(const o of solarOrbits){
     const pts=[];
-    for(let i=0;i<=90;i++){const a=i/90*Math.PI*2;
-      pts.push([Math.cos(a)*R,Math.sin(a)*R*Math.sin(tilt),Math.sin(a)*R*Math.cos(tilt)]);}
+    for(let i=0;i<=180;i++){const a=i/180*Math.PI*2;
+      pts.push(Math.cos(a)*o.r,0,Math.sin(a)*o.r*o.e);}
     const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts.flat()),gl.STATIC_DRAW);
-    orbitBufs.push({buf,count:pts.length});
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);
+    o.buf=buf;o.count=pts.length/3;orbitBufs.push(o);
   }
   meteorBuf=gl.createBuffer();
 }
 function translateM(x,y,z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);return o;}
+function scaleM(k){const o=new Float32Array([k,0,0,0,0,k,0,0,0,0,k,0,0,0,0,1]);return o;}
+function xformPoint(m,p){return [m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],
+ m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];}
+function screenPoint(p,mvp,offY){const q=xformPoint(mvp,p);
+ const w=mvp[3]*p[0]+mvp[7]*p[1]+mvp[11]*p[2]+mvp[15];
+ return {x:(q[0]/w*0.5+0.5)*innerWidth,y:(0.5-(q[1]/w+offY)*0.5)*innerHeight,w};}
 function rotZ(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]);}
 let cloudDrift=0,meteor=null,nextMeteor=performance.now()+3500;
 
@@ -683,7 +760,7 @@ function rotX(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,
 function rotY(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);}
 function transZ(z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,z,1]);return o;}
 /* 状态 */
-let yaw=-88*Math.PI/180,pitch=30*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showGeo=true,showRivers=true,showGrat=false;
+let yaw=-88*Math.PI/180,pitch=30*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showGeo=true,showGalaxy=true,showRivers=true,showGrat=false;
 let flyAnim=null,velYaw=0,lastT=performance.now();
 let mode='earth',localPlace=null,localBuf=null,localCount=0,localTopY=0.4;
 let localCtx=null,trendBuf=null,trendCount=0,annoItems=[],localHalf=[1.8,0.9],localPathPts=[];
@@ -746,7 +823,41 @@ function drawCosmos(now,offY){
   const base=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),transZ(-dist));
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   gl.depthMask(false);
-  drawPoints(mwBuf,mwCount,base,offY,0.5,now);
+  drawPoints(mwBuf,mwCount,base,offY,0.34,now);
+  if(showGalaxy){
+    // 银河星系盘悬在地球后方并缓慢自转，旋臂环抱画面
+    const galaxyWorld=mat4Mul(translateM(-4.5,5.2,-37),
+      mat4Mul(rotX(0.78+pitch*0.025),mat4Mul(rotZ(-0.42),rotY(now*0.0000075+yaw*0.025))));
+    const galaxyM=mat4Mul(base,galaxyWorld);
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+    drawPoints(nebulaBuf,nebulaCount,galaxyM,offY,0.075,now);
+    drawPoints(galaxyBuf,galaxyCount,galaxyM,offY,0.88,now);
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(prog2);
+    gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,galaxyM);
+    gl.uniform1f(gl.getUniformLocation(prog2,'uOffY'),offY);
+    gl.uniform1f(gl.getUniformLocation(prog2,'uLift'),0);
+    const gaP=gl.getAttribLocation(prog2,'aPos');gl.enableVertexAttribArray(gaP);
+    for(const arm of galaxyArmBufs){
+      gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),
+        arm.major?[0.72,0.84,1,0.20]:[0.92,0.78,0.52,0.13]);
+      gl.bindBuffer(gl.ARRAY_BUFFER,arm.buf);
+      gl.vertexAttribPointer(gaP,3,gl.FLOAT,false,0,0);
+      gl.drawArrays(gl.LINE_STRIP,0,arm.count);
+    }
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+    drawHalo(celest.galaxyCore,galaxyM,translateM(0,0,0),[1,0.76,0.42],2.0,0.34,1,offY);
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    const glab=document.getElementById('galaxyLabel');
+    const gp=screenPoint(xformPoint(galaxyWorld,[-13,0,7]),base,offY);
+    glab.style.display=mode==='earth'?'block':'none';
+    if(mode!=='earth')document.getElementById('solarLabel').style.display='none';
+    glab.style.left=Math.max(76,Math.min(innerWidth-76,gp.x))+'px';
+    glab.style.top=Math.max(118,Math.min(innerHeight-132,gp.y))+'px';
+  }else{
+    document.getElementById('galaxyLabel').style.display='none';
+    document.getElementById('solarLabel').style.display='none';
+  }
   drawPoints(starBuf,starCount,base,offY,0.95,now);
   gl.depthMask(true);gl.disable(gl.BLEND);
   // 太阳 + 光晕（左上）
@@ -755,28 +866,6 @@ function drawCosmos(now,offY){
   drawHalo(celest.sunHalo,sunM,translateM(0,0,0),[1,0.72,0.34],2.2,0.5,1,offY);
   gl.depthMask(true);gl.disable(gl.BLEND);
   drawFlat(celest.sun,sunM,offY);
-  // 行星环绕
-  const spin=now*0.00002;
-  drawFlat(celest.jupiter,mat4Mul(base,mat4Mul(translateM(11.5,6.2,-30),rotY(spin*3))),offY);
-  drawFlat(celest.mars,mat4Mul(base,mat4Mul(translateM(-10.5,-5.6,-26),rotY(spin*5))),offY);
-  drawFlat(celest.venus,mat4Mul(base,mat4Mul(translateM(13.5,-3.4,-24),rotY(spin*2))),offY);
-  const satM=mat4Mul(base,mat4Mul(translateM(10.8,-7.6,-32),mat4Mul(rotX(0.42),rotZ(-0.18))));
-  drawFlat(celest.saturn,satM,offY);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-  drawFlat(celest.ring,satM,offY);
-  gl.disable(gl.BLEND);
-  // 轨道圈
-  gl.useProgram(prog2);
-  gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,base);
-  gl.uniform1f(gl.getUniformLocation(prog2,'uOffY'),offY);
-  gl.uniform1f(gl.getUniformLocation(prog2,'uLift'),0);
-  gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),[0.85,0.75,0.5,0.28]);
-  const aP2=gl.getAttribLocation(prog2,'aPos');gl.enableVertexAttribArray(aP2);
-  gl.enable(gl.BLEND);
-  for(const o of orbitBufs){gl.bindBuffer(gl.ARRAY_BUFFER,o.buf);
-    gl.vertexAttribPointer(aP2,3,gl.FLOAT,false,0,0);
-    gl.drawArrays(gl.LINE_STRIP,0,o.count);}
-  gl.disable(gl.BLEND);
   // 流星
   if(!meteor&&now>nextMeteor){
     meteor={t0:now,x:-14+Math.random()*20,y:6+Math.random()*7,vx:9+Math.random()*6,vy:-4-Math.random()*3};
@@ -796,6 +885,49 @@ function drawCosmos(now,offY){
       gl.disable(gl.BLEND);
     }
   }
+}
+function drawSolarSystem(now,offY){
+  if(!showGalaxy||mode!=='earth')return;
+  const asp=innerWidth/innerHeight;
+  const base=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),transZ(-dist));
+  // 轨道面倾斜并随地球视角轻微视差，八条轨道从地球前后穿过
+  const solarWorld=mat4Mul(translateM(0,-0.08,-1.05),
+    mat4Mul(rotX(0.64+pitch*0.035),mat4Mul(rotZ(-0.20),rotY(yaw*0.045))));
+  const solarM=mat4Mul(base,solarWorld);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(prog2);
+  gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,solarM);
+  gl.uniform1f(gl.getUniformLocation(prog2,'uOffY'),offY);
+  gl.uniform1f(gl.getUniformLocation(prog2,'uLift'),0);
+  const aP2=gl.getAttribLocation(prog2,'aPos');gl.enableVertexAttribArray(aP2);
+  for(const o of solarOrbits){
+    gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),o.color);
+    gl.bindBuffer(gl.ARRAY_BUFFER,o.buf);
+    gl.vertexAttribPointer(aP2,3,gl.FLOAT,false,0,0);
+    gl.drawArrays(gl.LINE_STRIP,0,o.count);
+  }
+  gl.disable(gl.BLEND);
+  // 行星沿各自轨道运行；深度测试使地球遮住后方行星
+  for(const o of solarOrbits){
+    if(!o.mesh)continue;
+    const a=o.phase+now*o.speed;
+    const local=[Math.cos(a)*o.r,0,Math.sin(a)*o.r*o.e];
+    const world=xformPoint(solarWorld,local);
+    let pm=mat4Mul(base,mat4Mul(translateM(world[0],world[1],world[2]),
+      mat4Mul(rotY(now*0.00004+o.phase),scaleM(o.scale))));
+    if(o.mesh==='saturn')pm=mat4Mul(base,mat4Mul(translateM(world[0],world[1],world[2]),
+      mat4Mul(rotX(0.42),mat4Mul(rotZ(-0.18),scaleM(o.scale)))));
+    drawFlat(celest[o.mesh],pm,offY);
+    if(o.mesh==='saturn'){
+      gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+      drawFlat(celest.ring,pm,offY);gl.disable(gl.BLEND);
+    }
+  }
+  const slab=document.getElementById('solarLabel');
+  const sp=screenPoint(xformPoint(solarWorld,[3.25,0,1.15]),base,offY);
+  slab.style.display='block';
+  slab.style.left=Math.max(70,Math.min(innerWidth-70,sp.x))+'px';
+  slab.style.top=Math.max(118,Math.min(innerHeight-132,sp.y))+'px';
 }
 function draw(){
   if(!gl)return;
@@ -854,6 +986,7 @@ function draw(){
   const moonPos=[Math.cos(ma)*2.35,Math.sin(ma)*2.35*Math.sin(0.24),Math.sin(ma)*2.35*Math.cos(0.24)];
   const base2=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),transZ(-dist));
   drawFlat(celest.moon,mat4Mul(base2,mat4Mul(translateM(moonPos[0],moonPos[1],moonPos[2]),rotY(ma))),offY);
+  drawSolarSystem(now,offY);
   updatePins(mvp,offY);updateGeoLabels(mvp,offY);
 }
 function project(lon,lat,mvp,offY){
@@ -1396,7 +1529,7 @@ document.getElementById('grab').addEventListener('click',()=>{
 function syncLayerBtns(){
   document.querySelectorAll('#layers button').forEach(b=>{
     const k=b.dataset.layer;if(!k)return;
-    b.classList.toggle('on',k==='pins'?showPins:k==='geo'?showGeo:k==='rivers'?showRivers:k==='grat'?showGrat:autoSpin);
+    b.classList.toggle('on',k==='pins'?showPins:k==='geo'?showGeo:k==='galaxy'?showGalaxy:k==='rivers'?showRivers:k==='grat'?showGrat:autoSpin);
   });
 }
 document.querySelectorAll('#layers button').forEach(b=>{
@@ -1404,6 +1537,7 @@ document.querySelectorAll('#layers button').forEach(b=>{
     const k=b.dataset.layer;
     if(k==='pins')showPins=!showPins;
     if(k==='geo')showGeo=!showGeo;
+    if(k==='galaxy')showGalaxy=!showGalaxy;
     if(k==='rivers')showRivers=!showRivers;
     if(k==='grat')showGrat=!showGrat;
     if(k==='spin')autoSpin=!autoSpin;
