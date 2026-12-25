@@ -18,6 +18,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .pin label{position:absolute;left:17px;top:-7px;white-space:nowrap;font-size:10.5px;letter-spacing:.06em;color:#f0dfae;background:rgba(8,13,23,.66);border:1px solid rgba(201,162,77,.35);padding:2px 7px;border-radius:999px;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pin.dim{filter:grayscale(.7);opacity:.25!important}
 .pin.dim label{display:none}
+.pin label small{display:block;margin-top:1px;font-size:9px;color:rgba(236,227,203,.72);letter-spacing:.02em}
+#geoLabels{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.geo-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.geo-label.continent{font-family:"Songti SC","STSong","SimSun",serif;font-size:15px;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:rgba(244,231,189,.88)}
+.geo-label.ocean{font-size:11px;font-weight:600;letter-spacing:.34em;text-indent:.34em;color:rgba(151,205,255,.82)}
+.geo-label small{display:block;margin-top:2px;font-size:8.5px;font-weight:500;letter-spacing:.18em;text-indent:.18em;color:rgba(236,227,203,.62)}
+@media(max-width:700px){.geo-label.continent{font-size:12px}.geo-label.ocean{font-size:9.5px}.geo-label small{display:none}}
+.geoInfo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px}
+.geoInfo div{border:1px solid rgba(201,162,77,.28);background:rgba(255,255,255,.045);border-radius:12px;padding:9px 11px}
+.geoInfo div:last-child{grid-column:1/-1}
+.geoInfo b{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--gold2);margin-bottom:3px}
+.geoInfo span{font-size:13px;line-height:1.65;color:#eee5cc}
 @media(max-width:700px){.pin label{display:none}.pin.sel label{display:block}}
 /* 标题：无卡片，悬浮金字 */
 header{position:fixed;top:calc(16px + env(safe-area-inset-top));left:18px;z-index:5;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.85)}
@@ -81,7 +93,7 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
 #readerBody{overflow-y:auto;padding:14px 22px 28px;font-size:15px;line-height:1.9;color:#ddd5bf;-webkit-overflow-scrolling:touch}
 #readerBody h2{font-size:17px;margin:20px 0 6px;color:#f0e7cf}#readerBody h3{font-size:15.5px;margin:16px 0 4px;color:#f0e7cf}
 #readerBody blockquote{margin:10px 0;padding:8px 14px;border-left:2px solid var(--gold);background:rgba(201,162,77,.08);color:#e8d9ab}
-#localLabel{position:fixed;z-index:4;left:50%;top:calc(108px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(8,13,23,.66);border:1px solid var(--line);color:#f0dfae;font-size:12px;letter-spacing:.14em;font-weight:600;padding:7px 15px;border-radius:999px;pointer-events:none;display:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#localLabel{position:fixed;z-index:4;left:50%;top:calc(108px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(8,13,23,.66);border:1px solid var(--line);color:#f0dfae;font-size:12px;letter-spacing:.14em;font-weight:600;padding:7px 15px;border-radius:16px;pointer-events:none;display:none;white-space:normal;text-align:center;max-width:min(92vw,620px);line-height:1.45;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #anno{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;display:none}
 .anno{position:absolute;transform:translate(-50%,-130%);white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.05em;color:#f4e7bd;background:rgba(8,13,23,.78);border:1px solid rgba(232,205,133,.65);padding:3px 8px;border-radius:999px;text-shadow:0 1px 6px #000}
 .anno::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:13px;background:linear-gradient(180deg,rgba(232,205,133,.9),transparent)}
@@ -91,7 +103,7 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
 .anno.peak{border-color:rgba(255,224,130,.95);color:#ffe9a8;font-size:11.5px;margin-top:-32px}
 .anno.nb{transform:translate(-50%,-50%);font-size:10px;font-weight:500;color:rgba(236,227,203,.82);background:rgba(8,13,23,.45);border-color:rgba(201,162,77,.28);padding:2px 7px}
 .anno.nb::after{display:none}
-#localLegend{position:fixed;z-index:4;left:14px;bottom:calc(118px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:3px;font-size:10.5px;color:rgba(240,223,174,.88);background:rgba(8,13,23,.62);border:1px solid rgba(201,162,77,.35);border-radius:12px;padding:8px 11px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;line-height:1.5}
+#localLegend{position:fixed;z-index:4;left:14px;max-width:min(76vw,340px);overflow-wrap:anywhere;bottom:calc(118px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:3px;font-size:10.5px;color:rgba(240,223,174,.88);background:rgba(8,13,23,.62);border:1px solid rgba(201,162,77,.35);border-radius:12px;padding:8px 11px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;line-height:1.5}
 #localLegend b{color:#f4e7bd;letter-spacing:.1em}
 #northArrow{display:inline-block;color:#ffe9a8;font-weight:700;transition:transform .1s linear}
 @media(min-width:900px){
@@ -106,6 +118,7 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
 <body>
 <canvas id="gl"></canvas>
 <div id="pins"></div>
+<div id="geoLabels"></div>
 <header id="hdr">
   <div class="kicker">BAIZE GEO ATLAS · 《地纪》</div>
   <h1>地纪<small>天地山川与全球文明</small></h1>
@@ -116,6 +129,7 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
   <button id="volBtn">十二卷</button>
   <button id="backBtn" style="display:none">返回地球</button>
   <button data-layer="pins" class="on">标记</button>
+  <button data-layer="geo" class="on">洲洋</button>
   <button data-layer="rivers" class="on">江河</button>
   <button data-layer="grat">经纬</button>
   <button data-layer="spin" class="on">旋转</button>
@@ -131,12 +145,12 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
     <button data-tab="places" class="on">地点档案</button>
     <button data-tab="detail">详情介绍</button>
   </div>
-  <input id="search" type="search" placeholder="搜索山川、湖泊、卷名…">
+  <input id="search" type="search" placeholder="搜索山川、湖泊、国家、卷名…">
   <div id="panelBody">
     <div id="volView" style="display:none"></div>
     <div class="places" id="places"></div>
     <div id="detail"></div>
-    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。特写地形由同一高程数据放大并加程序细节增强，为示意模型。倪海厦先生《地纪》构想为考证对象，无可靠出处不归于倪师名下，不假造遗稿。免费开放，可随意打赏。</p>
+    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。特写地形由同一高程数据放大并加程序细节增强，为示意模型。洲洋标签为阅读锚点、非边界；国家按地点主体所在、流经或沿岸范围列示。倪海厦先生《地纪》构想为考证对象，无可靠出处不归于倪师名下，不假造遗稿。免费开放，可随意打赏。</p>
   </div>
 </section>
 <section id="reader"><div id="readerCard">
@@ -323,6 +337,54 @@ const PLACES=[
  B:'原住民口传历史可追溯数万年。',
  C:'原住民圣地，2019年起禁止攀登乌鲁鲁以示尊重。',
  D:'原住民“梦创时代”传说属信仰记录。'}
+];
+
+/* ===== 洲 / 洋 / 国家信息（整体到局部的定位层） =====
+   国家按地点主体所在、流经或沿岸范围列示；跨界地点不以单点坐标冒充全境归属。 */
+const GEO={
+kunlun:{continent:'亚洲',ocean:'内陆山系 · 东段近太平洋水系',countries:'中国（新疆、西藏、青海等）；西端近塔吉克斯坦、阿富汗、巴基斯坦'},
+himalaya:{continent:'亚洲',ocean:'印度洋（南麓季风与河流归宿）',countries:'中国、尼泊尔、不丹、印度、巴基斯坦'},
+tibet:{continent:'亚洲',ocean:'印度洋与太平洋两大水系',countries:'中国为主，边缘涉及印度、尼泊尔、不丹、巴基斯坦'},
+yangtze:{continent:'亚洲',ocean:'太平洋 · 东海',countries:'中国'},
+yellow:{continent:'亚洲',ocean:'太平洋 · 渤海',countries:'中国'},
+baikal:{continent:'亚洲',ocean:'北冰洋水系（经叶尼塞河）',countries:'俄罗斯'},
+caspian:{continent:'亚洲与欧洲交界',ocean:'内陆湖 · 无入海口',countries:'俄罗斯、哈萨克斯坦、土库曼斯坦、伊朗、阿塞拜疆'},
+sahara:{continent:'非洲',ocean:'大西洋、地中海与红海之间',countries:'摩洛哥、西撒哈拉、阿尔及利亚、突尼斯、利比亚、埃及、毛里塔尼亚、马里、尼日尔、乍得、苏丹、厄立特里亚'},
+nile:{continent:'非洲',ocean:'地中海',countries:'布隆迪、卢旺达、坦桑尼亚、乌干达、肯尼亚、埃塞俄比亚、南苏丹、苏丹、埃及、刚果民主共和国、厄立特里亚'},
+amazon:{continent:'南美洲',ocean:'大西洋',countries:'巴西、秘鲁、哥伦比亚、厄瓜多尔、玻利维亚、委内瑞拉、圭亚那、苏里南、法属圭亚那（法国）'},
+andes:{continent:'南美洲',ocean:'太平洋',countries:'委内瑞拉、哥伦比亚、厄瓜多尔、秘鲁、玻利维亚、智利、阿根廷'},
+rockies:{continent:'北美洲',ocean:'太平洋、北冰洋与大西洋水系',countries:'加拿大、美国'},
+alps:{continent:'欧洲',ocean:'地中海（莱茵河另入大西洋）',countries:'法国、摩纳哥、意大利、瑞士、列支敦士登、奥地利、德国、斯洛文尼亚'},
+greatlakes:{continent:'北美洲',ocean:'大西洋（经圣劳伦斯河）',countries:'美国、加拿大'},
+iceland:{continent:'欧洲',ocean:'大西洋',countries:'冰岛'},
+kilimanjaro:{continent:'非洲',ocean:'印度洋（东非沿岸）',countries:'坦桑尼亚（邻肯尼亚）'},
+ural:{continent:'欧洲与亚洲交界',ocean:'北冰洋与里海水系',countries:'俄罗斯、哈萨克斯坦'},
+changbai:{continent:'亚洲',ocean:'太平洋 · 日本海与黄海水系',countries:'中国、朝鲜'},
+taihu:{continent:'亚洲',ocean:'太平洋 · 东海水系',countries:'中国'},
+australia:{continent:'大洋洲',ocean:'印度洋与太平洋之间',countries:'澳大利亚'}
+};
+function geoOf(pl){return GEO[pl.id]||null;}
+function geoLine(pl){const g=geoOf(pl);return g?g.continent+' · '+g.ocean+' · '+g.countries:'';}
+function geoHTML(pl){const g=geoOf(pl);if(!g)return '';
+ return '<div class="geoInfo"><div><b>所属洲</b><span>'+g.continent+'</span></div>'+
+ '<div><b>相关大洋 / 水系</b><span>'+g.ocean+'</span></div>'+
+ '<div><b>所在 / 流经 / 沿岸国家</b><span>'+g.countries+'</span></div></div>';}
+/* 地球整体视角的洲洋标签（位置为阅读锚点，非边界） */
+const WORLD_LABELS=[
+ {name:'亚洲',sub:'ASIA',lon:88,lat:47,type:'continent'},
+ {name:'欧洲',sub:'EUROPE',lon:18,lat:53,type:'continent'},
+ {name:'非洲',sub:'AFRICA',lon:20,lat:4,type:'continent'},
+ {name:'北美洲',sub:'NORTH AMERICA',lon:-103,lat:47,type:'continent'},
+ {name:'南美洲',sub:'SOUTH AMERICA',lon:-61,lat:-14,type:'continent'},
+ {name:'大洋洲',sub:'OCEANIA',lon:140,lat:-27,type:'continent'},
+ {name:'南极洲',sub:'ANTARCTICA',lon:90,lat:-82,type:'continent'},
+ {name:'太平洋',sub:'PACIFIC OCEAN',lon:-155,lat:2,type:'ocean'},
+ {name:'太平洋',sub:'PACIFIC OCEAN',lon:162,lat:-18,type:'ocean'},
+ {name:'大西洋',sub:'ATLANTIC OCEAN',lon:-31,lat:18,type:'ocean'},
+ {name:'大西洋',sub:'ATLANTIC OCEAN',lon:-18,lat:-24,type:'ocean'},
+ {name:'印度洋',sub:'INDIAN OCEAN',lon:78,lat:-22,type:'ocean'},
+ {name:'北冰洋',sub:'ARCTIC OCEAN',lon:-145,lat:82,type:'ocean'},
+ {name:'南大洋',sub:'SOUTHERN OCEAN',lon:35,lat:-62,type:'ocean'}
 ];
 
 /* ===== 《地纪》十二卷六十章（与 book/ 章程同步） ===== */
@@ -621,7 +683,7 @@ function rotX(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,
 function rotY(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);}
 function transZ(z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,z,1]);return o;}
 /* 状态 */
-let yaw=-88*Math.PI/180,pitch=30*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showRivers=true,showGrat=false;
+let yaw=-88*Math.PI/180,pitch=30*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showGeo=true,showRivers=true,showGrat=false;
 let flyAnim=null,velYaw=0,lastT=performance.now();
 let mode='earth',localPlace=null,localBuf=null,localCount=0,localTopY=0.4;
 let localCtx=null,trendBuf=null,trendCount=0,annoItems=[],localHalf=[1.8,0.9],localPathPts=[];
@@ -792,7 +854,7 @@ function draw(){
   const moonPos=[Math.cos(ma)*2.35,Math.sin(ma)*2.35*Math.sin(0.24),Math.sin(ma)*2.35*Math.cos(0.24)];
   const base2=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),transZ(-dist));
   drawFlat(celest.moon,mat4Mul(base2,mat4Mul(translateM(moonPos[0],moonPos[1],moonPos[2]),rotY(ma))),offY);
-  updatePins(mvp,offY);
+  updatePins(mvp,offY);updateGeoLabels(mvp,offY);
 }
 function project(lon,lat,mvp,offY){
   let e=elevAt(lon,lat);const lk=lakeAt(lon,lat);if(lk!==null)e=Math.min(e,lk);
@@ -811,7 +873,7 @@ function buildPins(){
   pinsEl.innerHTML='';pinEls={};
   PLACES.forEach((pl,i)=>{
     const d=document.createElement('div');d.className='pin';d.dataset.id=pl.id;
-    d.innerHTML='<span>'+(i+1)+'</span><label>'+pl.name+'</label>';
+    const g=geoOf(pl);d.innerHTML='<span>'+(i+1)+'</span><label>'+pl.name+(g?'<small>'+g.continent+' · '+g.countries+'</small>':'')+'</label>';
     d.addEventListener('click',ev=>{ev.stopPropagation();enterLocal(pl);});
     pinsEl.appendChild(d);pinEls[pl.id]=d;
   });
@@ -826,6 +888,27 @@ function updatePins(mvp,offY){
     el.style.left=pr.sx+'px';el.style.top=pr.sy+'px';
     el.style.opacity=Math.min(1,(pr.facing-0.16)*3);
     el.classList.toggle('dim',!!volFilter&&!volFilter.includes(pl.id));
+  }
+}
+
+const geoLabelsEl=document.getElementById('geoLabels');let geoLabelEls=[];
+function buildGeoLabels(){
+  geoLabelsEl.innerHTML='';geoLabelEls=[];
+  for(const L of WORLD_LABELS){
+    const d=document.createElement('div');
+    d.className='geo-label '+L.type;
+    d.innerHTML=L.name+'<small>'+L.sub+'</small>';
+    geoLabelsEl.appendChild(d);geoLabelEls.push({el:d,label:L});
+  }
+}
+function updateGeoLabels(mvp,offY){
+  for(const it of geoLabelEls){
+    if(!showGeo||mode!=='earth'){it.el.style.display='none';continue;}
+    const pr=project(it.label.lon,it.label.lat,mvp,offY);
+    if(pr.facing<0.22){it.el.style.display='none';continue;}
+    it.el.style.display='block';
+    it.el.style.left=pr.sx+'px';it.el.style.top=pr.sy+'px';
+    it.el.style.opacity=Math.min(1,(pr.facing-0.22)*2.6);
   }
 }
 
@@ -970,7 +1053,7 @@ function buildAnno(pl){
   }
   for(const nb of (A.nb||[]))add(nb[0],nb[1],'nb',nb[2],0.03);
   const leg=document.getElementById('localLegend');
-  leg.innerHTML='<b>'+A.trend+'</b>'+
+  const g=geoOf(pl);leg.innerHTML='<b>'+A.trend+'</b>'+(g?'<span>'+g.continent+' · '+g.ocean+'</span><span>国家：'+g.countries+'</span>':'')+
     '<span><span style="color:#7fdca5">●</span> 起点 '+A.start+'</span>'+
     '<span><span style="color:#ffaa78">●</span> 终点 '+A.end+'</span>'+
     (A.peak?'<span><span style="color:#ffe082">▲</span> '+A.peak[2].replace('▲ ','').replace('◆ ','')+'</span>':'')+
@@ -1073,7 +1156,7 @@ function enterLocal(pl){
   document.getElementById('backBtn').style.display='';
   const A=ANNO[pl.id];
   const lab=document.getElementById('localLabel');
-  lab.textContent=A?A.trend:(pl.name+' · 立体特写');
+  lab.innerHTML=(A?A.trend:(pl.name+' · 立体特写'))+(geoOf(pl)?'<small style="display:block;margin-top:2px;font-size:10px;letter-spacing:.06em;color:rgba(236,227,203,.76)">'+geoLine(pl)+'</small>':'');
   lab.style.display='block';lab.style.transform='translateX(-50%)';
   document.getElementById('anno').style.display='block';
   document.getElementById('localLegend').style.display='flex';
@@ -1081,7 +1164,7 @@ function enterLocal(pl){
   document.querySelectorAll('.pin').forEach(e=>e.style.display='none');
   renderPlaceHead(pl);
   document.getElementById('detail').innerHTML=
-    '<p id="pickInfo">'+pl.meta+'。金色走向线为'+pl.name+'全程（示意），绿点起点、橙点终点'+(A&&A.peak?'，'+A.peak[2]+'':'')+'，周边地名作参照。拖动可从四面看山势水势。</p>'+
+    geoHTML(pl)+'<p id="pickInfo">'+pl.meta+'。金色走向线为'+pl.name+'全程（示意），绿点起点、橙点终点'+(A&&A.peak?'，'+A.peak[2]+'':'')+'，周边地名作参照。拖动可从四面看山势水势。</p>'+
     '<button class="bigbtn" id="detailBtn">查看详情介绍（四层证据）</button>'+
     '<button class="ghostbtn" id="backBtn2">🌍 返回立体地球</button>';
   document.getElementById('detailBtn').addEventListener('click',showDetail);
@@ -1102,13 +1185,13 @@ function renderPlaceHead(pl){
   document.querySelectorAll('.pin').forEach(e=>e.classList.toggle('sel',e.dataset.id===pl.id));
   document.querySelectorAll('.place').forEach(e=>e.classList.toggle('sel',e.dataset.id===pl.id));
   document.getElementById('panelTitle').textContent=pl.name;
-  document.getElementById('panelMeta').textContent=pl.meta+' · '+Math.abs(pl.lon)+'°'+(pl.lon>=0?'E':'W')+' '+Math.abs(pl.lat)+'°'+(pl.lat>=0?'N':'S');
+  document.getElementById('panelMeta').textContent=(geoLine(pl)?geoLine(pl)+' · ':'')+pl.meta+' · '+Math.abs(pl.lon)+'°'+(pl.lon>=0?'E':'W')+' '+Math.abs(pl.lat)+'°'+(pl.lat>=0?'N':'S');
 }
 function showDetail(){
   const pl=selected;if(!pl)return;
   renderPlaceHead(pl);
   const chips=volsOfPlace(pl.id).map(i=>'<button class="chip" data-vol="'+i+'">📚 '+VOLUMES[i].n+'《'+VOLUMES[i].title+'》</button>').join('');
-  document.getElementById('detail').innerHTML=
+  document.getElementById('detail').innerHTML=geoHTML(pl)+
     '<div class="layer lA"><span class="tag tA">A 实测</span>'+pl.A+'</div>'+
     '<div class="layer lB"><span class="tag tB">B 文献</span>'+pl.B+'</div>'+
     '<div class="layer lC"><span class="tag tC">C 文化</span>'+pl.C+'</div>'+
@@ -1205,7 +1288,7 @@ function buildPlaces(){
   const box=document.getElementById('places');
   PLACES.forEach(pl=>{
     const d=document.createElement('div');d.className='place';d.dataset.id=pl.id;
-    d.innerHTML='<h3>'+pl.name+'</h3><div class="meta">'+pl.meta.split('·')[0]+'</div>';
+    const g=geoOf(pl);d.innerHTML='<h3>'+pl.name+'</h3><div class="meta">'+(g?g.continent+' · '+g.countries:pl.meta.split('·')[0])+'</div>'+(g?'<div class="meta">'+g.ocean+'</div>':'');
     d.addEventListener('click',()=>enterLocal(pl));
     box.appendChild(d);
   });
@@ -1313,13 +1396,14 @@ document.getElementById('grab').addEventListener('click',()=>{
 function syncLayerBtns(){
   document.querySelectorAll('#layers button').forEach(b=>{
     const k=b.dataset.layer;if(!k)return;
-    b.classList.toggle('on',k==='pins'?showPins:k==='rivers'?showRivers:k==='grat'?showGrat:autoSpin);
+    b.classList.toggle('on',k==='pins'?showPins:k==='geo'?showGeo:k==='rivers'?showRivers:k==='grat'?showGrat:autoSpin);
   });
 }
 document.querySelectorAll('#layers button').forEach(b=>{
   b.addEventListener('click',()=>{
     const k=b.dataset.layer;
     if(k==='pins')showPins=!showPins;
+    if(k==='geo')showGeo=!showGeo;
     if(k==='rivers')showRivers=!showRivers;
     if(k==='grat')showGrat=!showGrat;
     if(k==='spin')autoSpin=!autoSpin;
@@ -1354,7 +1438,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 /* 启动 */
-buildPlaces();buildPins();renderVolumes();
+buildPlaces();buildPins();buildGeoLabels();renderVolumes();
 document.querySelectorAll('#tabs button').forEach(b=>
   b.addEventListener('click',()=>{showTab(b.dataset.tab);
     document.getElementById('panel').classList.remove('min');}));
@@ -1368,7 +1452,7 @@ document.getElementById('reader').addEventListener('click',e=>{
 document.getElementById('search').addEventListener('input',e=>{
   const q=e.target.value.trim();
   if(!q)return;
-  const pl=PLACES.find(p=>p.name.includes(q)||p.meta.includes(q));
+  const pl=PLACES.find(p=>p.name.includes(q)||p.meta.includes(q)||geoLine(p).includes(q));
   if(pl){showTab('places');
     document.querySelectorAll('.place').forEach(el=>
       el.style.display=el.dataset.id===pl.id?'':'none');return;}
