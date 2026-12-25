@@ -134,7 +134,7 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
 <header id="hdr">
   <div class="kicker">BAIZE GEO ATLAS · 《地纪》</div>
   <h1>地纪<small>天地山川与全球文明</small></h1>
-  <div class="sub">地球在星河中自转：月球绕地球，地球绕太阳，太阳绕银河系。点山川湖泊飞入立体特写，再点开详情；十二卷六十章与地点档案整体接入。</div>
+  <div class="sub">月球绕地球 · 地球绕太阳 · 太阳绕银河系</div>
   <div class="stats"><span>十二卷 · 六十章</span><span>20 处地点档案</span><span>四层证据 A–D</span><span>已成文 1 章</span></div>
 </header>
 <div class="layers" id="layers">
@@ -868,7 +868,7 @@ function rotX(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,
 function rotY(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);}
 function transZ(z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,z,1]);return o;}
 /* 状态 */
-let yaw=-88*Math.PI/180,pitch=17*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showGeo=true,showGalaxy=true,showRivers=true,showGrat=false,showCommerce=true;
+let yaw=-88*Math.PI/180,pitch=10*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showGeo=true,showGalaxy=true,showRivers=true,showGrat=false,showCommerce=true;
 let flyAnim=null,velYaw=0,lastT=performance.now();
 let mode='earth',localPlace=null,localBuf=null,localCount=0,localTopY=0.4;
 let localCtx=null,trendBuf=null,trendCount=0,annoItems=[],localHalf=[1.8,0.9],localPathPts=[];
@@ -876,7 +876,7 @@ let yawL=0.65,pitchL=0.88,distL=3.15,localAnim=null,volFilter=null,curTab='place
 function fitDist(){
   const asp=innerWidth/innerHeight,fov=40*Math.PI/180;
   const hfov=2*Math.atan(Math.tan(fov/2)*asp);
-  return 1.40/Math.sin(Math.min(fov,hfov)/2);
+  return 1.62/Math.sin(Math.min(fov,hfov)/2);
 }
 function resize(){
   const dpr=Math.min(devicePixelRatio||1,2);
@@ -937,14 +937,14 @@ function drawCosmos(now,offY){
   if(showGalaxy){
     // 银河星河带：星云辉光 + 密集星点，斜贯宇宙背景
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-    drawPoints(mwGlowBuf,mwGlowCount,base,offY,0.055,now);
-    drawPoints(mwBuf,mwCount,base,offY,0.85,now);
+    /* 星河带已移除：只留干净星空+远景星系 */
+    drawPoints(mwBuf,mwCount,base,offY,0.16,now);
     // 银河系旋臂盘：远景左上小盘，与地球保持距离，绝不相贴
-    const galaxyWorld=mat4Mul(translateM(-7.4,10.8,-50),
-      mat4Mul(rotX(0.82),mat4Mul(rotZ(-0.42),mat4Mul(rotY(now*0.0000075),scaleM(0.155)))));
+    const galaxyWorld=mat4Mul(translateM(-12.5,14.5,-72),
+      mat4Mul(rotX(0.82),mat4Mul(rotZ(-0.42),mat4Mul(rotY(now*0.0000075),scaleM(0.11)))));
     const galaxyM=mat4Mul(base,galaxyWorld);
-    drawPoints(nebulaBuf,nebulaCount,galaxyM,offY,0.10,now);
-    drawPoints(galaxyBuf,galaxyCount,galaxyM,offY,0.85,now);
+    drawPoints(nebulaBuf,nebulaCount,galaxyM,offY,0.05,now);
+    drawPoints(galaxyBuf,galaxyCount,galaxyM,offY,0.55,now);
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(prog2);
     gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,galaxyM);
@@ -959,15 +959,15 @@ function drawCosmos(now,offY){
       gl.drawArrays(gl.LINE_STRIP,0,arm.count);
     }
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-    drawHalo(celest.galaxyCore,galaxyM,translateM(0,0,0),[1,0.76,0.42],2.0,0.12,1,offY);
+    drawHalo(celest.galaxyCore,galaxyM,translateM(0,0,0),[1,0.76,0.42],2.0,0.05,1,offY);
     // 本星系群远景：右下另一星系小盘（复用点云，尺度示意）
     const companionM=mat4Mul(base,mat4Mul(translateM(8.6,-11.0,-58),
       mat4Mul(rotX(1.05),mat4Mul(rotZ(0.55),mat4Mul(rotY(-now*0.000005),scaleM(0.095))))));
-    drawPoints(galaxyBuf,galaxyCount,companionM,offY,0.42,now);
+    /* 本星系群远景移除，避免乱 */
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     const glab=document.getElementById('galaxyLabel');
     glab.style.display=mode==='earth'?'block':'none';
-    glab.style.left='17%';glab.style.top='14.5%';
+    glab.style.left='12%';glab.style.top='19%';
   }else{
     document.getElementById('galaxyLabel').style.display='none';
   }
@@ -977,7 +977,7 @@ function drawCosmos(now,offY){
   const sp=sunPosAt(now);
   const sunM=mat4Mul(base,mat4Mul(translateM(sp[0],sp[1],sp[2]),scaleM(0.20)));
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);
-  drawHalo(celest.sunHalo,sunM,translateM(0,0,0),[1,0.72,0.34],2.2,0.34,1,offY);
+  drawHalo(celest.sunHalo,sunM,translateM(0,0,0),[1,0.72,0.34],2.2,0.20,1,offY);
   gl.depthMask(true);gl.disable(gl.BLEND);
   drawFlat(celest.sun,sunM,offY);
   const slab2=document.getElementById('sunLabel');
@@ -1103,10 +1103,10 @@ function draw(){
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   const cloudMvp=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),
     mat4Mul(transZ(-dist),mat4Mul(rotX(pitch),rotY(yaw+cloudDrift))));
-  drawPoints(cloudBuf,cloudCount,cloudMvp,offY,0.13,now);
+  drawPoints(cloudBuf,cloudCount,cloudMvp,offY,0.07,now);
   // 大气辉光
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-  drawHalo(celest.atmo,mvp,modelMat(),[0.3,0.55,0.95],4.2,0.26,0,offY);
+  drawHalo(celest.atmo,mvp,modelMat(),[0.3,0.55,0.95],5.0,0.12,0,offY);
   gl.depthMask(true);gl.disable(gl.BLEND);
   // 月球绕地球运行（小月球 + 轨道线，不挡地球主体）
   const ma=2.0+now*0.000035;
