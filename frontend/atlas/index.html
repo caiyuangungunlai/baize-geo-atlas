@@ -7,70 +7,88 @@
 <title>地纪 BAIZE GEO ATLAS · 宇宙立体地球 · 十二卷</title>
 <meta name="description" content="《地纪：天地山川与全球文明》BAIZE GEO ATLAS：立体地球悬浮于宇宙星体中，点开山川湖泊看立体特写与四层证据，十二卷六十章整体接入。">
 <style>
-:root{--ink:#2b2620;--muted:#7a6f5f;--gold:#b8913f;--gold2:#d9b96a;--card:rgba(255,253,248,.94);--line:#e7ddc9;--a:#1e7a4c;--b:#2456a6;--c:#8a5a1e;--d:#7a3b6e}
+:root{--ink:#ece3cb;--muted:#a79b7f;--gold:#c9a24d;--gold2:#e8cd85;--line:rgba(201,162,77,.38);--glass:rgba(8,13,23,.78);--a:#3fae72;--b:#5b8dd9;--c:#d19a4a;--d:#b06ba8}
 *{box-sizing:border-box}html,body{margin:0;padding:0;height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);overflow:hidden;background:radial-gradient(55% 42% at 18% 22%,rgba(88,60,160,.42),transparent 70%),radial-gradient(50% 40% at 84% 78%,rgba(14,110,120,.34),transparent 70%),radial-gradient(38% 30% at 72% 14%,rgba(180,90,60,.20),transparent 70%),radial-gradient(120% 90% at 50% 38%,#12283f 0%,#081426 48%,#02050d 100%);-webkit-text-size-adjust:100%}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #pins{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.pin{position:absolute;width:26px;height:26px;margin:-26px 0 0 -13px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);cursor:pointer;pointer-events:auto;background:linear-gradient(135deg,#e8cd85,#b8913f);border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
-.pin span{transform:rotate(45deg);color:#fff;font-size:11px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-.pin.sel{outline:3px solid rgba(232,205,133,.75);z-index:2}
-.pin label{position:absolute;transform:rotate(45deg);left:23px;top:-5px;white-space:nowrap;font-size:11px;font-weight:700;color:#3a2f1a;background:rgba(255,253,248,.88);padding:1px 6px;border-radius:6px;pointer-events:none}
-header{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.45);max-width:min(520px,calc(100vw - 20px))}
-.kicker{font-size:10.5px;letter-spacing:.24em;color:var(--gold);font-weight:800}
-h1{margin:2px 0;font-size:20px;line-height:1.25}h1 small{font-size:11.5px;color:var(--muted);font-weight:600}
-.sub{font-size:12.5px;color:var(--muted);line-height:1.55}
-.layers{position:fixed;left:10px;z-index:5;display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100vw - 20px)}
-.layers button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.layers button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-#hint{position:fixed;z-index:4;left:50%;transform:translateX(-50%);background:rgba(10,18,28,.72);color:#fff;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
-#panel{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 32px rgba(0,0,0,.5);max-height:42vh;display:flex;flex-direction:column;overflow:hidden}
-#panel .grab{padding:8px 14px 2px;cursor:pointer;flex:none}
-#panel .grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#d8cdb2;margin:0 auto 6px}
-#panelTitle{font-size:16px;font-weight:800}#panelMeta{font-size:12px;color:var(--muted);margin-top:1px;line-height:1.5}
-#panelBody{overflow-y:auto;padding:4px 14px 14px;-webkit-overflow-scrolling:touch}
-#panel.min #panelBody{display:none}
-.tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px}
-.tA{background:var(--a)}.tB{background:var(--b)}.tC{background:var(--c)}.tD{background:var(--d)}
-.layer{border-left:3px solid var(--line);padding:3px 0 3px 10px;margin:7px 0;font-size:13.5px;line-height:1.65;color:#443c31}
-.lA{border-color:var(--a)}.lB{border-color:var(--b)}.lC{border-color:var(--c)}.lD{border-color:var(--d)}
-.places{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
-.place{flex:0 0 auto;border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:8px 11px;cursor:pointer}
-.place.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold2) inset}
-.place h3{margin:0;font-size:13.5px;white-space:nowrap}.place .meta{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap}
-.note{font-size:11.5px;color:var(--muted);line-height:1.7}
-#pickInfo{font-size:13.5px;line-height:1.7;color:#443c31}
-@media(min-width:900px){#panel{left:auto;width:480px;max-height:72vh}}
-.tabs{display:flex;gap:6px;padding:2px 14px 8px;flex:none}
-.tabs button{flex:1;appearance:none;border:1px solid var(--line);background:#fffdf8;color:var(--ink);padding:8px 4px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;min-height:38px}
-.tabs button.on{background:var(--ink);color:#fff}
-#search{width:calc(100% - 28px);margin:0 14px 8px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fffdf8;color:var(--ink)}
-.volgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:10px}
-.vol{border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:9px 11px;cursor:pointer}
-.vol.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold2) inset}
-.vol h3{margin:0;font-size:14px}.vol .meta{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
-.chap{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);background:#fffdf8;border-radius:10px;padding:8px 11px;margin:6px 0;cursor:pointer;font-size:13.5px}
-.badge{flex:none;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:#e9e2cf;color:#6b5d3f}
-.badge.done{background:var(--a);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{border:1px solid var(--gold);color:#7a5c17;background:#fdf6e0;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
-.bigbtn{display:block;width:100%;appearance:none;border:0;background:linear-gradient(135deg,#c9a24d,#a37c28);color:#fff;font-size:15px;font-weight:800;border-radius:12px;padding:13px;margin:10px 0;cursor:pointer;box-shadow:0 6px 18px rgba(120,90,20,.35)}
-.ghostbtn{display:block;width:100%;appearance:none;border:1px solid var(--line);background:#fffdf8;color:var(--ink);font-size:14px;font-weight:700;border-radius:12px;padding:11px;margin:8px 0;cursor:pointer}
-#reader{position:fixed;inset:0;z-index:20;background:rgba(4,8,16,.72);display:none}
-#reader.open{display:block}
-#readerCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:88vh;background:#fffdf6;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden}
-#readerHead{padding:16px 20px 8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-#readerTitle{font-size:19px;font-weight:800;line-height:1.35}
-#readerMeta{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.6}
-#readerClose{flex:none;appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;width:38px;height:38px;font-size:17px;cursor:pointer}
-#readerBody{overflow-y:auto;padding:14px 20px 26px;font-size:15px;line-height:1.9;color:#3d362b;-webkit-overflow-scrolling:touch}
-#readerBody h2{font-size:17px;margin:20px 0 6px}#readerBody h3{font-size:15.5px;margin:16px 0 4px}
-#readerBody blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--gold);background:#fdf6e0;color:#5d4c22}
-#localLabel{position:fixed;z-index:4;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(10,18,28,.78);color:#ffe9b0;font-size:13px;font-weight:800;padding:8px 16px;border-radius:999px;pointer-events:none;display:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.pin{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;cursor:pointer;pointer-events:auto;background:radial-gradient(circle at 35% 35%,#fff3cf,#e8cd85 45%,#a37c28);border:1.5px solid rgba(255,233,176,.95);box-shadow:0 0 0 3px rgba(201,162,77,.16),0 0 10px rgba(232,205,133,.65)}
+.pin span{display:none}
+.pin.sel{box-shadow:0 0 0 6px rgba(201,162,77,.30),0 0 20px rgba(232,205,133,.95);z-index:2}
+.pin label{position:absolute;left:17px;top:-7px;white-space:nowrap;font-size:10.5px;letter-spacing:.06em;color:#f0dfae;background:rgba(8,13,23,.66);border:1px solid rgba(201,162,77,.35);padding:2px 7px;border-radius:999px;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pin.dim{filter:grayscale(.7);opacity:.25!important}
 .pin.dim label{display:none}
-.stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.stats span{font-size:11px;font-weight:800;background:rgba(184,145,63,.14);color:#7a5c17;border-radius:999px;padding:3px 9px}
+@media(max-width:700px){.pin label{display:none}.pin.sel label{display:block}}
+/* 标题：无卡片，悬浮金字 */
+header{position:fixed;top:calc(16px + env(safe-area-inset-top));left:18px;z-index:5;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.kicker{font-size:9px;letter-spacing:.38em;color:var(--gold2);font-weight:600;opacity:.9}
+h1{margin:3px 0 0;font-family:"Songti SC","STSong","SimSun",serif;font-size:27px;font-weight:700;letter-spacing:.22em;line-height:1.15;color:#f4e7bd}
+h1 small{display:block;margin-top:4px;font-size:11px;letter-spacing:.30em;color:rgba(236,227,203,.78);font-weight:400}
+header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sub,.stats{display:none}
+/* 右侧极简悬浮按钮列 */
+.layers{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.layers button{appearance:none;border:1px solid var(--line);background:var(--glass);color:rgba(236,227,203,.88);padding:7px 11px;border-radius:999px;font-size:11px;letter-spacing:.14em;font-weight:600;cursor:pointer;min-height:32px;box-shadow:0 4px 16px rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.layers button.on{color:#f0dfae;border-color:rgba(232,205,133,.85);background:rgba(60,45,14,.72)}
+#hint{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));color:rgba(240,223,174,.72);font-size:11px;letter-spacing:.18em;font-weight:500;pointer-events:none;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+/* 底部面板：默认只露一条细栏，点击滑出 */
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:7;height:min(64dvh,620px);background:linear-gradient(180deg,rgba(13,20,33,.88),rgba(6,10,18,.94));border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:translateY(0);transition:transform .48s cubic-bezier(.32,.72,.24,1)}
+#panel.min{transform:translateY(calc(100% - 56px - env(safe-area-inset-bottom)))}
+#panel .grab{position:relative;height:56px;flex:none;padding:15px 46px 0 20px;cursor:pointer}
+#panel .grab::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:38px;height:3px;border-radius:2px;background:rgba(201,162,77,.65)}
+#panel .grab::after{content:"⌄";position:absolute;right:20px;top:14px;color:var(--gold2);font-size:17px;line-height:1}
+#panel.min .grab::after{content:"⌃"}
+#panelTitle{font-family:"Songti SC","STSong","SimSun",serif;font-size:16px;font-weight:700;letter-spacing:.12em;color:#f4e7bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panelMeta{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel.min #panelMeta{visibility:hidden}
+.tabs{display:flex;gap:22px;padding:4px 20px 10px;flex:none;border-bottom:1px solid rgba(201,162,77,.18)}
+.tabs button{appearance:none;border:0;border-bottom:1.5px solid transparent;background:transparent;color:var(--muted);padding:5px 1px;border-radius:0;font-size:13.5px;letter-spacing:.10em;font-weight:600;cursor:pointer}
+.tabs button.on{color:#f4e7bd;border-bottom-color:var(--gold)}
+#search{margin:12px 20px 4px;padding:9px 13px;border:1px solid rgba(201,162,77,.28);border-radius:999px;font-size:13.5px;background:rgba(255,255,255,.05);color:var(--ink);outline:none;flex:none}
+#search::placeholder{color:rgba(167,155,127,.75)}
+#panelBody{overflow-y:auto;padding:10px 20px calc(22px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;color:#0b0f16;border-radius:4px;padding:2px 7px;margin-right:6px;letter-spacing:.06em}
+.tA{background:var(--a)}.tB{background:var(--b)}.tC{background:var(--c)}.tD{background:var(--d)}
+.layer{border-left:1px solid var(--line);padding:3px 0 3px 12px;margin:9px 0;font-size:13.5px;line-height:1.7;color:#d9d1ba}
+.lA{border-color:var(--a)}.lB{border-color:var(--b)}.lC{border-color:var(--c)}.lD{border-color:var(--d)}
+.places{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.places::-webkit-scrollbar{display:none}
+.place{flex:0 0 auto;border:1px solid rgba(201,162,77,.28);background:rgba(255,255,255,.045);border-radius:12px;padding:9px 12px;cursor:pointer}
+.place.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.place h3{margin:0;font-size:13.5px;color:#f0e7cf;white-space:nowrap;font-weight:600}
+.place .meta{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap}
+.note{font-size:11px;color:rgba(167,155,127,.85);line-height:1.75}
+#pickInfo{font-size:13.5px;line-height:1.75;color:#d9d1ba}
+.volgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:10px}
+.vol{border:1px solid rgba(201,162,77,.28);background:rgba(255,255,255,.045);border-radius:12px;padding:10px 12px;cursor:pointer}
+.vol.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.vol h3{margin:0;font-size:14px;color:#f0e7cf;font-weight:600}
+.vol .meta{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.55}
+.chap{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid rgba(201,162,77,.24);background:rgba(255,255,255,.04);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:13.5px;color:#e6dec8}
+.badge{flex:none;font-size:10.5px;font-weight:700;border-radius:4px;padding:2px 7px;background:rgba(201,162,77,.18);color:var(--gold2)}
+.badge.done{background:var(--a);color:#08130c}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line);color:var(--gold2);background:transparent;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.bigbtn{display:block;width:100%;appearance:none;border:0;background:linear-gradient(135deg,#dcbd72,#b8913f);color:#241a05;font-size:14.5px;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:13px;margin:12px 0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.ghostbtn{display:block;width:100%;appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13.5px;font-weight:600;border-radius:999px;padding:11px;margin:8px 0;cursor:pointer}
+#reader{position:fixed;inset:0;z-index:20;background:rgba(2,5,11,.78);display:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#reader.open{display:block}
+#readerCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:88dvh;background:linear-gradient(180deg,#101827,#0a101c);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.65);display:flex;flex-direction:column;overflow:hidden}
+#readerHead{padding:18px 22px 10px;border-bottom:1px solid rgba(201,162,77,.20);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#readerTitle{font-family:"Songti SC","STSong","SimSun",serif;font-size:19px;font-weight:700;letter-spacing:.06em;color:#f4e7bd;line-height:1.4}
+#readerMeta{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.6}
+#readerClose{flex:none;appearance:none;border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;width:36px;height:36px;font-size:15px;cursor:pointer}
+#readerBody{overflow-y:auto;padding:14px 22px 28px;font-size:15px;line-height:1.9;color:#ddd5bf;-webkit-overflow-scrolling:touch}
+#readerBody h2{font-size:17px;margin:20px 0 6px;color:#f0e7cf}#readerBody h3{font-size:15.5px;margin:16px 0 4px;color:#f0e7cf}
+#readerBody blockquote{margin:10px 0;padding:8px 14px;border-left:2px solid var(--gold);background:rgba(201,162,77,.08);color:#e8d9ab}
+#localLabel{position:fixed;z-index:4;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(8,13,23,.66);border:1px solid var(--line);color:#f0dfae;font-size:12px;letter-spacing:.14em;font-weight:600;padding:7px 15px;border-radius:999px;pointer-events:none;display:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media(min-width:900px){
+  header{top:26px;left:32px}h1{font-size:34px}
+  .layers{right:22px}
+  #panel{left:auto;right:22px;bottom:22px;width:440px;height:min(72dvh,720px);border:1px solid var(--line);border-radius:20px}
+  #panel.min{transform:translateY(calc(100% - 56px))}
+  #hint{bottom:34px}
+}
 </style>
 </head>
 <body>
@@ -78,17 +96,17 @@ h1{margin:2px 0;font-size:20px;line-height:1.25}h1 small{font-size:11.5px;color:
 <div id="pins"></div>
 <header id="hdr">
   <div class="kicker">BAIZE GEO ATLAS · 《地纪》</div>
-  <h1>地纪 · 立体地球 <small>天地山川与全球文明</small></h1>
+  <h1>地纪<small>天地山川与全球文明</small></h1>
   <div class="sub">地球悬浮于宇宙星体之间。点山川湖泊飞入立体特写，再点开详情；十二卷六十章与地点档案整体接入。</div>
   <div class="stats"><span>十二卷 · 六十章</span><span>20 处地点档案</span><span>四层证据 A–D</span><span>已成文 1 章</span></div>
 </header>
 <div class="layers" id="layers">
-  <button id="volBtn">📚 地纪十二卷</button>
-  <button id="backBtn" style="display:none">🌍 返回地球</button>
-  <button data-layer="pins" class="on">山川标记</button>
+  <button id="volBtn">十二卷</button>
+  <button id="backBtn" style="display:none">返回地球</button>
+  <button data-layer="pins" class="on">标记</button>
   <button data-layer="rivers" class="on">江河</button>
-  <button data-layer="grat">经纬网</button>
-  <button data-layer="spin" class="on">自动旋转</button>
+  <button data-layer="grat">经纬</button>
+  <button data-layer="spin" class="on">旋转</button>
 </div>
 <div id="hint">拖动旋转地球 · 点山川湖泊飞入立体特写</div>
 <div id="localLabel"></div>
@@ -570,7 +588,7 @@ let yawL=0.65,pitchL=0.88,distL=3.15,localAnim=null,volFilter=null,curTab='place
 function fitDist(){
   const asp=innerWidth/innerHeight,fov=40*Math.PI/180;
   const hfov=2*Math.atan(Math.tan(fov/2)*asp);
-  return 1.10/Math.sin(Math.min(fov,hfov)/2);
+  return 1.24/Math.sin(Math.min(fov,hfov)/2);
 }
 function resize(){
   const dpr=Math.min(devicePixelRatio||1,2);
@@ -578,12 +596,7 @@ function resize(){
   if(gl)gl.viewport(0,0,canvas.width,canvas.height);
   layoutUI();
 }
-function layoutUI(){
-  const hdr=document.getElementById('hdr'),layers=document.getElementById('layers'),hint=document.getElementById('hint');
-  layers.style.top=(hdr.offsetTop+hdr.offsetHeight+10)+'px';
-  hint.style.bottom='calc(12px + env(safe-area-inset-bottom))';
-  hint.style.display=innerWidth<560?'none':'block';
-}
+function layoutUI(){}
 function modelMat(){return mat4Mul(rotX(pitch),rotY(yaw));}
 function drawFlat(mesh,mvp,offY){
   gl.useProgram(progF);
@@ -686,12 +699,12 @@ function draw(){
   const now=performance.now();
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
-  const offY0=innerWidth<900?0.10:0.02;
+  const offY0=innerWidth<900?0.045:0.02;
   drawCosmos(now,offY0);
   if(mode==='local'){drawLocal(now,offY0);return;}
   const asp=innerWidth/innerHeight;
   const mvp=mat4Mul(perspective(40*Math.PI/180,asp,0.1,20),mat4Mul(transZ(-dist),modelMat()));
-  const offY=innerWidth<900?0.10:0.02;
+  const offY=innerWidth<900?0.045:0.02;
   gl.useProgram(prog);
   gl.uniformMatrix4fv(gl.getUniformLocation(prog,'uMVP'),false,mvp);
   const m=modelMat();
@@ -727,10 +740,10 @@ function draw(){
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   const cloudMvp=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),
     mat4Mul(transZ(-dist),mat4Mul(rotX(pitch),rotY(yaw+cloudDrift))));
-  drawPoints(cloudBuf,cloudCount,cloudMvp,offY,0.34,now);
+  drawPoints(cloudBuf,cloudCount,cloudMvp,offY,0.20,now);
   // 大气辉光
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-  drawHalo(celest.atmo,mvp,modelMat(),[0.3,0.55,0.95],3.0,0.85,0,offY);
+  drawHalo(celest.atmo,mvp,modelMat(),[0.3,0.55,0.95],3.4,0.5,0,offY);
   gl.depthMask(true);gl.disable(gl.BLEND);
   // 月亮绕地运行
   const ma=now*0.000045;
@@ -883,12 +896,12 @@ function enterLocal(pl){
   if(!gl){selectPlace(pl,false);showTab('detail');return;}
   localPlace=pl;selected=pl;mode='local';
   buildLocal(pl);
-  yawL=0.65;pitchL=0.88;distL=4.7;
-  localAnim={t0:performance.now(),dur:1200,d0:4.7,d1:3.15};
+  yawL=0.65;pitchL=0.88;const dEnd=innerWidth<700?8.4:3.15;distL=dEnd+1.6;
+  localAnim={t0:performance.now(),dur:1200,d0:dEnd+1.6,d1:dEnd};
   autoSpin=false;syncLayerBtns();
   document.getElementById('backBtn').style.display='';
   const lab=document.getElementById('localLabel');
-  lab.textContent='📍 '+pl.name+' · 立体特写';
+  lab.textContent=pl.name+' · 立体特写';
   lab.style.display='block';lab.style.transform='translateX(-50%)';
   document.getElementById('hint').textContent='拖动旋转山川 · 双指缩放 · 点模型看详情介绍';
   document.querySelectorAll('.pin').forEach(e=>e.style.display='none');
@@ -900,7 +913,7 @@ function enterLocal(pl){
   document.getElementById('detailBtn').addEventListener('click',showDetail);
   document.getElementById('backBtn2').addEventListener('click',exitLocal);
   showTab('detail');
-  document.getElementById('panel').classList.remove('min');
+  document.getElementById('panel').classList.add('min');
 }
 function exitLocal(){
   mode='earth';localPlace=null;
@@ -1023,7 +1036,7 @@ function buildPlaces(){
 }
 /* 点击地球任意点 */
 function pickAt(cx,cy){
-  const asp=innerWidth/innerHeight,fov=40*Math.PI/180,offY=innerWidth<900?0.10:0.02;
+  const asp=innerWidth/innerHeight,fov=40*Math.PI/180,offY=innerWidth<900?0.045:0.02;
   const ndcX=(cx/innerWidth)*2-1, ndcY=1-(cy/innerHeight)*2-offY;
   const t=Math.tan(fov/2);
   let dir=[ndcX*t*asp,ndcY*t,-1];
@@ -1074,7 +1087,7 @@ function pickAt(cx,cy){
   const pb=document.getElementById('pickBest');
   if(pb)pb.addEventListener('click',()=>enterLocal(best));
   showTab('detail');
-  document.getElementById('panel').classList.remove('min');
+  document.getElementById('panel').classList.add('min');
 }
 /* 交互 */
 const pointers=new Map();let downAt=0,downXY=null,moved=0,lastPinch=0;
@@ -1102,7 +1115,7 @@ canvas.addEventListener('pointermove',e=>{
     const pts=[...pointers.values()];
     const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
     if(lastPinch>0){
-      if(mode==='local')distL=Math.max(1.85,Math.min(5.2,distL*lastPinch/d));
+      if(mode==='local')distL=Math.max(1.85,Math.min(8.5,distL*lastPinch/d));
       else dist=Math.max(1.65,Math.min(fitDist()*1.15,dist*lastPinch/d));
     }
     lastPinch=d;moved+=10;
@@ -1117,13 +1130,13 @@ function endPointer(e){
 canvas.addEventListener('pointerup',endPointer);
 canvas.addEventListener('pointercancel',endPointer);
 canvas.addEventListener('wheel',e=>{e.preventDefault();
-  if(mode==='local')distL=Math.max(1.85,Math.min(5.2,distL*(e.deltaY>0?1.09:0.92)));
+  if(mode==='local')distL=Math.max(1.85,Math.min(8.5,distL*(e.deltaY>0?1.09:0.92)));
   else dist=Math.max(1.65,Math.min(fitDist()*1.15,dist*(e.deltaY>0?1.09:0.92)));},{passive:false});
 document.getElementById('grab').addEventListener('click',()=>{
   document.getElementById('panel').classList.toggle('min');});
 function syncLayerBtns(){
   document.querySelectorAll('#layers button').forEach(b=>{
-    const k=b.dataset.layer;
+    const k=b.dataset.layer;if(!k)return;
     b.classList.toggle('on',k==='pins'?showPins:k==='rivers'?showRivers:k==='grat'?showGrat:autoSpin);
   });
 }
@@ -1195,7 +1208,7 @@ if(gl){
   progF=program(VSF,FSF);progP=program(VSP,FSP);progH=program(VSH,FSH);
   buildEarth();buildLines();buildCosmos();
 }
-resize();dist=Math.min(fitDist(),3.4);
+resize();dist=fitDist();
 addEventListener('resize',resize);
 selected=PLACES[0];renderPlaceHead(PLACES[0]);showTab('places');
 document.getElementById('panel').classList.add('min');
