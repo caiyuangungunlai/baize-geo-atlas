@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>地纪 BAIZE GEO ATLAS · 昆仑山研究档案（原型样板）</title>
+<meta name="description" content="《地纪》BAIZE GEO ATLAS 第一张可交互地图 MVP：昆仑山研究档案样板，四层证据 A/B/C/D 分开标注。">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --ink:#2b2620; --muted:#7a6f5f; --gold:#b8913f; --gold2:#d9b96a;
+    --bg:#faf7f0; --card:#fffdf8; --line:#e7ddc9;
+    --a:#1e7a4c; --b:#2456a6; --c:#8a5a1e; --d:#7a3b6e;
+  }
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+  header{padding:14px 16px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf6,#faf7f0)}
+  .kicker{font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+  h1{margin:4px 0 2px;font-size:22px;letter-spacing:.04em}
+  h1 small{font-size:12px;color:var(--muted);letter-spacing:.14em;font-weight:600}
+  .sub{font-size:13px;color:var(--muted);line-height:1.6}
+  .honest{margin-top:9px;font-size:12px;line-height:1.65;background:#fdf3d8;border:1px solid #ecd9a0;border-radius:10px;padding:8px 11px;color:#6b5518}
+  .filters{display:flex;gap:7px;flex-wrap:wrap;padding:11px 16px 4px}
+  .filters button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;min-height:38px}
+  .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .filters button[data-f="A"].on{background:var(--a);border-color:var(--a)}
+  .filters button[data-f="B"].on{background:var(--b);border-color:var(--b)}
+  .filters button[data-f="C"].on{background:var(--c);border-color:var(--c)}
+  .filters button[data-f="D"].on{background:var(--d);border-color:var(--d)}
+  .legend{padding:5px 16px 9px;font-size:11.5px;color:var(--muted);line-height:1.7}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin:0 3px 0 8px}
+  main{display:flex;flex-direction:column}
+  #map{height:56vh;min-height:340px;width:100%;z-index:1;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  aside{padding:14px 16px 26px}
+  @media(min-width:900px){
+    main{flex-direction:row;align-items:stretch}
+    #map{flex:1.55;height:calc(100vh - 196px);min-height:520px;border-bottom:none}
+    aside{flex:1;max-width:460px;max-height:calc(100vh - 196px);overflow:auto;border-left:1px solid var(--line)}
+  }
+  h2{font-size:15px;margin:16px 0 8px;letter-spacing:.06em}
+  h2:first-child{margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:10px}
+  .card p{margin:0;font-size:13.5px;line-height:1.75;color:#443c31}
+  .tag{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+  .tA{background:var(--a)} .tB{background:var(--b)} .tC{background:var(--c)} .tD{background:var(--d)}
+  .place{cursor:pointer} .place:active{border-color:var(--gold2)}
+  .place h3{margin:0 0 3px;font-size:15px}
+  .place .meta{font-size:12px;color:var(--muted);line-height:1.6}
+  .place .levels{margin-top:6px}
+  .hidden{display:none!important}
+  .note{font-size:12px;color:var(--muted);line-height:1.7}
+  footer{padding:14px 16px 30px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.8}
+  /* Leaflet popup */
+  .leaflet-popup-content{margin:13px 15px;font-family:inherit;min-width:230px;max-width:290px}
+  .pop h3{margin:0 0 2px;font-size:16px}
+  .pop .meta{font-size:12px;color:var(--muted);margin-bottom:9px;line-height:1.6}
+  .layer{border-left:3px solid var(--line);padding:5px 0 5px 9px;margin:7px 0;font-size:12.5px;line-height:1.65}
+  .layer b{font-size:12px}
+  .lA{border-color:var(--a)} .lB{border-color:var(--b)} .lC{border-color:var(--c)} .lD{border-color:var(--d)}
+  .pin{width:26px;height:26px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
+    background:var(--gold);border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.35);
+    display:flex;align-items:center;justify-content:center}
+  .pin span{transform:rotate(45deg);color:#fff;font-size:11px;font-weight:800}
+  .pin.dim{opacity:.22}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">地纪 · BAIZE GEO ATLAS</div>
+  <h1>昆仑山研究档案 <small>第一张可交互地图 · MVP</small></h1>
+  <div class="sub">点地图上的标记看四层证据；用上方按钮按证据等级筛选；下方侧栏把地理、文献、文化、龙脉传统解释分开讲，不混为一谈。</div>
+  <div class="honest">⚠ <b>原型样板，诚实标注：</b>坐标为公开资料的大致位置（非测绘成果）；《山海经》地名与今地对应学界有争议；「龙脉」是传统文化解释，<b>不是科学结论</b>。正式版须逐条补出处与核验记录。</div>
+</header>
+
+<nav class="filters" aria-label="证据等级筛选">
+  <button data-f="ALL" class="on">全部地点</button>
+  <button data-f="A">A · 现代实测</button>
+  <button data-f="B">B · 历史文献</button>
+  <button data-f="C">C · 文化记录</button>
+  <button data-f="D">D · 传统解释</button>
+</nav>
+<div class="legend">
+  四层证据：
+  <span class="dot" style="background:var(--a)"></span>A 现代地理实测
+  <span class="dot" style="background:var(--b)"></span>B 历史文献可核
+  <span class="dot" style="background:var(--c)"></span>C 文化／民俗记录
+  <span class="dot" style="background:var(--d)"></span>D 传说／龙脉传统解释
+  <br>金色虚线为昆仑山脉走向<b>示意</b>，非精确山脊线。筛选后，不含该层证据的标记会变淡。
+</div>
+
+<main>
+  <div id="map" aria-label="昆仑山脉交互地图"></div>
+
+  <aside>
+    <h2>📍 地点档案（点卡片定位到地图）</h2>
+    <div id="places"></div>
+
+    <h2><span class="tag tA">A</span>地理层 · 现代实测</h2>
+    <div class="card"><p>昆仑山脉横贯新疆、西藏、青海，东西长约 2,500 公里，是青藏高原北缘的巨型山系。西端在帕米尔高原与兴都库什、喀喇昆仑相接，东延至青海境内。最高峰布喀达坂峰约 6,860 米。山体多为高原面上的宽缓山岭与冰川，北坡陡峻、面向塔里木盆地与柴达木盆地，南坡平缓接入藏北高原。青藏公路经昆仑山口（约 4,768 米）翻越东昆仑，是格尔木通往拉萨的咽喉。</p></div>
+
+    <h2><span class="tag tB">B</span>文献层 · 《山海经》与古籍</h2>
+    <div class="card"><p>《山海经·西山经》记「昆仑之丘……是实惟帝之下都」，《海内西经》记昆仑虚「方八百里，高万仞」，上有木禾、珠树、玉树。《穆天子传》写周穆王西巡会西王母于瑶池。须注意：先秦「昆仑」所指范围与今日昆仑山脉并不完全等同，历代注家与现代学者对具体对应地点说法不一——本图只标注「文献记载存在」，不宣称某峰即书中某地。</p></div>
+
+    <h2><span class="tag tC">C</span>文化层 · 玉石之路与民俗</h2>
+    <div class="card"><p>昆仑北麓的和田、于田自古产玉，「玉出昆冈」；和田玉经玉石之路东传中原，早于丝绸之路的成型。昆仑在道教文化中被尊为「万山之祖」，西王母信仰、瑶池传说在民间流传甚广，青海格尔木一带建有昆仑神话相关的现代文化景观。以上属可记录的文化现象，与神话叙事本身的真实性是两回事。</p></div>
+
+    <h2><span class="tag tD">D</span>龙脉层 · 传统解释（非科学结论）</h2>
+    <div class="card"><p>传统风水理论把昆仑视为中国龙脉的「祖山」：认为三大干龙自昆仑发出，分行南北，结穴于各地。这是古代地理观念与文化象征体系的一部分，有其思想史与民俗价值；但它<b>没有现代地质学意义上的实证</b>，本档案仅作传统解释的记录与展示，不作为选址、投资或健康建议的依据。</p></div>
+
+    <p class="note">数据说明：海拔与坐标为公开地理资料的约数，正式发布前须逐条核对来源（测绘／地方志／学术文献）并附引用。地图底图 © OpenStreetMap contributors，依 ODbL 授权使用。</p>
+  </aside>
+</main>
+
+<footer>
+  《地纪》BAIZE GEO ATLAS · 原型样板 v0.1（昆仑山档案）<br>
+  底图数据：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors，依
+  <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a> 授权 ·
+  地图引擎：<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a><br>
+  证据分层原则：A 实测、B 文献、C 文化、D 传统解释——四层分开，互不冒充。
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var PLACES = [
+  { id:"muztagh", name:"慕士塔格峰", lat:38.28, lng:75.12, meta:"西昆仑 · 海拔约 7,509 米 · 38.28°N, 75.12°E",
+    A:"帕米尔高原东缘高峰，冰川发育，登山与科考记录丰富，海拔与坐标为现代测绘约数。",
+    B:"古籍「葱岭」一带在今帕米尔，昆仑西端与葱岭的对应历代说法不一，仅记文献背景。",
+    C:"当地柯尔克孜语称「冰山之父」，是帕米尔地区标志性景观。",
+    D:"传统龙脉说以昆仑西端为龙脉发源门户之一——属传统解释，无地质实证。" },
+  { id:"kongur", name:"公格尔峰", lat:38.59, lng:75.31, meta:"西昆仑 · 海拔约 7,649 米 · 38.59°N, 75.31°E",
+    A:"昆仑山脉西段最高峰之一，位于新疆阿克陶县境内，现代登山测绘有记录。",
+    B:"暂无与具体古籍地名可确证的对应，不强行附会。",
+    C:"与慕士塔格、公格尔九别峰并称帕米尔三高峰，为当地旅游与摄影地标。",
+    D:"暂无独立的传统解释记录；整体归入「昆仑祖山」叙事。" },
+  { id:"hotan", name:"和田（玉石之路起点）", lat:37.11, lng:79.92, meta:"昆仑北麓 · 海拔约 1,375 米 · 37.11°N, 79.92°E",
+    A:"塔里木盆地南缘绿洲城市，玉龙喀什河、喀拉喀什河流经，冲积玉料有地质来源记录。",
+    B:"《史记》《汉书》记于阗产玉；「玉出昆冈」见于后世典籍，文献链可核。",
+    C:"和田玉文化延续数千年，采玉、琢玉民俗与玉石之路贸易有考古与文献记录。",
+    D:"民间以昆仑玉为灵气所钟——属文化象征，非实证。" },
+  { id:"bukadaban", name:"布喀达坂峰", lat:36.02, lng:90.86, meta:"东昆仑 · 海拔约 6,860 米 · 36.02°N, 90.86°E",
+    A:"昆仑山脉最高峰，位于青海、新疆交界附近，冰川广布，人迹罕至，科考记录为主。",
+    B:"暂无可确证的古籍地名对应。",
+    C:"周边为可可西里自然保护区边缘地带，藏羚羊等野生动物栖息地。",
+    D:"暂无独立传统解释记录。" },
+  { id:"kunlunpass", name:"昆仑山口", lat:35.63, lng:94.05, meta:"东昆仑 · 海拔约 4,768 米 · 35.63°N, 94.05°E",
+    A:"青藏公路（109 国道）翻越昆仑山的垭口，现代公路里程与海拔标识可核。",
+    B:"唐代以后驿道与方志对昆仑山道多有记载，具体古道与今山口对应仍需考证。",
+    C:"山口立有现代纪念设施，是青藏线自驾与骑行者的标志性打卡点。",
+    D:"民间视山口为「昆仑之门」——文化象征说法。" },
+  { id:"yuzhu", name:"玉珠峰", lat:35.65, lng:94.25, meta:"东昆仑 · 海拔约 6,178 米 · 35.65°N, 94.25°E",
+    A:"昆仑山口以东高峰，冰川地貌典型，是国内大众登山入门级雪山之一，有登山记录。",
+    B:"「玉珠」「玉虚」等峰名多为近现代命名，与古籍原名对应关系不明确。",
+    C:"周边昆仑神话文化景观集中，西王母传说在当地旅游叙事中常见。",
+    D:"传说附会西王母瑶池在此一带——无定论，属 D 层传说，不作定位结论。" },
+  { id:"golmud", name:"格尔木（昆仑门户）", lat:36.40, lng:94.90, meta:"柴达木盆地南缘 · 海拔约 2,800 米 · 36.40°N, 94.90°E",
+    A:"青藏公路、青藏铁路入藏门户城市，现代交通枢纽，坐标海拔可核。",
+    B:"古为吐谷浑活动区域边缘，方志记载可查。",
+    C:"现代以昆仑文化、盐湖工业为城市名片。",
+    D:"暂无独立传统解释记录。" },
+  { id:"qiemo", name:"且末（昆仑北麓绿洲）", lat:38.15, lng:85.53, meta:"塔里木盆地南缘 · 海拔约 1,245 米 · 38.15°N, 85.53°E",
+    A:"车尔臣河绿洲，昆仑北坡水系滋养，现代地理资料可核。",
+    B:"汉代且末国故地，《汉书·西域传》有载，文献可核；具体城址考证仍在进行。",
+    C:"丝绸之路南道节点，玉石与农耕文化交汇。",
+    D:"暂无独立传统解释记录。" }
+];
+function hasLayer(p, f){ return f==="ALL" || (p[f] && p[f].indexOf("暂无") !== 0); }
+
+var map = L.map("map", { scrollWheelZoom:true }).setView([36.9, 86.5], 5);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 17,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)'
+}).addTo(map);
+
+/* 山脉走向示意线（非精确山脊） */
+var ridge = [[38.59,75.31],[38.28,75.12],[37.6,78.5],[37.11,79.92],[36.8,82.5],[37.4,85.0],[36.9,87.4],[36.02,90.86],[35.9,92.5],[35.63,94.05],[35.65,94.25],[36.0,96.5]];
+L.polyline(ridge, { color:"#b8913f", weight:3, dashArray:"7 7", opacity:.85 })
+  .addTo(map).bindTooltip("昆仑山脉走向示意（非精确山脊线）", { sticky:true });
+
+var markers = {};
+PLACES.forEach(function(p, i){
+  var icon = L.divIcon({ className:"", html:'<div class="pin" id="pin-'+p.id+'"><span>'+(i+1)+'</span></div>',
+                         iconSize:[26,26], iconAnchor:[13,24], popupAnchor:[0,-24] });
+  var m = L.marker([p.lat, p.lng], { icon:icon }).addTo(map);
+  m.bindPopup(
+    '<div class="pop"><h3>'+(i+1)+' · '+p.name+'</h3><div class="meta">'+p.meta+'</div>'+
+    '<div class="layer lA"><b><span class="tag tA">A</span>现代实测</b><br>'+p.A+'</div>'+
+    '<div class="layer lB"><b><span class="tag tB">B</span>历史文献</b><br>'+p.B+'</div>'+
+    '<div class="layer lC"><b><span class="tag tC">C</span>文化记录</b><br>'+p.C+'</div>'+
+    '<div class="layer lD"><b><span class="tag tD">D</span>传统解释</b><br>'+p.D+'</div></div>',
+    { maxWidth:320 });
+  markers[p.id] = m;
+});
+map.fitBounds(L.latLngBounds(PLACES.map(function(p){return [p.lat,p.lng];})).pad(0.12));
+
+/* 侧栏地点卡 */
+var box = document.getElementById("places");
+PLACES.forEach(function(p, i){
+  var levels = ["A","B","C","D"].filter(function(f){return hasLayer(p,f);})
+    .map(function(f){return '<span class="tag t'+f+'">'+f+'</span>';}).join("");
+  var el = document.createElement("div");
+  el.className = "card place"; el.dataset.id = p.id;
+  el.innerHTML = "<h3>"+(i+1)+" · "+p.name+"</h3><div class='meta'>"+p.meta+"</div>"+
+                 "<div class='levels'>含证据层："+levels+"</div>";
+  el.onclick = function(){
+    map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 7), { duration:.8 });
+    setTimeout(function(){ markers[p.id].openPopup(); }, 850);
+    document.getElementById("map").scrollIntoView({ behavior:"smooth", block:"center" });
+  };
+  box.appendChild(el);
+});
+
+/* 证据等级筛选 */
+document.querySelectorAll(".filters button").forEach(function(btn){
+  btn.onclick = function(){
+    document.querySelectorAll(".filters button").forEach(function(b){b.classList.remove("on");});
+    btn.classList.add("on");
+    var f = btn.dataset.f;
+    PLACES.forEach(function(p){
+      var pin = document.getElementById("pin-"+p.id);
+      if (pin) pin.classList.toggle("dim", !hasLayer(p, f));
+      var card = box.querySelector('[data-id="'+p.id+'"]');
+      if (card) card.classList.toggle("hidden", !hasLayer(p, f));
+    });
+  };
+});
+</script>
+</body>
+</html>
