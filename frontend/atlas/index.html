@@ -28,12 +28,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .geo-label.ocean{font-size:11px;font-weight:600;letter-spacing:.34em;text-indent:.34em;color:rgba(151,205,255,.82)}
 .geo-label small{display:block;margin-top:2px;font-size:8.5px;font-weight:500;letter-spacing:.18em;text-indent:.18em;color:rgba(236,227,203,.62)}
 @media(max-width:700px){.geo-label.continent{font-size:12px}.geo-label.ocean{font-size:9.5px}.geo-label small{display:none}}
+.pin.port{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:radial-gradient(circle at 35% 35%,#eafff2,#63d69a 48%,#1d7a4c);border-color:rgba(190,255,220,.95);box-shadow:0 0 0 3px rgba(63,174,114,.18),0 0 10px rgba(99,214,154,.7)}
+.pin.port label{color:#d8ffe9;border-color:rgba(99,214,154,.45)}
+.commerce{border:1px solid rgba(99,214,154,.38);background:linear-gradient(160deg,rgba(20,70,45,.42),rgba(8,13,23,.35));border-radius:14px;padding:11px 13px;margin:12px 0}
+.commerce h4{margin:0 0 7px;font-size:13px;letter-spacing:.18em;color:#a9ecc6}
+.commerce p{margin:5px 0;font-size:13px;line-height:1.7;color:#e3ecd9}
+.commerce b{color:#c9f2d8}
+.cosmos-label.sun{color:rgba(255,214,140,.95)}
+.cosmos-label.moon{color:rgba(220,232,255,.9);font-size:9.5px}
 .geoInfo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px}
 .geoInfo div{border:1px solid rgba(201,162,77,.28);background:rgba(255,255,255,.045);border-radius:12px;padding:9px 11px}
 .geoInfo div:last-child{grid-column:1/-1}
 .geoInfo b{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--gold2);margin-bottom:3px}
 .geoInfo span{font-size:13px;line-height:1.65;color:#eee5cc}
-@media(max-width:700px){.pin label{display:none}.pin.sel label{display:block}}
+@media(max-width:700px){.pin label{display:none}.pin.sel label{display:block}.layers{gap:6px}.layers button{min-height:28px;padding:5px 9px;font-size:10.5px}}
 /* 标题：无卡片，悬浮金字 */
 header{position:fixed;top:calc(16px + env(safe-area-inset-top));left:18px;z-index:5;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.85)}
 .kicker{font-size:9px;letter-spacing:.38em;color:var(--gold2);font-weight:600;opacity:.9}
@@ -122,7 +130,7 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
 <canvas id="gl"></canvas>
 <div id="pins"></div>
 <div id="geoLabels"></div>
-<div id="cosmosLabels"><div class="cosmos-label" id="galaxyLabel">银河系<small>旋臂 · 星系盘 · 猎户臂</small></div><div class="cosmos-label" id="solarLabel">太阳系轨道<small>八大行星轨道环绕</small></div></div>
+<div id="cosmosLabels"><div class="cosmos-label" id="galaxyLabel">银河星河<small>旋臂 · 星云 · 猎户臂</small></div><div class="cosmos-label" id="solarLabel">日地月系统<small>地球绕太阳 · 月球绕地球</small></div><div class="cosmos-label sun" id="sunLabel">太阳</div><div class="cosmos-label moon" id="moonLabel">月球</div></div>
 <header id="hdr">
   <div class="kicker">BAIZE GEO ATLAS · 《地纪》</div>
   <h1>地纪<small>天地山川与全球文明</small></h1>
@@ -134,12 +142,13 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
   <button id="backBtn" style="display:none">返回地球</button>
   <button data-layer="pins" class="on">标记</button>
   <button data-layer="geo" class="on">洲洋</button>
-  <button data-layer="galaxy" class="on">星系</button>
+  <button data-layer="commerce" class="on">商业</button>
+  <button data-layer="galaxy" class="on">星河</button>
   <button data-layer="rivers" class="on">江河</button>
   <button data-layer="grat">经纬</button>
-  <button data-layer="spin" class="on">旋转</button>
+  <button data-layer="spin" class="on">自转</button>
 </div>
-<div id="hint">拖动旋转地球 · 点山川湖泊飞入立体特写</div>
+<div id="hint">地球自转中 · 点地球看详情 · 点金标进山川特写</div>
 <div id="localLabel"></div>
 <div id="anno"></div>
 <div id="localLegend"></div>
@@ -155,7 +164,7 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
     <div id="volView" style="display:none"></div>
     <div class="places" id="places"></div>
     <div id="detail"></div>
-    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。特写地形由同一高程数据放大并加程序细节增强，为示意模型。银河旋臂、星系盘与太阳系轨道为尺度示意，不按真实距离比例；洲洋标签为阅读锚点、非边界；国家按地点主体所在、流经或沿岸范围列示。倪海厦先生《地纪》构想为考证对象，无可靠出处不归于倪师名下，不假造遗稿。免费开放，可随意打赏。</p>
+    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。特写地形由同一高程数据放大并加程序细节增强，为示意模型。银河星河、日地月轨道与行星位置为尺度示意，不按真实距离比例；商业层为物产、港口、航线与资源分布的通识标注，非投资建议，数据以海关与行业统计为准；洲洋标签为阅读锚点、非边界；国家按地点主体所在、流经或沿岸范围列示。倪海厦先生《地纪》构想为考证对象，无可靠出处不归于倪师名下，不假造遗稿。免费开放，可随意打赏。</p>
   </div>
 </section>
 <section id="reader"><div id="readerCard">
@@ -374,6 +383,51 @@ function geoHTML(pl){const g=geoOf(pl);if(!g)return '';
  return '<div class="geoInfo"><div><b>所属洲</b><span>'+g.continent+'</span></div>'+
  '<div><b>相关大洋 / 水系</b><span>'+g.ocean+'</span></div>'+
  '<div><b>所在 / 流经 / 沿岸国家</b><span>'+g.countries+'</span></div></div>';}
+
+/* ===== 商业层：物产 / 资源 / 港口贸易 / 产业机会（通识标注，非投资建议） ===== */
+const COMMERCE={
+kunlun:{goods:'和田玉、盐湖锂钾、铜金矿产、高原药材',trade:'丝绸之路南道与中巴走廊门户，和田、喀什为节点',chance:'矿产与新能源盐湖资源、玉石文旅；生态脆弱，开发须严守保护红线'},
+himalaya:{goods:'水电、登山旅游、高山药材与茶叶',trade:'中尼陆路口岸（吉隆、樟木）连接南亚市场',chance:'清洁能源与跨境旅游；地质灾害与生态风险高'},
+tibet:{goods:'锂、铜、铬等矿产，青稞、牦牛、藏药材',trade:'青藏铁路与茶马古道，拉萨为集散中心',chance:'盐湖锂电、水电外送、高原特色农牧；运输成本是主要约束'},
+yangtze:{goods:'稻米、茶叶、蚕桑、水产、化工与汽车产业带',trade:'上海港、宁波舟山港、武汉长江航运，江海联运大动脉',chance:'长三角制造与航运金融、沿江产业转移；防洪与生态治理并行'},
+yellow:{goods:'煤炭、石油、天然气、小麦棉花、铝土矿',trade:'郑州陆港中欧班列、青岛港出海口',chance:'能源基地与粮食安全、晋陕蒙煤炭外运；水资源短缺制约'},
+baikal:{goods:'淡水、木材、石油天然气、渔业',trade:'西伯利亚大铁路沿线，伊尔库茨克为枢纽',chance:'木材与能源出口、生态旅游；严寒与环保法规约束'},
+caspian:{goods:'石油、天然气、鱼子酱、棉花',trade:'巴库港、阿斯特拉罕，跨里海运输走廊',chance:'油气开发与中欧过境运输；油价与地缘波动大'},
+sahara:{goods:'石油、天然气、铀、磷酸盐、黄金',trade:'跨撒哈拉商队古道，沿海港口拉各斯、达喀尔',chance:'太阳能与矿产开发；干旱、基础设施与安全风险高'},
+nile:{goods:'棉花、小麦、石油、旅游',trade:'苏伊士运河、亚历山大港，地中海门户',chance:'运河物流、农业与旅游；水资源分配是核心议题'},
+amazon:{goods:'大豆、铁矿石、木材、橡胶、药用植物',trade:'马瑙斯自由贸易区、贝伦港出海',chance:'农产品与矿产出口、生物经济；毁林与碳汇规则趋严'},
+andes:{goods:'铜、锂、银、咖啡、藜麦、马铃薯',trade:'卡亚俄、瓦尔帕莱索等太平洋港口',chance:'锂三角新能源金属、特色农业；高原物流成本高'},
+rockies:{goods:'石油、天然气、煤炭、木材、旅游',trade:'丹佛、卡尔加里为能源与物流枢纽',chance:'页岩油气、户外旅游经济；环保审查严格'},
+alps:{goods:'水电、精密制造、奶酪、滑雪旅游',trade:'莱茵河航运、米兰—苏黎世—慕尼黑走廊',chance:'高端旅游、金融与精密工业；土地与人工成本高'},
+greatlakes:{goods:'钢铁、汽车、粮食、铁矿石',trade:'芝加哥、多伦多、底特律，圣劳伦斯航道通大西洋',chance:'制造业回流、湖运大宗散货；冬季冰封影响航运'},
+iceland:{goods:'渔业、地热能、铝冶炼、旅游',trade:'雷克雅未克港，北大西洋航线节点',chance:'地热与数据中心、极地旅游；市场规模小'},
+kilimanjaro:{goods:'咖啡、茶叶、旅游、宝石（坦桑石）',trade:'阿鲁沙—莫希走廊，蒙巴萨港出海',chance:'登山旅游与精品咖啡；冰川退缩影响水源'},
+ural:{goods:'铁、铜、宝石、石油、钢铁',trade:'叶卡捷琳堡为欧亚铁路枢纽',chance:'冶金与装备制造；制裁与出口通道风险'},
+changbai:{goods:'人参、林木、矿泉水、冰雪旅游',trade:'延边边境贸易，珲春口岸',chance:'中药材与冰雪经济、跨境电商；生态保护优先'},
+taihu:{goods:'丝绸、茶叶、水产、电子与高端制造',trade:'上海港、苏州港，长三角核心腹地',chance:'数字经济、生物医药、文旅消费；土地成本高'},
+australia:{goods:'铁矿石、煤炭、锂、牛肉、羊毛',trade:'黑德兰港、悉尼、墨尔本，面向亚洲市场',chance:'关键矿产与农产品出口；原住民权益与环保审批严格'}
+};
+function commerceHTML(pl){const c=COMMERCE[pl.id];if(!c)return '';
+ return '<div class="commerce"><h4>💰 商业信息 · 物产与贸易</h4>'+
+ '<p><b>物产资源：</b>'+c.goods+'</p><p><b>港口贸易：</b>'+c.trade+'</p>'+
+ '<p><b>产业机会与约束：</b>'+c.chance+'</p>'+
+ '<p class="note">通识标注，非投资建议；具体数据以海关与行业统计为准。</p></div>';}
+/* 全球商业港口节点与主要航线（示意） */
+const PORTS=[
+{name:'上海港',lon:121.8,lat:31.2,info:'全球集装箱吞吐量居前，长江入海口，制造与航运金融中心',goods:'电子、汽车、纺织、化工'},
+{name:'新加坡港',lon:103.8,lat:1.26,info:'马六甲海峡门户，全球转运与加油枢纽',goods:'石油化工、电子、棕榈油转运'},
+{name:'鹿特丹港',lon:4.5,lat:51.9,info:'欧洲最大港口，莱茵河入海口',goods:'石油、化工、农产品、集装箱'},
+{name:'洛杉矶港',lon:-118.2,lat:33.7,info:'美国西岸门户，跨太平洋贸易主通道',goods:'消费品、汽车、农产品'},
+{name:'迪拜杰贝阿里港',lon:55.1,lat:25,info:'中东转运枢纽，连接亚洲、欧洲与非洲',goods:'石油、黄金、转口贸易'},
+{name:'孟买港',lon:72.9,lat:19,info:'印度西岸门户，阿拉伯海贸易节点',goods:'纺织、药品、石油化工'},
+{name:'桑托斯港',lon:-46.3,lat:-23.9,info:'巴西最大港口，农产品出口门户',goods:'大豆、咖啡、铁矿石、糖'},
+{name:'拉各斯港',lon:3.4,lat:6.4,info:'西非最大港口之一，尼日利亚贸易门户',goods:'石油、农产品、消费品'},
+{name:'悉尼港',lon:151.2,lat:-33.9,info:'澳大利亚东岸门户，面向亚洲市场',goods:'煤炭、铁矿石、农产品'},
+{name:'汉堡港',lon:10,lat:53.5,info:'德国最大港口，易北河入海口',goods:'汽车、机械、化工'},
+{name:'釜山港',lon:129.1,lat:35.1,info:'东北亚转运枢纽',goods:'汽车、电子、造船'},
+{name:'巴拿马运河',lon:-79.7,lat:9.1,info:'连接大西洋与太平洋的航运要道',goods:'集装箱、能源、粮食过境'}];
+const TRADE_ROUTES=[[0,10],[0,1],[1,4],[4,2],[2,9],[1,5],[0,3],[3,11],[11,6],[2,7],[0,8],[5,4]];
+
 /* 地球整体视角的洲洋标签（位置为阅读锚点，非边界） */
 const WORLD_LABELS=[
  {name:'亚洲',sub:'ASIA',lon:88,lat:47,type:'continent'},
@@ -551,8 +605,21 @@ function lineBuffer(points){ // points: [[lon,lat],...] 折线
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
   return {buf,count:points.length};
 }
+function arcBuffer(a,b){
+  const A=llToXYZ(a.lon,a.lat,1),B=llToXYZ(b.lon,b.lat,1),arr=[];
+  const dot=Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2]));
+  const ang=Math.acos(dot),sin=Math.sin(ang)||1e-6;
+  for(let i=0;i<=48;i++){const t=i/48;
+    const ka=Math.sin((1-t)*ang)/sin,kb=Math.sin(t*ang)/sin;
+    const lift=1.012+Math.sin(t*Math.PI)*Math.min(0.16,ang*0.055);
+    arr.push((A[0]*ka+B[0]*kb)*lift,(A[1]*ka+B[1]*kb)*lift,(A[2]*ka+B[2]*kb)*lift);}
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
+  return {buf,count:49};
+}
 function buildLines(){
   lineBufs.rivers=RIVERS.map(r=>lineBuffer(r));
+  lineBufs.trade=TRADE_ROUTES.map(([i,j])=>arcBuffer(PORTS[i],PORTS[j]));
   const grat=[];
   for(let lon=-180;lon<180;lon+=20){const pts=[];for(let lat=-85;lat<=85;lat+=3)pts.push([lon,lat]);grat.push(lineBuffer(pts));}
   for(let lat=-60;lat<=60;lat+=20){const pts=[];for(let lon=-180;lon<=180;lon+=3)pts.push([lon,lat]);grat.push(lineBuffer(pts));}
@@ -575,7 +642,7 @@ varying vec3 vNor;void main(){vec4 p=uMVP*vec4(aPos,1.0);p.y+=uOffY*p.w;gl_Posit
 const FSH=`precision mediump float;varying vec3 vNor;uniform vec3 uColor;uniform float uPow;uniform float uAlpha;uniform float uInvert;
 void main(){float d=max(normalize(vNor).z,0.0);float f=mix(pow(1.0-d,uPow),pow(d,uPow),uInvert);
 gl_FragColor=vec4(uColor,f*uAlpha);}`;
-let progF,progP,progH,celest={},starBuf,starCount,mwBuf,mwCount,galaxyBuf,galaxyCount,nebulaBuf,nebulaCount,galaxyArmBufs=[],cloudBuf,cloudCount,orbitBufs=[],solarOrbits=[],meteorBuf;
+let progF,progP,progH,celest={},starBuf,starCount,mwBuf,mwCount,mwGlowBuf,mwGlowCount,moonOrbitBuf,earthOrbitBuf,galaxyBuf,galaxyCount,nebulaBuf,nebulaCount,galaxyArmBufs=[],cloudBuf,cloudCount,orbitBufs=[],solarOrbits=[],meteorBuf;
 function hash2(x,y){const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v);}
 function noise2(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
@@ -623,8 +690,33 @@ function buildCosmos(){
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
     return {buf,count:n};
   }
-  const st=starPoints(2600,false);starBuf=st.buf;starCount=st.count;
-  const mw=starPoints(1900,true);mwBuf=mw.buf;mwCount=mw.count;
+  const st=starPoints(3200,false);starBuf=st.buf;starCount=st.count;
+  // 银河星河带：斜贯全屏的明亮星河（星点 + 星云辉光），手机竖屏也一眼可见
+  function gauss0(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5;}
+  const mwArr=[],glowArr=[];
+  for(let i=0;i<9000;i++){
+    const t=Math.random(),x=-8.5+17*t;
+    const cy=8.6-15.5*t+Math.sin(t*4.6)*1.1;
+    const spread=gauss0()*(1.05+0.75*Math.sin(t*Math.PI));
+    const y=cy+spread,z=-31-Math.random()*5-Math.abs(spread)*0.8;
+    const core=Math.exp(-spread*spread/1.4);
+    const pick=Math.random();
+    let c=pick<0.62?[0.90,0.93,1]:pick<0.90?[1,0.96,0.88]:[0.97,0.90,0.92];
+    const br=0.38+0.72*core+Math.random()*0.30;
+    mwArr.push(x,y,z,c[0]*br,c[1]*br,c[2]*br,0.8+Math.pow(Math.random(),2)*2.0+core*0.8);
+  }
+  for(let i=0;i<520;i++){
+    const t=Math.random(),x=-8.5+17*t;
+    const cy=8.6-15.5*t+Math.sin(t*4.6)*1.1;
+    const spread=gauss0()*1.5,y=cy+spread,z=-32-Math.random()*4;
+    const pick=Math.random();
+    const c=pick<0.55?[0.42,0.55,0.95]:pick<0.88?[0.92,0.76,0.52]:[0.78,0.58,0.78];
+    glowArr.push(x,y,z,c[0],c[1],c[2],26+Math.random()*58);
+  }
+  mwBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mwBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mwArr),gl.STATIC_DRAW);mwCount=mwArr.length/7;
+  mwGlowBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mwGlowBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(glowArr),gl.STATIC_DRAW);mwGlowCount=glowArr.length/7;
   // 银河系：棒旋星系盘 + 四条旋臂 + 中央核球 + 星云（立体点云，非平面贴图）
   function gauss(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5;}
   const garr=[],narr=[];
@@ -644,7 +736,7 @@ function buildCosmos(){
       y=gauss()*(0.34+0.55*Math.exp(-r/8));
       const hot=Math.random();
       c=hot<0.48?[0.72,0.84,1]:hot<0.78?[1,0.94,0.80]:[1,0.68,0.78];
-      const bright=(major?0.72:0.48)+Math.random()*0.5;
+      const bright=(major?1.05:0.72)+Math.random()*0.55;
       c=c.map(v=>v*bright);size=0.9+Math.pow(Math.random(),2)*2.7;
       if(Math.random()<0.075){ // 旋臂星云
         narr.push(Math.cos(th)*r,y*1.4,Math.sin(th)*r,
@@ -690,8 +782,11 @@ function buildCosmos(){
     return [1,0.72+0.24*n,0.34+0.34*n];});
   celest.sunHalo=haloMesh(5.2);
   celest.atmo=haloMesh(1.17);
-  celest.moon=sphereMesh(0.26,(lon,lat)=>{const n=fbm(lon*0.14+40,lat*0.14);
-    const g=0.52+0.34*n;return [g,g,g*1.02];});
+  celest.moon=sphereMesh(0.26,(lon,lat)=>{const n=fbm(lon*0.11+40,lat*0.11);
+    const maria=fbm(lon*0.045+90,lat*0.06+30)>0.60?0.30:0;
+    const crater=fbm(lon*0.55+7,lat*0.55)>0.72?-0.10:0.05;
+    const g=Math.max(0.30,0.78+0.28*n-maria+crater);
+    return [g*0.96,g*0.99,g*1.08];});
   celest.mars=sphereMesh(0.52,(lon,lat)=>{const n=fbm(lon*0.07+80,lat*0.07);
     if(Math.abs(lat)>72)return [0.95,0.93,0.9];
     return [0.62+0.3*n,0.30+0.16*n,0.16+0.08*n];});
@@ -720,25 +815,36 @@ function buildCosmos(){
   const rbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,rbuf);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(rarr),gl.STATIC_DRAW);
   celest.ring={buf:rbuf,count:rarr.length/6};
-  // 太阳系轨道：八条椭圆轨道立体环绕地球（尺度为观看示意）
+  // 行星绕太阳运行（背景尺度示意）；地球轨道为过地球的金色椭圆
   solarOrbits=[
-    {name:'水星',mesh:'mercury',r:1.62,e:0.86,speed:0.000105,phase:0.4,scale:0.34,color:[0.82,0.76,0.68,0.34]},
-    {name:'金星',mesh:'venus',r:1.88,e:0.90,speed:0.000078,phase:2.4,scale:0.30,color:[0.95,0.82,0.55,0.36]},
-    {name:'地球轨道',mesh:null,r:2.16,e:0.92,speed:0.000064,phase:0,scale:0,color:[0.45,0.78,1,0.52]},
-    {name:'火星',mesh:'mars',r:2.46,e:0.90,speed:0.000052,phase:4.5,scale:0.27,color:[1,0.55,0.38,0.36]},
-    {name:'木星',mesh:'jupiter',r:2.86,e:0.93,speed:0.000034,phase:1.25,scale:0.30,color:[0.92,0.76,0.54,0.34]},
-    {name:'土星',mesh:'saturn',r:3.28,e:0.94,speed:0.000026,phase:5.55,scale:0.30,color:[0.90,0.80,0.58,0.34]},
-    {name:'天王星',mesh:'uranus',r:3.68,e:0.95,speed:0.000020,phase:3.35,scale:0.34,color:[0.55,0.88,0.90,0.32]},
-    {name:'海王星',mesh:'neptune',r:4.06,e:0.96,speed:0.000016,phase:0.95,scale:0.34,color:[0.42,0.62,1,0.32]}
+    {name:'水星',mesh:'mercury',r:1.9,speed:0.000055,phase:0.4,scale:0.55,color:[0.82,0.76,0.68,0.30]},
+    {name:'金星',mesh:'venus',r:2.7,speed:0.000042,phase:2.4,scale:0.55,color:[0.95,0.82,0.55,0.32]},
+    {name:'火星',mesh:'mars',r:4.6,speed:0.000030,phase:4.5,scale:0.50,color:[1,0.55,0.38,0.32]},
+    {name:'木星',mesh:'jupiter',r:5.8,speed:0.000020,phase:1.25,scale:0.62,color:[0.92,0.76,0.54,0.30]},
+    {name:'土星',mesh:'saturn',r:7.1,speed:0.000015,phase:5.55,scale:0.62,color:[0.90,0.80,0.58,0.30]},
+    {name:'天王星',mesh:'uranus',r:8.3,speed:0.000011,phase:3.35,scale:0.60,color:[0.55,0.88,0.90,0.28]},
+    {name:'海王星',mesh:'neptune',r:9.4,speed:0.000009,phase:0.95,scale:0.60,color:[0.42,0.62,1,0.28]}
   ];
   for(const o of solarOrbits){
     const pts=[];
-    for(let i=0;i<=180;i++){const a=i/180*Math.PI*2;
-      pts.push(Math.cos(a)*o.r,0,Math.sin(a)*o.r*o.e);}
+    for(let i=0;i<=160;i++){const a=i/160*Math.PI*2;
+      pts.push(Math.cos(a)*o.r,Math.sin(a)*o.r*0.82,0);}
     const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);
     o.buf=buf;o.count=pts.length/3;orbitBufs.push(o);
   }
+  // 地球绕太阳轨道（椭圆过地球位置，中心为太阳）
+  {const pts=[];
+   for(let i=0;i<=200;i++){const a=i/200*Math.PI*2;
+     pts.push(Math.cos(a)*8,Math.sin(a)*14,0);}
+   earthOrbitBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,earthOrbitBuf);
+   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);}
+  // 月球绕地球轨道
+  {const pts=[];
+   for(let i=0;i<=140;i++){const a=i/140*Math.PI*2;
+     pts.push(Math.cos(a)*1.58,Math.sin(a)*1.58*Math.sin(0.24),Math.sin(a)*1.58*Math.cos(0.24));}
+   moonOrbitBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,moonOrbitBuf);
+   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);}
   meteorBuf=gl.createBuffer();
 }
 function translateM(x,y,z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);return o;}
@@ -760,7 +866,7 @@ function rotX(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,
 function rotY(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);}
 function transZ(z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,z,1]);return o;}
 /* 状态 */
-let yaw=-88*Math.PI/180,pitch=30*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showGeo=true,showGalaxy=true,showRivers=true,showGrat=false;
+let yaw=-88*Math.PI/180,pitch=30*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showGeo=true,showGalaxy=true,showRivers=true,showGrat=false,showCommerce=true;
 let flyAnim=null,velYaw=0,lastT=performance.now();
 let mode='earth',localPlace=null,localBuf=null,localCount=0,localTopY=0.4;
 let localCtx=null,trendBuf=null,trendCount=0,annoItems=[],localHalf=[1.8,0.9],localPathPts=[];
@@ -818,20 +924,25 @@ function drawHalo(mesh,mvp,model,color,pow,alpha,invert,offY){
   gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,24,12);
   gl.drawArrays(gl.TRIANGLES,0,mesh.count);
 }
+function sunPosAt(now){
+  const a=-2.28+now*0.0000032; // 地球绕太阳：相对视角下太阳沿轨道缓行
+  return [-8*Math.cos(a),-14*Math.sin(a),-30];
+}
 function drawCosmos(now,offY){
   const asp=innerWidth/innerHeight;
-  const base=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),transZ(-dist));
-  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-  gl.depthMask(false);
-  drawPoints(mwBuf,mwCount,base,offY,0.34,now);
+  const base=mat4Mul(perspective(40*Math.PI/180,asp,0.1,140),transZ(-dist));
+  gl.enable(gl.BLEND);gl.depthMask(false);
   if(showGalaxy){
-    // 银河星系盘悬在地球后方并缓慢自转，旋臂环抱画面
-    const galaxyWorld=mat4Mul(translateM(-4.5,5.2,-37),
-      mat4Mul(rotX(0.78+pitch*0.025),mat4Mul(rotZ(-0.42),rotY(now*0.0000075+yaw*0.025))));
-    const galaxyM=mat4Mul(base,galaxyWorld);
+    // 银河星河带：星云辉光 + 密集星点，斜贯宇宙背景
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-    drawPoints(nebulaBuf,nebulaCount,galaxyM,offY,0.075,now);
-    drawPoints(galaxyBuf,galaxyCount,galaxyM,offY,0.88,now);
+    drawPoints(mwGlowBuf,mwGlowCount,base,offY,0.10,now);
+    drawPoints(mwBuf,mwCount,base,offY,0.98,now);
+    // 银河旋臂星系盘（左上，缩小到竖屏可见范围）
+    const galaxyWorld=mat4Mul(translateM(-3.6,8.4,-34),
+      mat4Mul(rotX(0.78+pitch*0.025),mat4Mul(rotZ(-0.42),mat4Mul(rotY(now*0.0000075+yaw*0.025),scaleM(0.30)))));
+    const galaxyM=mat4Mul(base,galaxyWorld);
+    drawPoints(nebulaBuf,nebulaCount,galaxyM,offY,0.16,now);
+    drawPoints(galaxyBuf,galaxyCount,galaxyM,offY,1.0,now);
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(prog2);
     gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,galaxyM);
@@ -840,66 +951,81 @@ function drawCosmos(now,offY){
     const gaP=gl.getAttribLocation(prog2,'aPos');gl.enableVertexAttribArray(gaP);
     for(const arm of galaxyArmBufs){
       gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),
-        arm.major?[0.72,0.84,1,0.20]:[0.92,0.78,0.52,0.13]);
+        arm.major?[0.72,0.84,1,0.34]:[0.92,0.78,0.52,0.22]);
       gl.bindBuffer(gl.ARRAY_BUFFER,arm.buf);
       gl.vertexAttribPointer(gaP,3,gl.FLOAT,false,0,0);
       gl.drawArrays(gl.LINE_STRIP,0,arm.count);
     }
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-    drawHalo(celest.galaxyCore,galaxyM,translateM(0,0,0),[1,0.76,0.42],2.0,0.34,1,offY);
+    drawHalo(celest.galaxyCore,galaxyM,translateM(0,0,0),[1,0.76,0.42],2.0,0.20,1,offY);
     gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     const glab=document.getElementById('galaxyLabel');
-    const gp=screenPoint(xformPoint(galaxyWorld,[-13,0,7]),base,offY);
     glab.style.display=mode==='earth'?'block':'none';
-    if(mode!=='earth')document.getElementById('solarLabel').style.display='none';
-    glab.style.left=Math.max(76,Math.min(innerWidth-76,gp.x))+'px';
-    glab.style.top=Math.max(118,Math.min(innerHeight-132,gp.y))+'px';
+    glab.style.left='24%';glab.style.top='17%';
   }else{
     document.getElementById('galaxyLabel').style.display='none';
-    document.getElementById('solarLabel').style.display='none';
   }
   drawPoints(starBuf,starCount,base,offY,0.95,now);
   gl.depthMask(true);gl.disable(gl.BLEND);
-  // 太阳 + 光晕（左上）
-  const sunM=mat4Mul(base,translateM(-17,10.5,-36));
+  // 太阳（右上可见处）+ 光晕 + 标签
+  const sp=sunPosAt(now);
+  const sunM=mat4Mul(base,mat4Mul(translateM(sp[0],sp[1],sp[2]),scaleM(0.26)));
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);
-  drawHalo(celest.sunHalo,sunM,translateM(0,0,0),[1,0.72,0.34],2.2,0.5,1,offY);
+  drawHalo(celest.sunHalo,sunM,translateM(0,0,0),[1,0.72,0.34],2.2,0.50,1,offY);
   gl.depthMask(true);gl.disable(gl.BLEND);
   drawFlat(celest.sun,sunM,offY);
+  const slab2=document.getElementById('sunLabel');
+  if(mode==='earth'){
+    const q=screenPoint(sp,base,offY);
+    slab2.style.display='block';
+    slab2.style.left=Math.max(34,Math.min(innerWidth-34,q.x))+'px';
+    slab2.style.top=Math.max(96,Math.min(innerHeight-120,q.y-34))+'px';
+  }else slab2.style.display='none';
   // 流星
   if(!meteor&&now>nextMeteor){
-    meteor={t0:now,x:-14+Math.random()*20,y:6+Math.random()*7,vx:9+Math.random()*6,vy:-4-Math.random()*3};
+    meteor={t0:now,x:-6+Math.random()*8,y:5+Math.random()*5,vx:5+Math.random()*3,vy:-2.4-Math.random()*1.6};
   }
   if(meteor){
     const t=(now-meteor.t0)/1000;
     if(t>1.1){meteor=null;nextMeteor=now+4000+Math.random()*6000;}
     else{
       const hx=meteor.x+meteor.vx*t,hy=meteor.y+meteor.vy*t;
-      const pts=new Float32Array([hx,hy,-34,hx-meteor.vx*0.16,hy-meteor.vy*0.16,-34]);
+      const pts=new Float32Array([hx,hy,-30,hx-meteor.vx*0.16,hy-meteor.vy*0.16,-30]);
+      gl.useProgram(prog2);
+      gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,base);
+      gl.uniform1f(gl.getUniformLocation(prog2,'uOffY'),offY);
+      gl.uniform1f(gl.getUniformLocation(prog2,'uLift'),0);
+      const mP=gl.getAttribLocation(prog2,'aPos');gl.enableVertexAttribArray(mP);
       gl.bindBuffer(gl.ARRAY_BUFFER,meteorBuf);
       gl.bufferData(gl.ARRAY_BUFFER,pts,gl.DYNAMIC_DRAW);
       gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),[1,0.95,0.8,Math.sin(Math.PI*Math.min(1,t))*0.9]);
       gl.enable(gl.BLEND);
-      gl.vertexAttribPointer(aP2,3,gl.FLOAT,false,0,0);
+      gl.vertexAttribPointer(mP,3,gl.FLOAT,false,0,0);
       gl.drawArrays(gl.LINE_STRIP,0,2);
       gl.disable(gl.BLEND);
     }
   }
 }
 function drawSolarSystem(now,offY){
-  if(!showGalaxy||mode!=='earth')return;
+  const slab=document.getElementById('solarLabel');
+  if(!showGalaxy||mode!=='earth'){slab.style.display='none';return;}
   const asp=innerWidth/innerHeight;
-  const base=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),transZ(-dist));
-  // 轨道面倾斜并随地球视角轻微视差，八条轨道从地球前后穿过
-  const solarWorld=mat4Mul(translateM(0,-0.08,-1.05),
-    mat4Mul(rotX(0.64+pitch*0.035),mat4Mul(rotZ(-0.20),rotY(yaw*0.045))));
-  const solarM=mat4Mul(base,solarWorld);
+  const base=mat4Mul(perspective(40*Math.PI/180,asp,0.1,140),transZ(-dist));
+  const sp=sunPosAt(now);
+  const sunWorld=translateM(sp[0],sp[1],sp[2]);
+  const solarM=mat4Mul(base,sunWorld);
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   gl.useProgram(prog2);
-  gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,solarM);
   gl.uniform1f(gl.getUniformLocation(prog2,'uOffY'),offY);
   gl.uniform1f(gl.getUniformLocation(prog2,'uLift'),0);
   const aP2=gl.getAttribLocation(prog2,'aPos');gl.enableVertexAttribArray(aP2);
+  // 地球绕太阳轨道（金色，过地球）
+  gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,solarM);
+  gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),[0.98,0.82,0.45,0.55]);
+  gl.bindBuffer(gl.ARRAY_BUFFER,earthOrbitBuf);
+  gl.vertexAttribPointer(aP2,3,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.LINE_STRIP,0,201);
+  // 行星绕太阳轨道
   for(const o of solarOrbits){
     gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),o.color);
     gl.bindBuffer(gl.ARRAY_BUFFER,o.buf);
@@ -907,12 +1033,9 @@ function drawSolarSystem(now,offY){
     gl.drawArrays(gl.LINE_STRIP,0,o.count);
   }
   gl.disable(gl.BLEND);
-  // 行星沿各自轨道运行；深度测试使地球遮住后方行星
   for(const o of solarOrbits){
-    if(!o.mesh)continue;
     const a=o.phase+now*o.speed;
-    const local=[Math.cos(a)*o.r,0,Math.sin(a)*o.r*o.e];
-    const world=xformPoint(solarWorld,local);
+    const world=[sp[0]+Math.cos(a)*o.r,sp[1]+Math.sin(a)*o.r*0.82,sp[2]];
     let pm=mat4Mul(base,mat4Mul(translateM(world[0],world[1],world[2]),
       mat4Mul(rotY(now*0.00004+o.phase),scaleM(o.scale))));
     if(o.mesh==='saturn')pm=mat4Mul(base,mat4Mul(translateM(world[0],world[1],world[2]),
@@ -923,11 +1046,8 @@ function drawSolarSystem(now,offY){
       drawFlat(celest.ring,pm,offY);gl.disable(gl.BLEND);
     }
   }
-  const slab=document.getElementById('solarLabel');
-  const sp=screenPoint(xformPoint(solarWorld,[3.25,0,1.15]),base,offY);
   slab.style.display='block';
-  slab.style.left=Math.max(70,Math.min(innerWidth-70,sp.x))+'px';
-  slab.style.top=Math.max(118,Math.min(innerHeight-132,sp.y))+'px';
+  slab.style.left='50%';slab.style.top='12.5%';
 }
 function draw(){
   if(!gl)return;
@@ -972,6 +1092,7 @@ function draw(){
   }
   if(showGrat)drawLines(lineBufs.grat,[1,1,1,0.35],0.006);
   if(showRivers)drawLines(lineBufs.rivers,[0.35,0.75,1.0,0.95],0.008);
+  if(showCommerce){gl.enable(gl.BLEND);drawLines(lineBufs.trade,[0.45,0.95,0.65,0.75],0.004);gl.disable(gl.BLEND);}
   // 云层（随地球转动并缓慢漂移）
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   const cloudMvp=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),
@@ -981,11 +1102,28 @@ function draw(){
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
   drawHalo(celest.atmo,mvp,modelMat(),[0.3,0.55,0.95],3.4,0.5,0,offY);
   gl.depthMask(true);gl.disable(gl.BLEND);
-  // 月亮绕地运行
-  const ma=now*0.000045;
-  const moonPos=[Math.cos(ma)*2.35,Math.sin(ma)*2.35*Math.sin(0.24),Math.sin(ma)*2.35*Math.cos(0.24)];
-  const base2=mat4Mul(perspective(40*Math.PI/180,asp,0.1,120),transZ(-dist));
-  drawFlat(celest.moon,mat4Mul(base2,mat4Mul(translateM(moonPos[0],moonPos[1],moonPos[2]),rotY(ma))),offY);
+  // 月球绕地球运行（小月球 + 轨道线，不挡地球主体）
+  const ma=2.0+now*0.000035;
+  const moonPos=[Math.cos(ma)*1.58,Math.sin(ma)*1.58*Math.sin(0.24),Math.sin(ma)*1.58*Math.cos(0.24)];
+  const base2=mat4Mul(perspective(40*Math.PI/180,asp,0.1,140),transZ(-dist));
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(prog2);
+  gl.uniformMatrix4fv(gl.getUniformLocation(prog2,'uMVP'),false,base2);
+  gl.uniform1f(gl.getUniformLocation(prog2,'uOffY'),offY);
+  gl.uniform1f(gl.getUniformLocation(prog2,'uLift'),0);
+  gl.uniform4fv(gl.getUniformLocation(prog2,'uColor'),[0.75,0.85,1,0.5]);
+  const moP=gl.getAttribLocation(prog2,'aPos');gl.enableVertexAttribArray(moP);
+  gl.bindBuffer(gl.ARRAY_BUFFER,moonOrbitBuf);
+  gl.vertexAttribPointer(moP,3,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.LINE_STRIP,0,141);
+  gl.disable(gl.BLEND);
+  drawFlat(celest.moon,mat4Mul(base2,mat4Mul(translateM(moonPos[0],moonPos[1],moonPos[2]),
+    mat4Mul(rotY(ma),scaleM(0.36)))),offY);
+  const mlab=document.getElementById('moonLabel');
+  const mq=screenPoint(moonPos,base2,offY);
+  mlab.style.display='block';
+  mlab.style.left=Math.max(30,Math.min(innerWidth-30,mq.x))+'px';
+  mlab.style.top=Math.max(90,Math.min(innerHeight-110,mq.y-24))+'px';
   drawSolarSystem(now,offY);
   updatePins(mvp,offY);updateGeoLabels(mvp,offY);
 }
@@ -1001,15 +1139,33 @@ function project(lon,lat,mvp,offY){
   const nz=m[2]*p[0]+m[6]*p[1]+m[10]*p[2];
   return {sx:(x/w*0.5+0.5)*innerWidth,sy:(0.5-(y/w+offY)*0.5)*innerHeight,facing:nz};
 }
-const pinsEl=document.getElementById('pins');let pinEls={};
+const pinsEl=document.getElementById('pins');let pinEls={},portEls=[];
 function buildPins(){
-  pinsEl.innerHTML='';pinEls={};
+  pinsEl.innerHTML='';pinEls={};portEls=[];
   PLACES.forEach((pl,i)=>{
     const d=document.createElement('div');d.className='pin';d.dataset.id=pl.id;
     const g=geoOf(pl);d.innerHTML='<span>'+(i+1)+'</span><label>'+pl.name+(g?'<small>'+g.continent+' · '+g.countries+'</small>':'')+'</label>';
     d.addEventListener('click',ev=>{ev.stopPropagation();enterLocal(pl);});
     pinsEl.appendChild(d);pinEls[pl.id]=d;
   });
+  PORTS.forEach(pt=>{
+    const d=document.createElement('div');d.className='pin port';
+    d.innerHTML='<label>⚓ '+pt.name+'</label>';
+    d.addEventListener('click',ev=>{ev.stopPropagation();showPort(pt);});
+    pinsEl.appendChild(d);portEls.push({el:d,port:pt});
+  });
+}
+function showPort(pt){
+  document.getElementById('panelTitle').textContent='⚓ '+pt.name;
+  document.getElementById('panelMeta').textContent='商业港口 · '+Math.abs(pt.lon)+'°'+(pt.lon>=0?'E':'W')+' '+Math.abs(pt.lat)+'°'+(pt.lat>=0?'N':'S');
+  document.getElementById('detail').innerHTML=
+    '<div class="commerce"><h4>💰 商业信息 · 港口贸易</h4>'+
+    '<p>'+pt.info+'</p><p><b>主要货物：</b>'+pt.goods+'</p>'+
+    '<p class="note">绿色航线为主要贸易通道示意；通识标注，非投资建议。</p></div>'+
+    '<button class="ghostbtn" id="portFly">🌍 转到此处看地球</button>';
+  document.getElementById('portFly').addEventListener('click',()=>flyTo(pt.lon,pt.lat));
+  showTab('detail');
+  document.getElementById('panel').classList.remove('min');
 }
 function updatePins(mvp,offY){
   for(const pl of PLACES){
@@ -1021,6 +1177,14 @@ function updatePins(mvp,offY){
     el.style.left=pr.sx+'px';el.style.top=pr.sy+'px';
     el.style.opacity=Math.min(1,(pr.facing-0.16)*3);
     el.classList.toggle('dim',!!volFilter&&!volFilter.includes(pl.id));
+  }
+  for(const it of portEls){
+    if(!showCommerce){it.el.style.display='none';continue;}
+    const pr=project(it.port.lon,it.port.lat,mvp,offY);
+    if(pr.facing<0.20){it.el.style.display='none';continue;}
+    it.el.style.display='flex';
+    it.el.style.left=pr.sx+'px';it.el.style.top=pr.sy+'px';
+    it.el.style.opacity=Math.min(1,(pr.facing-0.20)*3);
   }
 }
 
@@ -1295,6 +1459,8 @@ function enterLocal(pl){
   document.getElementById('localLegend').style.display='flex';
   document.getElementById('hint').textContent='拖动旋转 · 双指缩放 · 点模型看详情介绍';
   document.querySelectorAll('.pin').forEach(e=>e.style.display='none');
+  document.getElementById('moonLabel').style.display='none';
+  document.getElementById('sunLabel').style.display='none';
   renderPlaceHead(pl);
   document.getElementById('detail').innerHTML=
     geoHTML(pl)+'<p id="pickInfo">'+pl.meta+'。金色走向线为'+pl.name+'全程（示意），绿点起点、橙点终点'+(A&&A.peak?'，'+A.peak[2]+'':'')+'，周边地名作参照。拖动可从四面看山势水势。</p>'+
@@ -1311,7 +1477,7 @@ function exitLocal(){
   document.getElementById('localLabel').style.display='none';
   document.getElementById('anno').style.display='none';
   document.getElementById('localLegend').style.display='none';
-  document.getElementById('hint').textContent='拖动旋转地球 · 点山川湖泊飞入立体特写';
+  document.getElementById('hint').textContent='地球自转中 · 点地球看详情 · 点金标进山川特写';
   if(selected)flyTo(selected.lon,selected.lat);
 }
 function renderPlaceHead(pl){
@@ -1328,7 +1494,7 @@ function showDetail(){
     '<div class="layer lA"><span class="tag tA">A 实测</span>'+pl.A+'</div>'+
     '<div class="layer lB"><span class="tag tB">B 文献</span>'+pl.B+'</div>'+
     '<div class="layer lC"><span class="tag tC">C 文化</span>'+pl.C+'</div>'+
-    '<div class="layer lD"><span class="tag tD">D 传统</span>'+pl.D+'</div>'+
+    '<div class="layer lD"><span class="tag tD">D 传统</span>'+pl.D+'</div>'+commerceHTML(pl)+
     '<p class="note" style="margin-top:10px">所属卷章（点开进入书章）：</p><div class="chips">'+chips+'</div>'+
     (mode==='earth'?'<button class="bigbtn" id="enterBtn">⛰ 进入立体特写模型</button>'
                     :'<button class="ghostbtn" id="backBtn2">🌍 返回立体地球</button>');
@@ -1461,25 +1627,53 @@ function pickAt(cx,cy){
   // 最近标记
   let best=null,bd=1e9;
   for(const pl of PLACES){const d=Math.hypot(pl.lon-lon,(pl.lat-lat)*1.4);if(d<bd){bd=d;best=pl;}}
-  document.getElementById('panelTitle').textContent='此处 · '+kind;
+  const region=regionAt(lon,lat,e);
+  const near=PLACES.map(pl=>({pl,d:Math.hypot(pl.lon-lon,(pl.lat-lat)*1.4)}))
+    .sort((a,b)=>a.d-b.d).slice(0,3);
+  const nearPorts=PORTS.map(pt=>({pt,d:Math.hypot(pt.lon-lon,(pt.lat-lat)*1.4)}))
+    .sort((a,b)=>a.d-b.d).slice(0,2);
+  document.getElementById('panelTitle').textContent='🌍 地球详情 · '+region.name;
   document.getElementById('panelMeta').textContent=
     Math.abs(lon).toFixed(1)+'°'+(lon>=0?'E':'W')+' '+Math.abs(lat).toFixed(1)+'°'+(lat>=0?'N':'S')+
-    (e>=0?' · 海拔约'+e+'米':' · 水深约'+(-e)+'米')+'（0.5°网格）';
+    ' · '+kind+(e>=0?' · 海拔约'+e+'米':' · 水深约'+(-e)+'米');
   const tempPlace={id:'pick',name:'此处 · '+kind,lon,lat,meta:kind,
     A:'经纬度与海拔/水深由内嵌0.5°高程网格实测数据读出。',
     B:'此处暂无专题文献档案，待考证线补充。',
     C:'此处暂无专题文化档案，待补充。',
     D:'无传统解释记录，不作推演冒充结论。'};
-  document.getElementById('detail').innerHTML='<div id="pickInfo">'+
-    (bd<14?'附近地纪地点：<b>'+best.name+'</b>（约'+bd.toFixed(0)+'°外）。'
-          :'此处暂无地纪专题档案。')+'</div>'+
+  document.getElementById('detail').innerHTML=
+    '<div class="geoInfo"><div><b>所属洲 / 洋</b><span>'+region.continent+'</span></div>'+
+    '<div><b>相关大洋 / 水系</b><span>'+region.ocean+'</span></div>'+
+    '<div><b>地貌记载</b><span>'+kind+'（0.5°高程网格）'+region.note+'</span></div></div>'+
+    '<p class="note">附近山川湖泊记载（点开立体特写）：</p><div class="chips">'+
+    near.map(x=>'<button class="chip" data-place="'+x.pl.id+'">📍 '+x.pl.name+' · '+geoLine(x.pl)+'</button>').join('')+'</div>'+
+    commerceHTML(near[0].pl)+
+    '<p class="note">附近商业港口：'+nearPorts.map(x=>'⚓'+x.pt.name+'（'+x.pt.goods+'）').join('；')+'</p>'+
     '<button class="bigbtn" id="pickEnter">⛰ 进入此处立体特写</button>'+
-    (bd<14?'<button class="ghostbtn" id="pickBest">📍 进入'+best.name+'立体特写</button>':'');
+    '<button class="ghostbtn" id="pickBest">📍 进入'+best.name+'立体特写</button>';
+  document.querySelectorAll('#detail .chip[data-place]').forEach(c=>
+    c.addEventListener('click',()=>enterLocal(PLACES.find(x=>x.id===c.dataset.place))));
   document.getElementById('pickEnter').addEventListener('click',()=>enterLocal(tempPlace));
-  const pb=document.getElementById('pickBest');
-  if(pb)pb.addEventListener('click',()=>enterLocal(best));
+  document.getElementById('pickBest').addEventListener('click',()=>enterLocal(best));
   showTab('detail');
-  document.getElementById('panel').classList.add('min');
+  document.getElementById('panel').classList.remove('min');
+}
+function regionAt(lon,lat,e){
+  if(lat<-60)return{continent:'南极洲',ocean:'南大洋',name:'南极洲',note:'冰盖大陆，科考与极地生态记录为主。'};
+  if(lat>72)return{continent:'北极地区',ocean:'北冰洋',name:'北冰洋',note:'海冰、极地航道与北极圈文明记录。'};
+  if(e<=0){
+    if(lon>100||lon<-120)return{continent:'—',ocean:'太平洋',name:'太平洋',note:'全球最大洋，环太平洋火山地震带与跨洋航线。'};
+    if(lon>-70&&lon<20)return{continent:'—',ocean:'大西洋',name:'大西洋',note:'连接欧洲、非洲与美洲的贸易大洋。'};
+    if(lon>=20&&lon<=100&&lat<30)return{continent:'—',ocean:'印度洋',name:'印度洋',note:'季风洋流与亚非澳海上贸易通道。'};
+    return{continent:'—',ocean:'边缘海 / 海湾',name:'近海海域',note:'大陆架渔业、港口与海上航线集中区。'};
+  }
+  if(lon>=-20&&lon<45&&lat>35)return{continent:'欧洲',ocean:'大西洋 · 地中海',name:'欧洲',note:'阿尔卑斯、多瑙河、莱茵河塑造的文明地带。'};
+  if(lon>=-20&&lon<52&&lat<=35)return{continent:'非洲',ocean:'大西洋 · 印度洋',name:'非洲',note:'撒哈拉、尼罗河、刚果盆地与东非高原。'};
+  if(lon>=45&&lon<=180&&lat>5)return{continent:'亚洲',ocean:'太平洋 · 印度洋',name:'亚洲',note:'昆仑、喜马拉雅、青藏高原与长江黄河文明。'};
+  if(lon>110&&lat<=-10)return{continent:'大洋洲',ocean:'太平洋 · 印度洋',name:'大洋洲',note:'澳大利亚内陆、太平洋岛屿与珊瑚海。'};
+  if(lon<-30&&lat>12)return{continent:'北美洲',ocean:'太平洋 · 大西洋',name:'北美洲',note:'落基山脉、五大湖与密西西比河流域。'};
+  if(lon<-30&&lat<=12)return{continent:'南美洲',ocean:'太平洋 · 大西洋',name:'南美洲',note:'安第斯山脉、亚马孙雨林与大河文明。'};
+  return{continent:'亚洲',ocean:'太平洋',name:'亚洲近海',note:'岛弧、海峡与季风海岸。'};
 }
 /* 交互 */
 const pointers=new Map();let downAt=0,downXY=null,moved=0,lastPinch=0;
@@ -1529,7 +1723,7 @@ document.getElementById('grab').addEventListener('click',()=>{
 function syncLayerBtns(){
   document.querySelectorAll('#layers button').forEach(b=>{
     const k=b.dataset.layer;if(!k)return;
-    b.classList.toggle('on',k==='pins'?showPins:k==='geo'?showGeo:k==='galaxy'?showGalaxy:k==='rivers'?showRivers:k==='grat'?showGrat:autoSpin);
+    b.classList.toggle('on',k==='pins'?showPins:k==='geo'?showGeo:k==='galaxy'?showGalaxy:k==='rivers'?showRivers:k==='grat'?showGrat:k==='commerce'?showCommerce:autoSpin);
   });
 }
 document.querySelectorAll('#layers button').forEach(b=>{
@@ -1540,6 +1734,7 @@ document.querySelectorAll('#layers button').forEach(b=>{
     if(k==='galaxy')showGalaxy=!showGalaxy;
     if(k==='rivers')showRivers=!showRivers;
     if(k==='grat')showGrat=!showGrat;
+    if(k==='commerce')showCommerce=!showCommerce;
     if(k==='spin')autoSpin=!autoSpin;
     syncLayerBtns();
   });
@@ -1553,7 +1748,7 @@ function loop(now){
     pitch=flyAnim.p0+(flyAnim.p1-flyAnim.p0)*e;
     if(t>=1)flyAnim=null;
   }else if(autoSpin&&pointers.size===0&&mode==='earth'){
-    yaw+=dt*0.000045;
+    yaw+=dt*0.000075;
   }
   cloudDrift+=dt*0.000006;
   if(mode==='local'){
@@ -1586,7 +1781,9 @@ document.getElementById('reader').addEventListener('click',e=>{
 document.getElementById('search').addEventListener('input',e=>{
   const q=e.target.value.trim();
   if(!q)return;
-  const pl=PLACES.find(p=>p.name.includes(q)||p.meta.includes(q)||geoLine(p).includes(q));
+  const port=PORTS.find(p=>p.name.includes(q)||p.goods.includes(q));
+  if(port){showPort(port);return;}
+  const pl=PLACES.find(p=>p.name.includes(q)||p.meta.includes(q)||geoLine(p).includes(q)||(COMMERCE[p.id]&&JSON.stringify(COMMERCE[p.id]).includes(q)));
   if(pl){showTab('places');
     document.querySelectorAll('.place').forEach(el=>
       el.style.display=el.dataset.id===pl.id?'':'none');return;}
