@@ -132,12 +132,12 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
 <canvas id="gl"></canvas>
 <div id="pins"></div>
 <div id="geoLabels"></div>
-<div id="cosmosLabels"><div class="cosmos-label" id="galaxyLabel">银河系 · 远景<small>太阳绕银河系运行</small></div><div class="cosmos-label" id="solarLabel">太阳系<small>八大行星绕太阳</small></div><div class="cosmos-label sun" id="sunLabel">太阳</div><div class="cosmos-label moon" id="moonLabel">月球</div></div>
+<div id="cosmosLabels"><div class="cosmos-label" id="solarLabel">太阳系<small>八大行星绕太阳</small></div><div class="cosmos-label sun" id="sunLabel">太阳</div><div class="cosmos-label moon" id="moonLabel">月球</div></div>
 <header id="hdr">
   <div class="kicker">BAIZE GEO ATLAS · 《地纪》</div>
   <h1>地纪<small>天地山川与全球文明</small></h1>
-  <div class="sub">月球绕地球 · 地球绕太阳 · 太阳绕银河系</div>
-  <div class="stats"><span>十二卷 · 六十章</span><span>20 处地点档案</span><span>山海经 33 处</span><span>四层证据 A–D</span><span>已成文 1 章</span></div>
+  <div class="sub">月球绕地球 · 地球绕太阳</div>
+  <div class="stats"><span>十二卷 · 六十章</span><span>20 处地点档案</span><span>四层证据 A–D</span><span>已成文 1 章</span></div>
 </header>
 <div class="layers" id="layers">
   <button id="volBtn">十二卷</button>
@@ -145,8 +145,6 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
   <button data-layer="pins" class="on">标记</button>
   <button data-layer="geo" class="on">洲洋</button>
   <button data-layer="commerce" class="on">商业</button>
-  <button data-layer="shj" class="on">山海经</button>
-  <button data-layer="galaxy" class="on">星河</button>
   <button data-layer="rivers" class="on">江河</button>
   <button data-layer="grat">经纬</button>
   <button data-layer="spin" class="on">自转</button>
@@ -161,15 +159,14 @@ header::after{content:"";display:block;width:52px;height:1px;margin-top:9px;back
     <button data-tab="vols">十二卷</button>
     <button data-tab="places" class="on">地点档案</button>
     <button data-tab="detail">详情介绍</button>
-    <button data-tab="shj">🐉 山海经</button>
   </div>
-  <input id="search" type="search" placeholder="搜索山川、湖泊、国家、卷名、山海经异兽…">
+  <input id="search" type="search" placeholder="搜索山川、湖泊、国家、卷名…">
   <div id="panelBody">
     <div id="volView" style="display:none"></div>
     <div class="places" id="places"></div>
     <div id="detail"></div>
     <div id="shjView" style="display:none"></div>
-    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。特写地形由同一高程数据放大并加程序细节增强，为示意模型。银河系、本星系群远景与日地月、行星轨道为层次示意，不按真实距离比例，星河为远景不与地球相贴；商业层为物产、港口、航线与资源分布的通识标注，非投资建议，数据以海关与行业统计为准；洲洋标签为阅读锚点、非边界；国家按地点主体所在、流经或沿岸范围列示。倪海厦先生《地纪》构想为考证对象，无可靠出处不归于倪师名下，不假造遗稿。山海经层：B原文短引、C异兽神话、A现代对应考证分层，神话地理落点为示意坐标，不冒充测绘定位，异兽远国不作已证实生物与族群。免费开放，可随意打赏。</p>
+    <p class="note">高程数据：Terrarium 全球地形瓦片（源于 SRTM / ETOPO 等公开数据）0.5° 网格内嵌本页，峰值经网格平均低于实测峰高；地形高度为便于观看而夸张。A 现代实测 / B 历史文献 / C 文化记录 / D 传统解释四层分开，D 层非科学结论。特写地形由同一高程数据放大并加程序细节增强，为示意模型。日地月与行星轨道为层次示意，不按真实距离比例；商业层为物产、港口、航线与资源分布的通识标注，非投资建议，数据以海关与行业统计为准；洲洋标签为阅读锚点、非边界；国家按地点主体所在、流经或沿岸范围列示。倪海厦先生《地纪》构想为考证对象，无可靠出处不归于倪师名下，不假造遗稿。免费开放，可随意打赏。</p>
   </div>
 </section>
 <section id="reader"><div id="readerCard">
@@ -933,7 +930,7 @@ function rotX(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,
 function rotY(a){const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]);}
 function transZ(z){const o=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,z,1]);return o;}
 /* 状态 */
-let yaw=-88*Math.PI/180,pitch=10*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showGeo=true,showGalaxy=true,showRivers=true,showGrat=false,showCommerce=true,showShjLayer=true;
+let yaw=-88*Math.PI/180,pitch=10*Math.PI/180,dist=3.2,autoSpin=true,showPins=true,showGeo=true,showGalaxy=false,showRivers=true,showGrat=false,showCommerce=true,showShjLayer=false;
 let flyAnim=null,velYaw=0,lastT=performance.now();
 let mode='earth',localPlace=null,localBuf=null,localCount=0,localTopY=0.4;
 let localCtx=null,trendBuf=null,trendCount=0,annoItems=[],localHalf=[1.8,0.9],localPathPts=[];
@@ -1034,7 +1031,7 @@ function drawCosmos(now,offY){
     glab.style.display=mode==='earth'?'block':'none';
     glab.style.left='12%';glab.style.top='19%';
   }else{
-    document.getElementById('galaxyLabel').style.display='none';
+    const _gl=document.getElementById('galaxyLabel');if(_gl)_gl.style.display='none';
   }
   drawPoints(starBuf,starCount,base,offY,0.95,now);
   gl.depthMask(true);gl.disable(gl.BLEND);
@@ -1079,7 +1076,7 @@ function drawCosmos(now,offY){
 }
 function drawSolarSystem(now,offY){
   const slab=document.getElementById('solarLabel');
-  if(!showGalaxy||mode!=='earth'){slab.style.display='none';return;}
+  if(mode!=='earth'){slab.style.display='none';return;}
   const asp=innerWidth/innerHeight;
   const base=mat4Mul(perspective(40*Math.PI/180,asp,0.1,140),transZ(-dist));
   const sp=sunPosAt(now);
@@ -1219,7 +1216,7 @@ function buildPins(){
     d.addEventListener('click',ev=>{ev.stopPropagation();enterLocal(pl);});
     pinsEl.appendChild(d);pinEls[pl.id]=d;
   });
-  SHJ_SITES.forEach(x=>{
+  [].forEach(x=>{ /* 山海经界面下线：数据保留，不建紫色标记 */
     const d=document.createElement('div');d.className='pin shj';d.dataset.id=x.id;
     d.innerHTML='<label>🐉 '+x.name+'<small>'+x.part+'</small></label>';
     d.addEventListener('click',ev=>{ev.stopPropagation();showShj(x);});
@@ -1575,7 +1572,7 @@ function showDetail(){
   const pl=selected;if(!pl)return;
   renderPlaceHead(pl);
   const chips=volsOfPlace(pl.id).map(i=>'<button class="chip" data-vol="'+i+'">📚 '+VOLUMES[i].n+'《'+VOLUMES[i].title+'》</button>').join('');
-  document.getElementById('detail').innerHTML=geoHTML(pl)+shjHTML(pl)+
+  document.getElementById('detail').innerHTML=geoHTML(pl)+
     '<div class="layer lA"><span class="tag tA">A 实测</span>'+pl.A+'</div>'+
     '<div class="layer lB"><span class="tag tB">B 文献</span>'+pl.B+'</div>'+
     '<div class="layer lC"><span class="tag tC">C 文化</span>'+pl.C+'</div>'+
@@ -1854,7 +1851,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 /* 启动 */
-buildPlaces();buildPins();buildGeoLabels();renderVolumes();renderShj();
+buildPlaces();buildPins();buildGeoLabels();renderVolumes();
 document.querySelectorAll('#tabs button').forEach(b=>
   b.addEventListener('click',()=>{showTab(b.dataset.tab);
     document.getElementById('panel').classList.remove('min');}));
@@ -1868,8 +1865,6 @@ document.getElementById('reader').addEventListener('click',e=>{
 document.getElementById('search').addEventListener('input',e=>{
   const q=e.target.value.trim();
   if(!q)return;
-  const shjx=SHJ_SITES.find(x=>x.name.includes(q)||x.part.includes(q)||x.myth_C.includes(q)||x.quote_B.includes(q));
-  if(shjx){flyTo(shjx.lon,shjx.lat);showShj(shjx);return;}
   const port=PORTS.find(p=>p.name.includes(q)||p.goods.includes(q));
   if(port){showPort(port);return;}
   const pl=PLACES.find(p=>p.name.includes(q)||p.meta.includes(q)||geoLine(p).includes(q)||(COMMERCE[p.id]&&JSON.stringify(COMMERCE[p.id]).includes(q)));
